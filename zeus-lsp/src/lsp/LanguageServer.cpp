@@ -268,74 +268,66 @@ void processMultiLineToken(const Token &token, const int tokenType,
 }
 
 LanguageServer::LanguageServer(lsp::LspOptions options, const env::Environment &env) : m_options(std::move(options)),
-    m_env(env), m_moduleCache(true) {
+    m_env(env), m_moduleCache(true), m_endpoint(lsp::io::standardIO()) {
 }
 
 void LanguageServer::handleRequest() {
     try {
         auto connection = lsp::Connection(lsp::io::standardIO());
-        auto messageHandler = lsp::MessageHandler(std::move(connection));
+        //auto messageHandler = lsp::MessageHandler(std::move(connection));
 
-        // running flag
-        std::atomic<bool> running{true};
 
         // Register callbacks
-        messageHandler.on<lsp::requests::Initialize>([&](lsp::requests::Initialize::Params &&params) {
-                    lsp::InitializeResult result;
-                    result.capabilities.positionEncoding = lsp::PositionEncodingKind::UTF8;
+        m_endpoint.onInitialize([&](lsp::requests::Initialize::Params &&params) {
+            lsp::InitializeResult result;
+            result.capabilities.positionEncoding = lsp::PositionEncodingKind::UTF8;
 
-                    result.capabilities.textDocumentSync = lsp::TextDocumentSyncOptions{
-                        .openClose = true,
-                        .change = lsp::TextDocumentSyncKind::Full,
-                        .save = true
-                    };
-                    result.capabilities.hoverProvider = false;
-                    result.capabilities.definitionProvider = true;
-                    result.capabilities.declarationProvider = true;
-                    result.capabilities.diagnosticProvider = lsp::DiagnosticOptions{
-                        .interFileDependencies = true,
-                        .workspaceDiagnostics = false
-                    };
-                    result.capabilities.completionProvider = lsp::CompletionOptions{
-                        .triggerCharacters = std::vector<std::string>{".", ":"},
-                        .resolveProvider = true,
+            result.capabilities.textDocumentSync = lsp::TextDocumentSyncOptions{
+                .openClose = true,
+                .change = lsp::TextDocumentSyncKind::Full,
+                .save = true
+            };
+            result.capabilities.hoverProvider = false;
+            result.capabilities.definitionProvider = true;
+            result.capabilities.declarationProvider = true;
+            result.capabilities.diagnosticProvider = lsp::DiagnosticOptions{
+                .interFileDependencies = true,
+                .workspaceDiagnostics = false
+            };
+            result.capabilities.completionProvider = lsp::CompletionOptions{
+                .triggerCharacters = std::vector<std::string>{".", ":"},
+                .resolveProvider = true,
 
-                    };
-                    result.capabilities.semanticTokensProvider = lsp::SemanticTokensOptions{
-                        .legend = lsp::SemanticTokensLegend{
-                            .tokenTypes = {
-                                "namespace", "enum", "interface", "struct", "typeParameter",
-                                "parameter", "variable", "property", "enumMember", "event", "function", "method",
-                                "macro", "keyword", "modifier", "comment", "string", "number", "regexp", "operator",
-                                "decorator"
-                            },
-                            .tokenModifiers = {
-                                "declaration", "definition", "readonly", "static", "deprecated", "abstract",
-                                "async", "modification", "documentation", "defaultLibrary"
-                            }
-                        },
-                        .range = false,
-                        .full = true
-                    };
-                    result.capabilities.inlayHintProvider = lsp::InlayHintOptions{
-                        .resolveProvider = true
-                    };
-                    auto version = std::to_string(ZEUS_VERSION_MAJOR) + "." + std::to_string(ZEUS_VERSION_MINOR) + "." +
-                                   std::to_string(ZEUS_VERSION_PATCH);
-                    result.serverInfo = lsp::ServerInfo{.name = "zeusls", .version = version};
+            };
+            result.capabilities.semanticTokensProvider = lsp::SemanticTokensOptions{
+                .legend = lsp::SemanticTokensLegend{
+                    .tokenTypes = {
+                        "namespace", "enum", "interface", "struct", "typeParameter",
+                        "parameter", "variable", "property", "enumMember", "event", "function", "method",
+                        "macro", "keyword", "modifier", "comment", "string", "number", "regexp", "operator",
+                        "decorator"
+                    },
+                    .tokenModifiers = {
+                        "declaration", "definition", "readonly", "static", "deprecated", "abstract",
+                        "async", "modification", "documentation", "defaultLibrary"
+                    }
+                },
+                .range = false,
+                .full = true
+            };
+            result.capabilities.inlayHintProvider = lsp::InlayHintOptions{
+                .resolveProvider = true
+            };
+            auto version = std::to_string(ZEUS_VERSION_MAJOR) + "." + std::to_string(ZEUS_VERSION_MINOR) + "." +
+                           std::to_string(ZEUS_VERSION_PATCH);
+            result.serverInfo = lsp::ServerInfo{.name = "zeusls", .version = version};
 
-                    return lsp::requests::Initialize::Result{
-                        .capabilities = result.capabilities, .serverInfo = result.serverInfo
-                    };
-                })
-                .on<lsp::requests::Shutdown>([&]() {
-                    running = false;
-                    return lsp::requests::Shutdown::Result();
-                })
-                .on<lsp::notifications::Exit>([&]() {
-                    running = false;
-                })
-                .on<lsp::notifications::TextDocumentDidOpen>(
+            return lsp::requests::Initialize::Result{
+                .capabilities = result.capabilities, .serverInfo = result.serverInfo
+            };
+        });
+
+        m_endpoint.onTextDocumentDidOpen(
                     [&](lsp::notifications::TextDocumentDidOpen::Params &&params) {
                         // store document
                         auto uri = params.textDocument.uri;
@@ -345,7 +337,7 @@ void LanguageServer::handleRequest() {
 
                         // compute diagnostics asynchronously using a detached thread and send PublishDiagnostics
                         std::ignore = std::async(std::launch::deferred,
-                                                 [ uri = std::move(uri), text = std::move(text), &messageHandler, rtl =
+                                                 [ uri = std::move(uri), text = std::move(text), this, rtl =
                                                      this->m_options.stdlibDirectories, &cache = m_moduleCache,
                                                      &env = this->m_env
                                                  ]() {
@@ -360,13 +352,12 @@ void LanguageServer::handleRequest() {
                                                                  {
                                                                      .uri = toUri(file), .diagnostics = diagnostics
                                                                  };
-                                                         messageHandler.sendNotification<
-                                                             lsp::notifications::TextDocumentPublishDiagnostics>(
-                                                             std::move(params2));
+                                                         m_endpoint.textDocumentPublishDiagnostics(
+                                                             params2);
                                                      }
                                                  });
                     })
-                .on<lsp::notifications::TextDocumentDidChange>(
+                .onTextDocumentDidChange(
                     [&](lsp::notifications::TextDocumentDidChange::Params &&params) {
                         const auto &uri = params.textDocument.uri;
                         // content changes: for Full sync the first change contains whole text
@@ -379,7 +370,7 @@ void LanguageServer::handleRequest() {
                         auto *cache = &m_moduleCache;
                         // async diagnostics
                         std::ignore = std::async(std::launch::deferred,
-                                                 [ uri = uri, text = std::move(text), &messageHandler, rtl = this->
+                                                 [ uri = uri, text = std::move(text), this, rtl = this->
                                                      m_options.stdlibDirectories, cache,
                                                      &env = this->m_env]() {
                                                      const auto messages =
@@ -392,19 +383,18 @@ void LanguageServer::handleRequest() {
                                                                  {
                                                                      .uri = toUri(file), .diagnostics = diagnostics
                                                                  };
-                                                         messageHandler.sendNotification<
-                                                             lsp::notifications::TextDocumentPublishDiagnostics>(
-                                                             std::move(params2));
+                                                         m_endpoint.textDocumentPublishDiagnostics(
+                                                             params2);
                                                      }
                                                  }
                         );
                     })
-                .on<lsp::notifications::TextDocumentDidClose>(
+                .onTextDocumentDidClose(
                     [&](lsp::notifications::TextDocumentDidClose::Params &&params) {
                         m_openDocuments.erase(params.textDocument.uri.toString());
                         m_moduleCache.removeModule(params.textDocument.uri.toString());
                     })
-                .on<lsp::requests::TextDocumentDefinition>(
+                .onTextDocumentDefinition(
                     [&](lsp::requests::TextDocumentDefinition::Params &&params) {
                         try {
                             return findDefinition(params);
@@ -413,7 +403,7 @@ void LanguageServer::handleRequest() {
                             return lsp::requests::TextDocumentDefinition::Result{};
                         }
                     })
-                .on<lsp::requests::TextDocumentDiagnostic>(
+                .onTextDocumentDiagnostic(
                     [&](lsp::requests::TextDocumentDiagnostic::Params &&params) {
                         auto diagnosticsReport = lsp::requests::TextDocumentDiagnostic::Result();
                         const auto &uri = params.textDocument.uri;
@@ -433,7 +423,7 @@ void LanguageServer::handleRequest() {
                             std::cerr << "EXCEPTION: " << e.what() << std::endl;
                         }
                         return diagnosticsReport;
-                    }).on<lsp::requests::WorkspaceDiagnostic>(
+                    }).onWorkspaceDiagnostic(
                     [&](lsp::requests::WorkspaceDiagnostic::Params &&params) {
                         auto diagnosticsReport = lsp::requests::WorkspaceDiagnostic::Result();
                         std::map<lsp::Uri, lsp::WorkspaceFullDocumentDiagnosticReport> relatedDocuments;
@@ -455,38 +445,22 @@ void LanguageServer::handleRequest() {
 
                         return diagnosticsReport;
                     })
-                .on<lsp::requests::TextDocumentCompletion>(
+                .onTextDocumentCompletion(
                     [&](lsp::requests::TextDocumentCompletion::Params &&item) {
                         return findCompletions(item);
-                    }).on<lsp::requests::TextDocumentSemanticTokensFull>(
+                    }).onTextDocumentSemanticTokensFull(
                     [&](lsp::requests::TextDocumentSemanticTokensFull::Params &&params) {
                         return semanticTokensFull(std::move(params));
                     })
-                .on<lsp::requests::TextDocumentInlayHint>(
+                .onTextDocumentInlayHint(
                     [&](lsp::requests::TextDocumentInlayHint::Params &&params) {
                         return resolveInlayHints(std::move(params));
                     })
-                .on<lsp::requests::CompletionItemResolve>(
+                .onCompletionItemResolve(
                     [&](lsp::requests::CompletionItemResolve::Params &&params) {
-                        return resolveCompletionItem(std::move(params));
+                        return resolveCompletionItem(params);
                     });
-
-        // Main loop
-        while (running) {
-            try {
-                messageHandler.processNextMessage();
-                std::this_thread::sleep_for(std::chrono::milliseconds(1));
-            } catch (const lsp::MessageError &e) {
-                std::cerr << "LSP Exception: " << e.what() << "\n";
-                std::cerr << "LSP Exception code: " << e.code() << "\n";
-                if (e.data())
-                    std::cerr << "LSP Exception data: " << e.data().value().string() << "\n";
-                break;
-            } catch (const std::exception &e) {
-                std::cerr << "EXCEPTION: " << e.what() << std::endl;
-                break;
-            }
-        }
+        m_endpoint.runMessageLoop();
     } catch (const lsp::MessageError &e) {
         std::cerr << "LSP Exception: " << e.what() << "\n";
         std::cerr << "LSP Exception code: " << e.code() << "\n";

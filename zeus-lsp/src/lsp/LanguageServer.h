@@ -12,13 +12,10 @@
 #include "CompilerOptions.h"
 #include "Environment.h"
 #include "lsp/messages.h"
+#include "lsp/server_endpoint.h"
 #include "parser/module.h"
 #include "parser/Parser.h"
 
-// /home/stefan/projects/zeus-lang/cmake-build-debug/_deps/lsp-src/lsp
-namespace lsp {
-    struct CompletionList;
-}
 
 struct LspDocument {
     std::string uri;
@@ -31,6 +28,8 @@ class LanguageServer {
     env::Environment m_env;
     std::map<std::string, LspDocument> m_openDocuments;
     modules::ModuleCache m_moduleCache;
+    lsp::ServerEndpoint m_endpoint;
+    std::mutex m_documentsMutex;
 
     lsp::requests::TextDocumentDefinition::Result findDefinition(
         const lsp::requests::TextDocumentDefinition::Params &params);
