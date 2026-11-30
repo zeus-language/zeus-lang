@@ -1,4 +1,3 @@
-
 #pragma once
 #include <algorithm>
 
@@ -16,7 +15,13 @@ namespace types {
         }
     };
 
+    struct TypeCheckOptions {
+        bool checkUsage = true;
+    };
+
+
     void type_check(const std::shared_ptr<parser::Module> &module, const env::Environment &environment,
+                    const TypeCheckOptions &options,
                     TypeCheckResult &result);
 
     void evaluate_macros(std::shared_ptr<parser::Module> &module, const env::Environment &environment,

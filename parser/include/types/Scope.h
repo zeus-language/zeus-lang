@@ -14,10 +14,15 @@ namespace types {
 
 
     struct Variable {
-        std::string name;
+        [[nodiscard]] std::string name() const {
+            return nameToken.lexical();
+        }
+
+        Token nameToken;
         std::shared_ptr<VariableType> type;
         bool constant;
         std::optional<Constant> value;
+        size_t usage;
     };
 
     class Scope {
@@ -46,6 +51,8 @@ namespace types {
 
         [[nodiscard]] std::optional<Variable> findVariable(const std::string &name, bool includeParent = true) const;
 
+        [[nodiscard]] std::vector<Variable> unusedVariables() const;
+
         std::shared_ptr<Scope> parentScope() { return m_parentScope; }
 
         std::vector<std::shared_ptr<VariableType> > registeredTypes() const;
@@ -69,5 +76,7 @@ namespace types {
         std::vector<std::shared_ptr<VariableType> > findResolvedGenericTypes(
             const std::string &rawTypeName, const std::vector<std::shared_ptr<VariableType> > &resolvedTypes,
             bool matchPartial) const;
+
+        void increaseUsage(const std::string &name);
     };
 }

@@ -39,6 +39,13 @@ public:
     }
 };
 
+class CompilerTestWarning : public testing::TestWithParam<std::string> {
+protected:
+public:
+    static void SetUpTestSuite() {
+    }
+};
+
 class ArithmethicTestError : public testing::TestWithParam<std::string> {
 };
 
@@ -80,6 +87,7 @@ TEST_P(CompilerTest, TestNoError) {
     options.runProgram = true;
     options.buildMode = compiler::BuildMode::Debug;
     options.outputDirectory = std::filesystem::current_path();
+    options.checkUsage = false;
     compiler::parse_and_compile(options, environment, moduleCache, input_path, erstream, ostream);
 
     std::ifstream file;
@@ -129,6 +137,7 @@ TEST_P(CompilerIOTest, TestReadFileNoError) {
     moduleCache.clear();
 
     options.runProgram = true;
+    options.checkUsage = false;
     options.runArguments.push_back(output_path.string());
     options.buildMode = compiler::BuildMode::Debug;
     options.outputDirectory = std::filesystem::current_path();
@@ -223,6 +232,7 @@ TEST_P(CompilerTestError, CompilerTestWithError) {
     options.stdlibDirectories.insert("stdlib");
     options.stdlibDirectories.insert(base_path);
     options.colorOutput = false;
+    options.checkUsage = false;
     compiler::parse_and_compile(options, environment, moduleCache, input_path, erstream, ostream);
 
     std::ifstream file;
@@ -249,6 +259,45 @@ TEST_P(CompilerTestError, CompilerTestWithError) {
     ASSERT_EQ(ostream.str(), "");
 }
 
+TEST_P(CompilerTestWarning, CompilerTestWithWarning) {
+    // Inside a test, access the test parameter with the GetParam() method
+    // of the TestWithParam<T> class:
+    std::filesystem::path base_path = "warntests";
+    const auto &name = GetParam();
+    std::filesystem::path input_path = base_path / (name + ".zeus");
+    std::filesystem::path output_path = base_path / (name + ".txt");
+
+    ASSERT_TRUE(std::filesystem::exists(input_path));
+    ASSERT_TRUE(std::filesystem::exists(output_path));
+    std::stringstream erstream;
+    compiler::CompilerOptions options;
+    options.stdlibDirectories.insert("stdlib");
+    options.stdlibDirectories.insert(base_path);
+    options.colorOutput = false;
+    compiler::parse_and_typecheck(options, environment, moduleCache, input_path, erstream);
+
+    std::ifstream file;
+    std::istringstream is;
+    std::string s;
+    std::string group;
+
+    file.open(output_path, std::ios::in);
+
+    if (!file.is_open()) {
+        std::cerr << input_path.string() << "\n";
+        std::cerr << std::filesystem::absolute(input_path);
+        FAIL();
+    }
+    std::stringstream buffer;
+    buffer << file.rdbuf();
+    auto expected = buffer.str();
+    std::string placeholder = "FILENAME";
+    while (expected.find(placeholder) != std::string::npos)
+        expected = expected.replace(expected.find(placeholder), placeholder.size(), input_path.string());
+    std::cout << "expected: " << expected;
+    ASSERT_EQ(erstream.str(), expected);
+}
+
 TEST_P(ArithmethicTestError, ArithmethicErrorTests) {
     // Inside a test, access the test parameter with the GetParam() method
     // of the TestWithParam<T> class:
@@ -266,6 +315,7 @@ TEST_P(ArithmethicTestError, ArithmethicErrorTests) {
     options.stdlibDirectories.insert("stdlib");
     options.stdlibDirectories.insert(base_path);
     options.colorOutput = false;
+    options.checkUsage = false;
     compiler::parse_and_compile(options, environment, moduleCache, input_path, erstream, ostream);
 
     std::ifstream file;
@@ -423,6 +473,9 @@ INSTANTIATE_TEST_SUITE_P(CompilerTestWithError, CompilerTestError,
                              "interpolation-utf8-error","unimplemented-interface","interface-by-value",
                              "nonexaustive-enum-match","nonexaustive-enum-match2","union-tuple-type",
                              "union-struct-type", "struct-init-error","invalid_result","option_invalidtype"
+                         ));
+INSTANTIATE_TEST_SUITE_P(CompilerTestWithWarning, CompilerTestWarning,
+                         testing::Values("unused-variable"
                          ));
 INSTANTIATE_TEST_SUITE_P(ArithmeticErrorTests, ArithmethicTestError,
                          testing::Values( "arithmetic-bitwise-and-float",

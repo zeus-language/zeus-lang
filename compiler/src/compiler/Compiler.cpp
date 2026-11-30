@@ -66,7 +66,10 @@ namespace compiler {
             message.msg(errorStream, options.colorOutput);
         }
         types::TypeCheckResult typeCheckResult;
-        types::type_check(result.module, environment, typeCheckResult);
+        auto typeCheckOptions = types::TypeCheckOptions{
+            .checkUsage = options.checkUsage
+        };
+        types::type_check(result.module, environment, typeCheckOptions, typeCheckResult);
         for (auto &mod: result.module->modules) {
             moduleCache.addModule(mod->sourceFilePath.string(), mod);
         }
@@ -78,6 +81,42 @@ namespace compiler {
             compile(options, inputPath.filename().replace_extension().string(), errorStream, outputStream,
                     result.module, typeCheckResult.registeredTypes);
         }
+        typeCheckResult.registeredTypes.clear();
+        result.module = nullptr;
+    }
+
+    void parse_and_typecheck(const CompilerOptions &options, const env::Environment &environment,
+                             modules::ModuleCache &moduleCache, const std::filesystem::path &inputPath,
+                             std::ostream &errorStream) {
+        const auto content = read_file(inputPath);
+        if (!content.has_value()) {
+            std::cerr << "Error: Could not read file " << inputPath.string() << std::endl;
+            return;
+        }
+        const auto tokens = lexer::lex_file(inputPath.string(), content.value());
+
+        auto result = parser::parse_tokens(tokens);
+        const SourceLocation location = result.module->modulePath().empty()
+                                            ? SourceLocation{}
+                                            : result.module->modulePath()[0].source_location;
+        result.module->setModulePath({Token(inputPath.filename().string(), Token::IDENTIFIER, location)});
+
+        modules::include_modules(options.stdlibDirectories, moduleCache, environment, result);
+        for (const auto &message: result.messages) {
+            message.msg(errorStream, options.colorOutput);
+        }
+        types::TypeCheckResult typeCheckResult;
+        auto typeCheckOptions = types::TypeCheckOptions{
+            .checkUsage = options.checkUsage
+        };
+        types::type_check(result.module, environment, typeCheckOptions, typeCheckResult);
+        for (auto &mod: result.module->modules) {
+            moduleCache.addModule(mod->sourceFilePath.string(), mod);
+        }
+        for (const auto &message: typeCheckResult.messages) {
+            message.msg(errorStream, options.colorOutput);
+        }
+
         typeCheckResult.registeredTypes.clear();
         result.module = nullptr;
     }

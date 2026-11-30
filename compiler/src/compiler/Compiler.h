@@ -14,7 +14,11 @@ namespace compiler {
                  const std::shared_ptr<parser::Module> &module,
                  const std::vector<std::shared_ptr<types::VariableType> > &registeredTypes);
 
-    void parse_and_compile(const compiler::CompilerOptions &options, const env::Environment &environment,
+    void parse_and_compile(const CompilerOptions &options, const env::Environment &environment,
                            modules::ModuleCache &moduleCache, const std::filesystem::path &inputPath,
                            std::ostream &errorStream, std::ostream &outputStream);
+
+    void parse_and_typecheck(const CompilerOptions &options, const env::Environment &environment,
+                             modules::ModuleCache &moduleCache, const std::filesystem::path &inputPath,
+                             std::ostream &errorStream);
 }

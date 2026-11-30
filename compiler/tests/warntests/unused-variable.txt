@@ -1,0 +1,6 @@
+FILENAME:2:9: warn: The variable 'test' was not used.
+    let test = 0;
+        ^---
+FILENAME:4:13: warn: The variable 'x' was not used.
+        let x = i * 2;
+            ^

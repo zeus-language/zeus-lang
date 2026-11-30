@@ -24,6 +24,7 @@ namespace compiler {
         bool printAST = false;
         bool colorOutput = true;
         bool ggdb = false;
+        bool checkUsage = true;
         std::vector<std::string> runArguments;
         std::optional<std::string> fuseLd = std::nullopt;
     };
