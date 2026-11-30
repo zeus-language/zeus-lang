@@ -25,10 +25,17 @@ namespace types {
         size_t usage;
     };
 
+    struct FunctionUsage {
+        Token name;
+        std::string signature;
+        size_t usage;
+    };
+
     class Scope {
         std::shared_ptr<Scope> m_parentScope = nullptr;
         TypeRegistry m_typeRegistry;
         std::unordered_map<std::string, std::optional<Variable> > currentVariables;
+        std::vector<FunctionUsage> currentFunctionUsage;
 
     public:
         explicit Scope(const TypeRegistry &typeRegistry,
@@ -78,5 +85,11 @@ namespace types {
             bool matchPartial) const;
 
         void increaseUsage(const std::string &name);
+
+        [[nodiscard]] std::vector<FunctionUsage> unusedFunctions() const;
+
+        void registerFunctionUsage(FunctionUsage &&usage);
+
+        void increaseFunctionUsage(const std::string &signature);
     };
 }

@@ -148,3 +148,29 @@ void types::Scope::increaseUsage(const std::string &name) {
         m_parentScope->increaseUsage(name);
     }
 }
+
+std::vector<types::FunctionUsage> types::Scope::unusedFunctions() const {
+    std::vector<types::FunctionUsage> result;
+    for (const auto &val: currentFunctionUsage) {
+        if (val.usage == 0) {
+            result.emplace_back(val);
+        }
+    }
+    return result;
+}
+
+void types::Scope::registerFunctionUsage(FunctionUsage &&usage) {
+    currentFunctionUsage.emplace_back(usage);
+}
+
+void types::Scope::increaseFunctionUsage(const std::string &signature) {
+    for (auto &usage: currentFunctionUsage) {
+        if (usage.signature == signature) {
+            usage.usage++;
+            break;
+        }
+    }
+    if (m_parentScope != nullptr) {
+        m_parentScope->increaseFunctionUsage(signature);
+    }
+}

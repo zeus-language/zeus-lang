@@ -1,0 +1,3 @@
+FILENAME:1:4: warn: The function 'test()' was not used.
+fn test () : void {
+   ^---

@@ -108,6 +108,13 @@ namespace types {
                         .message = "The variable '" + var.name() + "' was not used."
                     });
                 }
+                for (auto &func: currentScope->unusedFunctions()) {
+                    messages.insert(parser::ParserMessasge{
+                        .outputType = parser::OutputType::WARN,
+                        .token = func.name,
+                        .message = "The function '" + func.signature + "' was not used."
+                    });
+                }
             }
             currentScope = currentScope->parentScope();
         }
@@ -2412,6 +2419,7 @@ namespace types {
             const auto modulePath = funcDef->modulePath();
             node->setNamespacePrefix(modulePath);
             node->setFunctionDefinition(funcDef);
+            context.currentScope->increaseFunctionUsage(node->functionSignature());
             return;
         }
         // look for variable with function name
@@ -3046,6 +3054,12 @@ namespace types {
                 "The 'main' function must have a return type of 'i32'."
             });
         }
+        if (node->functionName() != "main" && node->visibilityModifier() == ast::VisibilityModifier::PRIVATE) {
+            context.currentScope->registerFunctionUsage(FunctionUsage{
+                .name = node->expressionToken(),
+                .signature = node->functionSignature()
+            });
+        }
 
         if (node->returnType() and node->returnType().value()->fullTypeName() != "void" and !node->
             hasReturnStatement()) {
@@ -3171,6 +3185,7 @@ namespace types {
                 generateInitialValueForType(var.value, var.type)
             ));
             type_check_base(context.module->nodes.back().get(), context);
+            context.currentScope->increaseUsage(varToken.lexical());
         }
     }
 
@@ -3557,8 +3572,9 @@ namespace types {
             .options = options
         };
         type_check_internal(module, environment, context);
-        std::ranges::copy(context.messages, std::back_inserter(result.messages));
         result.registeredTypes = std::move(context.currentScope->registeredTypes());
+        context.endScope();
+        std::ranges::copy(context.messages, std::back_inserter(result.messages));
         context.currentScope = nullptr; // release scope memory
         context.module = nullptr;
     }

@@ -1,0 +1,8 @@
+fn test () : void {
+
+}
+
+// main is allways used
+fn main() : i32 {
+    return 0;
+}
