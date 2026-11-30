@@ -75,6 +75,9 @@ add_custom_command(TARGET zeus_test POST_BUILD
         ${CMAKE_SOURCE_DIR}/compiler/tests/errortests/ $<TARGET_FILE_DIR:zeus_test>/errortests/)
 add_custom_command(TARGET zeus_test POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_SOURCE_DIR}/compiler/tests/warntests/ $<TARGET_FILE_DIR:zeus_test>/warntests/)
+add_custom_command(TARGET zeus_test POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
         ${CMAKE_SOURCE_DIR}/compiler/tests/stdlib/ $<TARGET_FILE_DIR:zeus_test>/stdlib/)
 add_custom_command(TARGET zeus_test POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory

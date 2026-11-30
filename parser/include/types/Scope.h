@@ -14,16 +14,28 @@ namespace types {
 
 
     struct Variable {
-        std::string name;
+        [[nodiscard]] std::string name() const {
+            return nameToken.lexical();
+        }
+
+        Token nameToken;
         std::shared_ptr<VariableType> type;
         bool constant;
         std::optional<Constant> value;
+        size_t usage;
+    };
+
+    struct FunctionUsage {
+        Token name;
+        std::string signature;
+        size_t usage;
     };
 
     class Scope {
         std::shared_ptr<Scope> m_parentScope = nullptr;
         TypeRegistry m_typeRegistry;
         std::unordered_map<std::string, std::optional<Variable> > currentVariables;
+        std::vector<FunctionUsage> currentFunctionUsage;
 
     public:
         explicit Scope(const TypeRegistry &typeRegistry,
@@ -45,6 +57,8 @@ namespace types {
         void addVariable(const std::string &name, const Variable &var);
 
         [[nodiscard]] std::optional<Variable> findVariable(const std::string &name, bool includeParent = true) const;
+
+        [[nodiscard]] std::vector<Variable> unusedVariables() const;
 
         std::shared_ptr<Scope> parentScope() { return m_parentScope; }
 
@@ -69,5 +83,13 @@ namespace types {
         std::vector<std::shared_ptr<VariableType> > findResolvedGenericTypes(
             const std::string &rawTypeName, const std::vector<std::shared_ptr<VariableType> > &resolvedTypes,
             bool matchPartial) const;
+
+        void increaseUsage(const std::string &name);
+
+        [[nodiscard]] std::vector<FunctionUsage> unusedFunctions() const;
+
+        void registerFunctionUsage(FunctionUsage &&usage);
+
+        void increaseFunctionUsage(const std::string &signature);
     };
 }

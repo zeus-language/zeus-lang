@@ -122,7 +122,10 @@ static std::unordered_map<std::string, std::vector<parser::ParserMessasge> > col
     modules::include_modules(includeDirs, moduleCache, env, result);
 
     types::TypeCheckResult type_check_result;
-    types::type_check(result.module, env, type_check_result);
+    auto options = types::TypeCheckOptions{
+        .checkUsage = true
+    };
+    types::type_check(result.module, env, options, type_check_result);
 
     for (auto &mod: result.module->modules) {
         moduleCache.addModule(mod->sourceFilePath.string(), mod);
@@ -909,7 +912,10 @@ lsp::requests::TextDocumentCompletion::Result LanguageServer::findCompletions(
 
     modules::include_modules(this->m_options.stdlibDirectories, m_moduleCache, this->m_env, parseResult);
     types::TypeCheckResult typeCheckResult;
-    types::type_check(parseResult.module, this->m_env, typeCheckResult);
+    constexpr auto options = types::TypeCheckOptions{
+        .checkUsage = true
+    };
+    types::type_check(parseResult.module, this->m_env, options, typeCheckResult);
     for (auto &mod: parseResult.module->modules) {
         m_moduleCache.addModule(mod->sourceFilePath.string(), mod);
     }
@@ -999,7 +1005,10 @@ lsp::requests::TextDocumentDefinition::Result LanguageServer::findDefinition(
     std::cerr << "parsed tokens\n";
     modules::include_modules(this->m_options.stdlibDirectories, m_moduleCache, this->m_env, parseResult);
     types::TypeCheckResult typeCheckResult;
-    types::type_check(parseResult.module, this->m_env, typeCheckResult);
+    constexpr auto options = types::TypeCheckOptions{
+        .checkUsage = true
+    };
+    types::type_check(parseResult.module, this->m_env, options, typeCheckResult);
     std::cerr << "type checking finished\n";
     for (auto &mod: parseResult.module->modules) {
         m_moduleCache.addModule(mod->sourceFilePath.string(), mod);

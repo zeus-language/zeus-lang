@@ -57,6 +57,7 @@
 namespace types {
     struct Context {
         std::set<parser::ParserMessasge> messages;
+        TypeCheckOptions options;
         std::shared_ptr<parser::Module> module;
         std::shared_ptr<Scope> currentScope = std::make_shared<Scope>();
         ast::FunctionDefinitionBase *currentFunction = nullptr;
@@ -97,11 +98,31 @@ namespace types {
 
             return result;
         }
+
+        void endScope() {
+            if (options.checkUsage) {
+                for (auto &var: currentScope->unusedVariables()) {
+                    messages.insert(parser::ParserMessasge{
+                        .outputType = parser::OutputType::WARN,
+                        .token = var.nameToken,
+                        .message = "The variable '" + var.name() + "' was not used."
+                    });
+                }
+                for (auto &func: currentScope->unusedFunctions()) {
+                    messages.insert(parser::ParserMessasge{
+                        .outputType = parser::OutputType::WARN,
+                        .token = func.name,
+                        .message = "The function '" + func.signature + "' was not used."
+                    });
+                }
+            }
+            currentScope = currentScope->parentScope();
+        }
     };
 
-    bool to_bool(const Constant &constant) {
+    static bool to_bool(const Constant &constant) {
         if (std::holds_alternative<ast::NumberValue>(constant)) {
-            auto value = std::get<ast::NumberValue>(constant);
+            const auto value = std::get<ast::NumberValue>(constant);
             if (std::holds_alternative<int64_t>(value)) {
                 return std::get<int64_t>(value) != 0;
             } else if (std::holds_alternative<uint64_t>(value)) {
@@ -121,8 +142,8 @@ namespace types {
         assert(false && "unknown alternative in constant");
     }
 
-    ast::NumberValue boolValue(bool value) {
-        return ast::NumberValue(value);
+    static ast::NumberValue boolValue(bool value) {
+        return {value};
     }
 
     ast::NumberValue operator+(const ast::NumberValue &lhs, const ast::NumberValue &rhs) {
@@ -659,7 +680,7 @@ namespace types {
                 });
             } else {
                 auto variable = Variable{
-                    .name = memberName.lexical(),
+                    .nameToken = memberName,
                     .type = field->type,
 
                 };
@@ -676,11 +697,11 @@ namespace types {
         if (lhs->expressionType() && node->rhs()->expressionType()) {
             if (lhs->expressionType().value() != node->rhs()->expressionType().value()) {
                 context.messages.insert({
-                    parser::OutputType::ERROR,
-                    node->expressionToken(),
-                    "Type mismatch in binary assignment: LHS is of type '" +
-                    lhs->expressionType().value()->name() + "' but RHS is of type '" +
-                    node->rhs()->expressionType().value()->name() + "'."
+                    .outputType = parser::OutputType::ERROR,
+                    .token = node->expressionToken(),
+                    .message = "Type mismatch in binary assignment: LHS is of type '" +
+                               lhs->expressionType().value()->name() + "' but RHS is of type '" +
+                               node->rhs()->expressionType().value()->name() + "'."
                 });
             } else {
                 node->setExpressionType(lhs->expressionType().value());
@@ -771,7 +792,7 @@ namespace types {
                 break;
             }
             auto variable = Variable{
-                .name = node->memberNames()[i].lexical(),
+                .nameToken = node->memberNames()[i],
                 .type = fields[i],
             };
             context.currentScope->addVariable(node->memberNames()[i].lexical(), variable);
@@ -857,7 +878,7 @@ namespace types {
             node->setResolvedReturnType(context.currentScope->getTypeByName("void").value());
         }
 
-        context.currentScope = context.currentScope->parentScope();
+        context.endScope();
     }
 
 
@@ -870,7 +891,7 @@ namespace types {
         for (auto &stmt: node->statements()) {
             type_check_base(stmt.get(), context);
         }
-        context.currentScope = context.currentScope->parentScope();
+        context.endScope();
         if (!node->statements().empty() && node->statements().back()->expressionType()) {
             node->setExpressionType(node->statements().back()->expressionType().value());
         }
@@ -919,7 +940,7 @@ namespace types {
                     node->expressionToken(),
                     "Type '" + instanceType->name() + "' does not have a method named '" + methodName + "'."
                 });
-                context.currentScope = context.currentScope->parentScope();
+                context.endScope();
                 return;
             }
 
@@ -931,7 +952,7 @@ namespace types {
                 context.currentScope = std::make_shared<Scope>(context.typeRegistry, context.currentScope);
 
                 type_check_base(method.get(), context);
-                context.currentScope = context.currentScope->parentScope();
+                context.endScope();
 
                 bool allParamsMatch = true;
                 for (size_t i = 1; i < method->args().size(); ++i) {
@@ -1104,7 +1125,7 @@ namespace types {
                 node->expressionToken(),
                 "Type '" + instanceType->name() + "' does not support method calls."
             });
-            context.currentScope = context.currentScope->parentScope();
+            context.endScope();
             return;
         }
 
@@ -1120,7 +1141,8 @@ namespace types {
         }
         if (matchedMethod->expressionType())
             node->setExpressionType(matchedMethod->expressionType().value());
-        context.currentScope = context.currentScope->parentScope();
+        context.endScope();
+        context.currentScope->increaseFunctionUsage(node->functionSignature());
     }
 
     void type_check(ast::EnumValue *node, Context &context) {
@@ -1701,19 +1723,21 @@ namespace types {
         if (const auto arrayType = dynamic_cast<ArrayType *>(varType.value().get())) {
             node->setExpressionType(arrayType->baseType());
             context.currentScope->addVariable(node->iteratorToken().lexical(), Variable{
-                                                  node->iteratorToken().lexical(), arrayType->baseType(),
-                                                  false
+                                                  .nameToken = node->iteratorToken(),
+                                                  .type = arrayType->baseType(),
+                                                  .constant = false
+
                                               });
         } else if (const auto sliceType = dynamic_cast<SliceType *>(varType.value().get())) {
             node->setExpressionType(sliceType->baseType());
             context.currentScope->addVariable(node->iteratorToken().lexical(), Variable{
-                                                  node->iteratorToken().lexical(), sliceType->baseType(),
+                                                  node->iteratorToken(), sliceType->baseType(),
                                                   false
                                               });
         } else {
             node->setExpressionType(varType.value());
             context.currentScope->addVariable(node->iteratorToken().lexical(), Variable{
-                                                  node->iteratorToken().lexical(), varType.value(),
+                                                  node->iteratorToken(), varType.value(),
                                                   false
                                               });
         }
@@ -2074,6 +2098,7 @@ namespace types {
             return;
         }
         if (var->type) {
+            context.currentScope->increaseUsage(var->name());
             node->setExpressionType(var->type);
             node->setConstant(var->constant);
         } else {
@@ -2395,6 +2420,7 @@ namespace types {
             const auto modulePath = funcDef->modulePath();
             node->setNamespacePrefix(modulePath);
             node->setFunctionDefinition(funcDef);
+            context.currentScope->increaseFunctionUsage(node->functionSignature());
             return;
         }
         // look for variable with function name
@@ -2429,6 +2455,8 @@ namespace types {
                         }
                     }
                     if (argsMatch) {
+                        context.currentScope->increaseUsage(var->name());
+
                         node->setExpressionType(funcType->returnType());
                         functionMatchFound = true;
                         return;
@@ -2704,12 +2732,13 @@ namespace types {
             }
             node->setExpressionType(varType.value());
         }
-        const auto varName = node->expressionToken().lexical();
+        const auto nameToken = node->expressionToken();
+        const auto varName = nameToken.lexical();
         if (context.currentScope->findVariable(varName)) {
             context.messages.insert({
-                parser::OutputType::ERROR,
-                node->expressionToken(),
-                "Variable '" + varName + "' is already declared in this scope."
+                .outputType = parser::OutputType::ERROR,
+                .token = node->expressionToken(),
+                .message = "Variable '" + varName + "' is already declared in this scope."
             });
             return;
         }
@@ -2745,9 +2774,10 @@ namespace types {
                               : std::nullopt;
         context.currentScope->addVariable(varName,
                                           Variable{
-                                              varName, varType.value_or(nullptr),
-                                              node->constant(),
-                                              constValue
+                                              .nameToken = nameToken, .type = varType.value_or(nullptr),
+                                              .constant = node->constant(),
+                                              .value = constValue,
+                                              .usage = 0
                                           });
         if (varType) {
             context.currentScope->registerType(varType.value());
@@ -2775,39 +2805,40 @@ namespace types {
         const auto var = context.currentScope->findVariable(node->expressionToken().lexical());
         if (!var) {
             context.messages.insert({
-                parser::OutputType::ERROR,
-                node->expressionToken(),
-                "Variable '" + node->expressionToken().lexical() + "' is not declared in this scope."
+                .outputType = parser::OutputType::ERROR,
+                .token = node->expressionToken(),
+                .message = "Variable '" + node->expressionToken().lexical() + "' is not declared in this scope."
             });
             return;
         }
         if (var->constant) {
             context.messages.insert({
-                parser::OutputType::ERROR,
-                node->expressionToken(),
-                "Cannot assign to constant variable '" + node->expressionToken().lexical() + "'."
+                .outputType = parser::OutputType::ERROR,
+                .token = node->expressionToken(),
+                .message = "Cannot assign to constant variable '" + node->expressionToken().lexical() + "'."
             });
             return;
         }
         if (node->expression()->expressionType() && var->type) {
             if (*node->expression()->expressionType().value() != *var->type) {
                 context.messages.insert({
-                    parser::OutputType::ERROR,
-                    node->expression()->expressionToken(),
-                    "Type mismatch in variable assignment: variable '" + node->expressionToken().lexical() +
-                    "' is of type '" + var->type->name() + "', but assigned expression is of type '" +
-                    node->expression()->expressionType().value()->name() + "'."
+                    .outputType = parser::OutputType::ERROR,
+                    .token = node->expression()->expressionToken(),
+                    .message = "Type mismatch in variable assignment: variable '" + node->expressionToken().lexical() +
+                               "' is of type '" + var->type->name() + "', but assigned expression is of type '" +
+                               node->expression()->expressionType().value()->name() + "'."
                 });
                 return;
             }
         } else {
             context.messages.insert({
-                parser::OutputType::ERROR,
-                node->expression()->expressionToken(),
-                "Could not determine types in variable assignment."
+                .outputType = parser::OutputType::ERROR,
+                .token = node->expression()->expressionToken(),
+                .message = "Could not determine types in variable assignment."
             });
             return;
         }
+        context.currentScope->increaseUsage(var->name());
     }
 
     void eval_function(ast::FunctionDefinition *node, Context &context);
@@ -2869,7 +2900,8 @@ namespace types {
                 });
             }
             context.currentScope->addVariable(arg.name.lexical(), Variable{
-                                                  arg.name.lexical(), arg.type.value_or(nullptr), arg.isConstant
+                                                  .nameToken = arg.name, .type = arg.type.value_or(nullptr),
+                                                  .constant = arg.isConstant
                                               });
         }
         bool hasReturnStatement = false;
@@ -3004,7 +3036,7 @@ namespace types {
             }
 
             context.currentScope->addVariable(arg.name.lexical(), Variable{
-                                                  arg.name.lexical(), arg.type.value_or(nullptr), arg.isConstant
+                                                  arg.name, arg.type.value_or(nullptr), arg.isConstant
                                               });
         }
         const auto oldFunction = context.currentFunction;
@@ -3013,7 +3045,7 @@ namespace types {
             type_check_base(stmt.get(), context);
         }
         context.currentFunction = oldFunction;
-        context.currentScope = context.currentScope->parentScope();
+        context.endScope();
         if (node->functionName() == "main" and (!node->returnType() or node->returnType().value()->fullTypeName() !=
                                                 "i32")) {
             // main function must return i32
@@ -3021,6 +3053,12 @@ namespace types {
                 parser::OutputType::ERROR,
                 node->expressionToken(),
                 "The 'main' function must have a return type of 'i32'."
+            });
+        }
+        if (node->functionName() != "main" && node->visibilityModifier() == ast::VisibilityModifier::PRIVATE) {
+            context.currentScope->registerFunctionUsage(FunctionUsage{
+                .name = node->expressionToken(),
+                .signature = node->functionSignature()
             });
         }
 
@@ -3069,7 +3107,7 @@ namespace types {
             }
         }
 
-        context.currentScope = context.currentScope->parentScope();
+        context.endScope();
 
         if (node->returnType()) {
             if (const auto returnType = resolveFromRawType(node->returnType().value(), context.currentScope))
@@ -3148,6 +3186,7 @@ namespace types {
                 generateInitialValueForType(var.value, var.type)
             ));
             type_check_base(context.module->nodes.back().get(), context);
+            context.currentScope->increaseUsage(varToken.lexical());
         }
     }
 
@@ -3333,7 +3372,7 @@ namespace types {
         }
 
         structDecl->setExpressionType(type);
-        context.currentScope = parentScope;
+        context.endScope();
     }
 
     static void process_union_declaration(ast::UnionDeclaration *unionDecl, Context &context) {
@@ -3528,11 +3567,15 @@ namespace types {
     }
 
     void type_check(const std::shared_ptr<parser::Module> &module, const env::Environment &environment,
+                    const TypeCheckOptions &options,
                     TypeCheckResult &result) {
-        Context context;
+        auto context = Context{
+            .options = options
+        };
         type_check_internal(module, environment, context);
-        std::ranges::copy(context.messages, std::back_inserter(result.messages));
         result.registeredTypes = std::move(context.currentScope->registeredTypes());
+        context.endScope();
+        std::ranges::copy(context.messages, std::back_inserter(result.messages));
         context.currentScope = nullptr; // release scope memory
         context.module = nullptr;
     }

@@ -193,7 +193,6 @@ struct string {
         let mut i : i32 = 0;
         let mut length : u32 = 0 as u32;
         while s[i] != 0 as u8 {
-            let byte : u8 = s[i];
             let codepoint : u32 = utf8_codepoint_from_offset(s,i);
             let len = utf8_codepoint_length(codepoint) as i32;
 
@@ -347,7 +346,6 @@ pub fn utf8_string_length(s : *u8) : u32 {
 
     while s[i] != 0 as u8 {
         length = length + 1 as u32;
-        let byte : u8 = s[i];
         let codepoint : u32 = utf8_codepoint_from_offset(s,i);
         let len = utf8_codepoint_length(codepoint) as i32;
         i = i + len;

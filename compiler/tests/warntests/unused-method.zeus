@@ -1,0 +1,13 @@
+
+struct Test {
+    test : i32,
+    // private method that was never called
+    fn method(self : mut &Test) : void {
+        self.test++;
+    }
+}
+
+
+fn main() : i32 {
+    return 0;
+}

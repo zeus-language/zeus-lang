@@ -5,6 +5,7 @@
 #include "types/Scope.h"
 
 #include <algorithm>
+#include <ranges>
 
 types::Scope::Scope(const TypeRegistry &typeRegistry,
                     const std::shared_ptr<Scope> &parentScope) : m_parentScope(parentScope),
@@ -66,6 +67,16 @@ std::optional<types::Variable> types::Scope::findVariable(const std::string &nam
     return std::nullopt;
 }
 
+std::vector<types::Variable> types::Scope::unusedVariables() const {
+    std::vector<Variable> result;
+    for (const auto &variable: currentVariables | std::views::values) {
+        if (variable.has_value() && variable->usage == 0) {
+            result.emplace_back(variable.value());
+        }
+    }
+    return result;
+}
+
 std::vector<std::shared_ptr<types::VariableType> > types::Scope::registeredTypes() const {
     auto types = m_typeRegistry.registeredTypes();
     if (m_parentScope != nullptr) {
@@ -125,4 +136,41 @@ std::vector<std::shared_ptr<types::VariableType> > types::Scope::findResolvedGen
         return m_parentScope->findResolvedGenericTypes(rawTypeName, resolvedTypes, matchPartial);
     }
     return result;
+}
+
+void types::Scope::increaseUsage(const std::string &name) {
+    if (const auto it = currentVariables.find(name); it != currentVariables.end()) {
+        it->second->usage++;
+        return;
+    }
+
+    if (m_parentScope != nullptr) {
+        m_parentScope->increaseUsage(name);
+    }
+}
+
+std::vector<types::FunctionUsage> types::Scope::unusedFunctions() const {
+    std::vector<types::FunctionUsage> result;
+    for (const auto &val: currentFunctionUsage) {
+        if (val.usage == 0) {
+            result.emplace_back(val);
+        }
+    }
+    return result;
+}
+
+void types::Scope::registerFunctionUsage(FunctionUsage &&usage) {
+    currentFunctionUsage.emplace_back(usage);
+}
+
+void types::Scope::increaseFunctionUsage(const std::string &signature) {
+    for (auto &usage: currentFunctionUsage) {
+        if (usage.signature == signature) {
+            usage.usage++;
+            break;
+        }
+    }
+    if (m_parentScope != nullptr) {
+        m_parentScope->increaseFunctionUsage(signature);
+    }
 }
