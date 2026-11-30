@@ -940,7 +940,7 @@ namespace types {
                     node->expressionToken(),
                     "Type '" + instanceType->name() + "' does not have a method named '" + methodName + "'."
                 });
-                context.currentScope = context.currentScope->parentScope();
+                context.endScope();
                 return;
             }
 
@@ -952,7 +952,7 @@ namespace types {
                 context.currentScope = std::make_shared<Scope>(context.typeRegistry, context.currentScope);
 
                 type_check_base(method.get(), context);
-                context.currentScope = context.currentScope->parentScope();
+                context.endScope();
 
                 bool allParamsMatch = true;
                 for (size_t i = 1; i < method->args().size(); ++i) {
@@ -1125,7 +1125,7 @@ namespace types {
                 node->expressionToken(),
                 "Type '" + instanceType->name() + "' does not support method calls."
             });
-            context.currentScope = context.currentScope->parentScope();
+            context.endScope();
             return;
         }
 
@@ -1141,7 +1141,8 @@ namespace types {
         }
         if (matchedMethod->expressionType())
             node->setExpressionType(matchedMethod->expressionType().value());
-        context.currentScope = context.currentScope->parentScope();
+        context.endScope();
+        context.currentScope->increaseFunctionUsage(node->functionSignature());
     }
 
     void type_check(ast::EnumValue *node, Context &context) {
@@ -3371,7 +3372,7 @@ namespace types {
         }
 
         structDecl->setExpressionType(type);
-        context.currentScope = parentScope;
+        context.endScope();
     }
 
     static void process_union_declaration(ast::UnionDeclaration *unionDecl, Context &context) {

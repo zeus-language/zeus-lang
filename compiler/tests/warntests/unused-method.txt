@@ -1,0 +1,3 @@
+FILENAME:5:8: warn: The function 'method(&Test)' was not used.
+    fn method(self : mut &Test) : void {
+       ^-----

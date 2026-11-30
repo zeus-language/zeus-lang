@@ -475,7 +475,7 @@ INSTANTIATE_TEST_SUITE_P(CompilerTestWithError, CompilerTestError,
                              "union-struct-type", "struct-init-error","invalid_result","option_invalidtype"
                          ));
 INSTANTIATE_TEST_SUITE_P(CompilerTestWithWarning, CompilerTestWarning,
-                         testing::Values("unused-variable","unused-function"
+                         testing::Values("unused-variable","unused-function", "unused-method"
                          ));
 INSTANTIATE_TEST_SUITE_P(ArithmeticErrorTests, ArithmethicTestError,
                          testing::Values( "arithmetic-bitwise-and-float",
