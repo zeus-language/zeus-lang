@@ -34,13 +34,19 @@ macro(package_add_test TESTNAME)
     target_link_libraries(${TESTNAME} ${llvm_libs} parser)
     set(TEST_WORKING_DIRECTORY "${PROJECT_BINARY_DIR}/tests")
 
-    # gtest_discover_tests replaces gtest_add_tests,
-    # see https://cmake.org/cmake/help/v3.10/module/GoogleTest.html for more options to pass to it
-    gtest_discover_tests(${TESTNAME}
-            # set a working directory so your project root so that you can find test data via paths relative to the project root
-            WORKING_DIRECTORY $<TARGET_FILE_DIR:zeus_test>
-            PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY "$<TARGET_FILE_DIR:zeus_test>"
-    )
+    if (WIN32)
+        # Avoid starting the test executable separately for every GoogleTest case on Windows.
+        add_test(NAME ${TESTNAME} COMMAND $<TARGET_FILE:${TESTNAME}>)
+        set_tests_properties(${TESTNAME} PROPERTIES
+                WORKING_DIRECTORY "$<TARGET_FILE_DIR:${TESTNAME}>"
+                VS_DEBUGGER_WORKING_DIRECTORY "$<TARGET_FILE_DIR:${TESTNAME}>"
+        )
+    else ()
+        gtest_discover_tests(${TESTNAME}
+                WORKING_DIRECTORY $<TARGET_FILE_DIR:${TESTNAME}>
+                PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY "$<TARGET_FILE_DIR:${TESTNAME}>"
+        )
+    endif ()
     set_target_properties(${TESTNAME} PROPERTIES FOLDER tests)
 endmacro()
 
@@ -51,10 +57,18 @@ macro(package_add_test_with_libraries TESTNAME FILES LIBRARIES TEST_WORKING_DIRE
     target_link_libraries(${TESTNAME} ${llvm_libs})
 
     target_link_libraries(${TESTNAME} gtest gmock gtest_main ${LIBRARIES})
-    gtest_discover_tests(${TESTNAME}
-            WORKING_DIRECTORY ${TEST_WORKING_DIRECTORY}
-            PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY "${TEST_WORKING_DIRECTORY}"
-    )
+    if (WIN32)
+        add_test(NAME ${TESTNAME} COMMAND $<TARGET_FILE:${TESTNAME}>)
+        set_tests_properties(${TESTNAME} PROPERTIES
+                WORKING_DIRECTORY "${TEST_WORKING_DIRECTORY}"
+                VS_DEBUGGER_WORKING_DIRECTORY "${TEST_WORKING_DIRECTORY}"
+        )
+    else ()
+        gtest_discover_tests(${TESTNAME}
+                WORKING_DIRECTORY ${TEST_WORKING_DIRECTORY}
+                PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY "${TEST_WORKING_DIRECTORY}"
+        )
+    endif ()
     set_target_properties(${TESTNAME} PROPERTIES FOLDER tests)
 endmacro()
 
@@ -82,4 +96,3 @@ add_custom_command(TARGET zeus_test POST_BUILD
 add_custom_command(TARGET zeus_test POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory
         ${CMAKE_SOURCE_DIR}/stdlib/ $<TARGET_FILE_DIR:zeus_test>/stdlib/)
-
