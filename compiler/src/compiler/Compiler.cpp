@@ -12,13 +12,13 @@
 #include "types/TypeChecker.h"
 
 namespace compiler {
-    void compile(CompilerOptions options, const std::string &moduleName,
+    bool compile(CompilerOptions options, const std::string &moduleName,
                  std::ostream &errorStream,
                  std::ostream &outputStream,
                  const std::shared_ptr<parser::Module> &module,
                  const std::vector<std::shared_ptr<types::VariableType> > &registeredTypes) {
-        llvm_backend::generateExecutable(options, moduleName, errorStream, outputStream,
-                                         module, registeredTypes);
+        return llvm_backend::generateExecutable(options, moduleName, errorStream, outputStream,
+                                                module, registeredTypes);
     }
 
     std::optional<std::string> read_file(const std::filesystem::path &inputPath) {
@@ -42,7 +42,7 @@ namespace compiler {
         return buffer;
     }
 
-    void parse_and_compile(const compiler::CompilerOptions &options,
+    bool parse_and_compile(const compiler::CompilerOptions &options,
                            const env::Environment &environment,
                            modules::ModuleCache &moduleCache,
                            const std::filesystem::path &inputPath,
@@ -51,7 +51,7 @@ namespace compiler {
         const auto content = read_file(inputPath);
         if (!content.has_value()) {
             std::cerr << "Error: Could not read file " << inputPath.string() << std::endl;
-            return;
+            return false;
         }
         const auto tokens = lexer::lex_file(inputPath.string(), content.value());
 
@@ -76,13 +76,14 @@ namespace compiler {
         for (const auto &message: typeCheckResult.messages) {
             message.msg(errorStream, options.colorOutput);
         }
-
+        bool isOk = false;
         if (!result.hasError() && !typeCheckResult.hasError()) {
-            compile(options, inputPath.filename().replace_extension().string(), errorStream, outputStream,
-                    result.module, typeCheckResult.registeredTypes);
+            isOk = compile(options, inputPath.filename().replace_extension().string(), errorStream, outputStream,
+                           result.module, typeCheckResult.registeredTypes);
         }
         typeCheckResult.registeredTypes.clear();
         result.module = nullptr;
+        return isOk;
     }
 
     void parse_and_typecheck(const CompilerOptions &options, const env::Environment &environment,

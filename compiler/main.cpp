@@ -77,9 +77,10 @@ int main(int args, char **argv) {
     }
     options.stdlibDirectories.insert(file_path.parent_path() / "stdlib");
     options.stdlibDirectories.insert(file_path.parent_path());
-    env::Environment env = env::buildEnvironment();
+    const env::Environment env = env::buildEnvironment();
     modules::ModuleCache moduleCache(true);
-    compiler::parse_and_compile(options, env, moduleCache, file_path, std::cerr, std::cout);
+    if (!compiler::parse_and_compile(options, env, moduleCache, file_path, std::cerr, std::cout))
+        return 1;
 
 
     return 0;

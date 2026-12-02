@@ -1,4 +1,3 @@
-
 #pragma once
 #include <string>
 #include <vector>
@@ -10,8 +9,8 @@
 namespace llvm_backend {
     void initializeLLVMBackend();
 
-    void generateExecutable(const compiler::CompilerOptions &options, const std::string &moduleName,
-                            std::ostream &errorStream,
-                            std::ostream &outputStream, const std::shared_ptr<parser::Module> &module,
-                            const std::vector<std::shared_ptr<types::VariableType> > &registeredTypes);
+    [[nodiscard]] bool generateExecutable(const compiler::CompilerOptions &options, const std::string &moduleName,
+                                          std::ostream &errorStream,
+                                          std::ostream &outputStream, const std::shared_ptr<parser::Module> &module,
+                                          const std::vector<std::shared_ptr<types::VariableType> > &registeredTypes);
 }
