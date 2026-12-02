@@ -88,7 +88,8 @@ TEST_P(CompilerTest, TestNoError) {
     options.buildMode = compiler::BuildMode::Debug;
     options.outputDirectory = std::filesystem::current_path();
     options.checkUsage = false;
-    compiler::parse_and_compile(options, environment, moduleCache, input_path, erstream, ostream);
+    bool isOk = compiler::parse_and_compile(options, environment, moduleCache, input_path, erstream, ostream);
+    ASSERT_TRUE(isOk);
 
     std::ifstream file;
     std::istringstream is;
@@ -142,7 +143,8 @@ TEST_P(CompilerIOTest, TestReadFileNoError) {
     options.buildMode = compiler::BuildMode::Debug;
     options.outputDirectory = std::filesystem::current_path();
 
-    compiler::parse_and_compile(options, environment, moduleCache, input_path, erstream, ostream);
+    bool isOk = compiler::parse_and_compile(options, environment, moduleCache, input_path, erstream, ostream);
+    ASSERT_TRUE(isOk);
 
 
     std::ifstream file;
@@ -187,8 +189,8 @@ TEST_P(ProjectEulerTest, TestNoError) {
 
     options.runProgram = true;
     options.outputDirectory = std::filesystem::current_path();
-    compiler::parse_and_compile(options, environment, moduleCache, input_path, erstream, ostream);
-
+    bool isOk = compiler::parse_and_compile(options, environment, moduleCache, input_path, erstream, ostream);
+    ASSERT_TRUE(isOk);
     std::ifstream file;
     std::istringstream is;
     std::string s;
@@ -233,8 +235,8 @@ TEST_P(CompilerTestError, CompilerTestWithError) {
     options.stdlibDirectories.insert(base_path);
     options.colorOutput = false;
     options.checkUsage = false;
-    compiler::parse_and_compile(options, environment, moduleCache, input_path, erstream, ostream);
-
+    bool isOk = compiler::parse_and_compile(options, environment, moduleCache, input_path, erstream, ostream);
+    ASSERT_FALSE(isOk);
     std::ifstream file;
     std::istringstream is;
     std::string s;
@@ -316,7 +318,8 @@ TEST_P(ArithmethicTestError, ArithmethicErrorTests) {
     options.stdlibDirectories.insert(base_path);
     options.colorOutput = false;
     options.checkUsage = false;
-    compiler::parse_and_compile(options, environment, moduleCache, input_path, erstream, ostream);
+    bool isOk = compiler::parse_and_compile(options, environment, moduleCache, input_path, erstream, ostream);
+    ASSERT_FALSE(isOk);
 
     std::ifstream file;
     std::istringstream is;
@@ -362,7 +365,8 @@ TEST_P(PanicTest, PanicTest) {
     options.colorOutput = false;
     options.runProgram = true;
     options.outputDirectory = std::filesystem::current_path();
-    compiler::parse_and_compile(options, environment, moduleCache, input_path, erstream, ostream);
+    bool isOk = compiler::parse_and_compile(options, environment, moduleCache, input_path, erstream, ostream);
+    ASSERT_FALSE(isOk);
 
     std::ifstream file;
     std::istringstream is;
@@ -420,7 +424,8 @@ TEST_P(EncodingTest, TestNoError) {
     options.runProgram = true;
     options.buildMode = compiler::BuildMode::Debug;
     options.outputDirectory = std::filesystem::current_path();
-    compiler::parse_and_compile(options, environment, moduleCache, input_path, erstream, ostream);
+    bool isOk = compiler::parse_and_compile(options, environment, moduleCache, input_path, erstream, ostream);
+    ASSERT_TRUE(isOk);
 
     std::ifstream file;
     std::istringstream is;

@@ -2181,9 +2181,7 @@ namespace llvm_backend {
 
         llvmState.Builder->SetInsertPoint(ThenBB);
 
-        for (auto &exp: node->ifBlock()->statements()) {
-            codegen_base(exp.get(), llvmState);
-        }
+        codegen_base(node->ifBlock(), llvmState);
 
         if (!llvmState.currentBreakBlock.BlockUsed)
             llvmState.Builder->CreateBr(MergeBB);
@@ -2193,9 +2191,8 @@ namespace llvm_backend {
             TheFunction->insert(TheFunction->end(), ElseBB);
             llvmState.Builder->SetInsertPoint(ElseBB);
 
-            for (auto &exp: node->elseBlock().value()->statements()) {
-                codegen_base(exp.get(), llvmState);
-            }
+            codegen_base(node->elseBlock().value(), llvmState);
+
             if (!llvmState.currentBreakBlock.BlockUsed)
                 llvmState.Builder->CreateBr(MergeBB);
         } else {
@@ -3517,7 +3514,7 @@ namespace llvm_backend {
     }
 }
 
-void llvm_backend::generateExecutable(const compiler::CompilerOptions &options, const std::string &moduleName,
+bool llvm_backend::generateExecutable(const compiler::CompilerOptions &options, const std::string &moduleName,
                                       std::ostream &errorStream,
                                       std::ostream &outputStream,
                                       const std::shared_ptr<parser::Module> &module,
@@ -3532,7 +3529,7 @@ void llvm_backend::generateExecutable(const compiler::CompilerOptions &options, 
     auto Target = llvm::TargetRegistry::lookupTarget(TargetTriple, Error);
     if (!Target) {
         llvm::errs() << Error << "\n" << "Tiplet: " << TargetTriple << "\n";
-        return;
+        return false;
     }
     auto CPU = "generic";
     auto Features = "";
@@ -3577,7 +3574,7 @@ void llvm_backend::generateExecutable(const compiler::CompilerOptions &options, 
 
     if (EC) {
         llvm::errs() << "Could not open file: " << EC.message();
-        return;
+        return false;
     }
 
     llvm::legacy::PassManager pass;
@@ -3592,7 +3589,7 @@ void llvm_backend::generateExecutable(const compiler::CompilerOptions &options, 
 
     if (TheTargetMachine->addPassesToEmitFile(pass, dest, nullptr, llvm::CodeGenFileType::ObjectFile)) {
         llvm::errs() << "TheTargetMachine can't emit a file of this type";
-        return;
+        return false;
     }
     if (options.printLLVMIR) {
         context.TheModule->print(llvm::errs(), nullptr, false, false);
@@ -3604,7 +3601,9 @@ void llvm_backend::generateExecutable(const compiler::CompilerOptions &options, 
     dest.close();
 
 
-    llvm::verifyModule(*context.TheModule, &llvm::errs());
+    if (llvm::verifyModule(*context.TheModule, &llvm::errs())) {
+        return false;
+    }
 
 
     llvm::outs() << "Wrote " << objectFileName.string() << "\n";
@@ -3644,13 +3643,15 @@ void llvm_backend::generateExecutable(const compiler::CompilerOptions &options, 
 
     if (!link_modules(errorStream, basePath, executableName, flags, objectFiles)) {
         delete TheTargetMachine;
-        return;
+        return false;
     }
 
     if (options.runProgram) {
         if (!execute_command(outputStream, errorStream, (basePath / executableName).string(), options.runArguments)) {
             errorStream << "program could not be executed!\n";
+            return false;
         }
     }
     delete TheTargetMachine;
+    return true;
 }

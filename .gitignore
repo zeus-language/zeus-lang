@@ -4,3 +4,5 @@
 .vscode
 /.cache/
 /build_test
+out/
+/.vs/

@@ -1,117 +1,131 @@
 #include "os/command.h"
 
+#include <array>
+#include <functional>
 #include <iostream>
-#include <locale>
+#include <mutex>
+#include <thread>
 
-#include "tchar.h"
 #include "windows.h"
-
 
 bool execute_command_list(std::ostream &outstream, std::ostream &errorStream, const std::string &command,
                           std::vector<std::string> args)
 {
-    STARTUPINFOA si;
-    PROCESS_INFORMATION pi;
-
-    ZeroMemory(&si, sizeof(si));
+    STARTUPINFOA si{};
     si.cb = sizeof(si);
-    ZeroMemory(&pi, sizeof(pi));
-    HANDLE cout_r = nullptr;
-    HANDLE cout_w = nullptr;
+    PROCESS_INFORMATION pi{};
+    HANDLE cout_r = nullptr, cout_w = nullptr;
+    HANDLE cerr_r = nullptr, cerr_w = nullptr;
+    SECURITY_ATTRIBUTES sec_a{};
+    sec_a.nLength = sizeof(sec_a);
+    sec_a.bInheritHandle = TRUE;
 
-    HANDLE cerr_r = nullptr;
-    HANDLE cerr_w = nullptr;
-    SECURITY_ATTRIBUTES sec_a;
-    memset(&sec_a, 1, sizeof sec_a);
+    if (!CreatePipe(&cout_r, &cout_w, &sec_a, 0) ||
+        !CreatePipe(&cerr_r, &cerr_w, &sec_a, 0))
+    {
+        const DWORD error = GetLastError();
+        if (cout_r) CloseHandle(cout_r);
+        if (cout_w) CloseHandle(cout_w);
+        if (cerr_r) CloseHandle(cerr_r);
+        if (cerr_w) CloseHandle(cerr_w);
+        errorStream << "CreatePipe failed (" << error << ").\n";
+        return false;
+    }
 
-    sec_a.nLength = sizeof(SECURITY_ATTRIBUTES);
-    sec_a.lpSecurityDescriptor = nullptr;
+    if (!SetHandleInformation(cout_r, HANDLE_FLAG_INHERIT, 0) ||
+        !SetHandleInformation(cerr_r, HANDLE_FLAG_INHERIT, 0))
+    {
+        const DWORD error = GetLastError();
+        CloseHandle(cout_r);
+        CloseHandle(cout_w);
+        CloseHandle(cerr_r);
+        CloseHandle(cerr_w);
+        errorStream << "SetHandleInformation failed (" << error << ").\n";
+        return false;
+    }
 
-    CreatePipe(&cout_r, &cout_w, &sec_a, 0);
-    CreatePipe(&cerr_r, &cerr_w, &sec_a, 0);
-
-    SetHandleInformation(cout_r, HANDLE_FLAG_INHERIT, 0);
-    SetHandleInformation(cerr_r, HANDLE_FLAG_INHERIT, 0);
-
-    // startInf.cb = sizeof(STARTUPINFO);
     si.hStdOutput = cout_w;
     si.hStdError = cerr_w;
     si.dwFlags |= STARTF_USESTDHANDLES;
     std::string commandLine = command;
-    for (auto &arg: args)
+    size_t commandLineSize = commandLine.size();
+    for (const auto &arg : args)
     {
-        commandLine += " " + arg;
+        commandLineSize += 1 + arg.size();
     }
-    //
-    // Start the child process.
-    if (!CreateProcessA(nullptr, // No module name (use command line)
-                        const_cast<LPSTR>(commandLine.c_str()), // Command line
-                        nullptr, // Process handle not inheritable
-                        nullptr, // Thread handle not inheritable
-                        TRUE, // Set handle inheritance to FALSE
-                        NORMAL_PRIORITY_CLASS | CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP, // No creation flags
-                        nullptr, // Use parent's environment block
-                        nullptr, // Use parent's starting directory
-                        &si, // Pointer to STARTUPINFO structure
-                        &pi) // Pointer to PROCESS_INFORMATION structure
-    )
+    commandLine.reserve(commandLineSize);
+    for (const auto &arg : args)
     {
+        commandLine += ' ';
+        commandLine += arg;
+    }
 
-        printf("CreateProcess failed (%ld).\n", GetLastError());
+    if (!CreateProcessA(nullptr, commandLine.data(), nullptr, nullptr, TRUE,
+                        NORMAL_PRIORITY_CLASS | CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP,
+                        nullptr, nullptr, &si, &pi))
+    {
+        const DWORD error = GetLastError();
+        CloseHandle(cout_r);
+        CloseHandle(cout_w);
+        CloseHandle(cerr_r);
+        CloseHandle(cerr_w);
+        errorStream << "CreateProcess failed (" << error << ").\n";
         return false;
     }
 
-    // Wait until child process exits.
-    WaitForSingleObject(pi.hProcess, INFINITE);
-
-    DWORD exit_code;
-    if (FALSE == GetExitCodeProcess(pi.hProcess, &exit_code))
-    {
-        std::cerr << "GetExitCodeProcess() failure: " << GetLastError() << "\n";
-    }
-    else if (STILL_ACTIVE == exit_code)
-    {
-        std::cout << "Still running\n";
-    }
-    else if (exit_code != 0)
-    {
-        std::cerr << "Process terminated with exit code " << exit_code << "\n";
-    }
-
-    // Close process and thread handles.
-    CloseHandle(pi.hProcess);
-    CloseHandle(pi.hThread);
     CloseHandle(cout_w);
     CloseHandle(cerr_w);
 
+    std::mutex streamMutex;
+    DWORD stdoutReadError = ERROR_SUCCESS;
+    DWORD stderrReadError = ERROR_SUCCESS;
+    const auto drainPipe = [&streamMutex](HANDLE pipe, std::ostream &stream, DWORD &readError) {
+        std::array<char, 65536> buffer{};
+        DWORD bytesRead = 0;
+        for (;;)
+        {
+            if (!ReadFile(pipe, buffer.data(), static_cast<DWORD>(buffer.size()), &bytesRead, nullptr))
+            {
+                readError = GetLastError();
+                break;
+            }
+            if (bytesRead == 0)
+            {
+                readError = ERROR_SUCCESS;
+                break;
+            }
+            std::lock_guard<std::mutex> lock(streamMutex);
+            stream.write(buffer.data(), bytesRead);
+        }
+        {
+            std::lock_guard<std::mutex> lock(streamMutex);
+            stream.flush();
+        }
+        CloseHandle(pipe);
+    };
 
-    CHAR chBuf[4096];
-    DWORD dwRead;
-    for (;;)
-    {
+    std::thread stdoutReader(drainPipe, cout_r, std::ref(outstream), std::ref(stdoutReadError));
+    std::thread stderrReader(drainPipe, cerr_r, std::ref(errorStream), std::ref(stderrReadError));
 
-        BOOL bSuccess = ReadFile(cout_r, chBuf, 4096, &dwRead, NULL);
-        if (!bSuccess || dwRead == 0)
-            break;
+    WaitForSingleObject(pi.hProcess, INFINITE);
 
+    DWORD exit_code = 1;
+    const BOOL gotExitCode = GetExitCodeProcess(pi.hProcess, &exit_code);
+    const DWORD exitCodeError = gotExitCode ? ERROR_SUCCESS : GetLastError();
 
-        std::string s(chBuf, dwRead);
-        outstream << s;
-        outstream.flush();
-    }
+    CloseHandle(pi.hProcess);
+    CloseHandle(pi.hThread);
+    stdoutReader.join();
+    stderrReader.join();
 
-    for (;;)
-    {
-
-        BOOL bSuccess = ReadFile(cerr_r, chBuf, 4096, &dwRead, NULL);
-        if (!bSuccess || dwRead == 0)
-            break;
-
-
-        std::string s(chBuf, dwRead);
-        errorStream << s;
-        errorStream.flush();
-    }
+    if (!gotExitCode)
+        errorStream << "GetExitCodeProcess() failure: " << exitCodeError << "\n";
+    else if (exit_code != 0)
+        std::cerr << "Process terminated with exit code " << exit_code << "\n";
+    if (stdoutReadError != ERROR_BROKEN_PIPE && stdoutReadError != ERROR_SUCCESS)
+        errorStream << "Reading stdout failed (" << stdoutReadError << ").\n";
+    if (stderrReadError != ERROR_BROKEN_PIPE && stderrReadError != ERROR_SUCCESS)
+        errorStream << "Reading stderr failed (" << stderrReadError << ").\n";
 
     return exit_code == 0;
 }
