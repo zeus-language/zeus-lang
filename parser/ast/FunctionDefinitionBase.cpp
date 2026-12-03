@@ -1,7 +1,10 @@
 #include "ast/FunctionDefinitionBase.h"
 
+#include <utility>
+
 namespace ast {
-    FunctionDefinitionBase::FunctionDefinitionBase(const Token &functionName, std::vector<FunctionArgument> args,
+    FunctionDefinitionBase::FunctionDefinitionBase(const Token &functionName, Token lastDeclarationToken,
+                                                   std::vector<FunctionArgument> args,
                                                    std::optional<std::shared_ptr<RawType> > returnType,
                                                    std::vector<std::shared_ptr<RawAnnotation> > annotations,
                                                    const VisibilityModifier visibilityModifier) : AnnotatedNode(
@@ -10,7 +13,8 @@ namespace ast {
         m_args(std::move(args)),
         m_returnType(std::move(returnType)),
         m_rawAnnotations(std::move(annotations)),
-        m_visibilityModifier(visibilityModifier) {
+        m_visibilityModifier(visibilityModifier),
+        m_lastDeclarationToken(std::move(lastDeclarationToken)) {
     }
 
     void FunctionDefinitionBase::setModulePath(const std::vector<Token> &module_path) {
@@ -111,5 +115,9 @@ namespace ast {
         }
 
         return types;
+    }
+
+    Token FunctionDefinitionBase::lastDeclarationToken() const {
+        return m_lastDeclarationToken;
     }
 }

@@ -7,11 +7,13 @@ namespace ast {
         std::shared_ptr<BlockNode> m_blockNode;
 
     public:
-        LambdaExpression(const Token &functionName, const std::vector<FunctionArgument> &args,
+        LambdaExpression(const Token &functionName, Token lastDeclarationToken,
+                         const std::vector<FunctionArgument> &args,
                          std::optional<std::shared_ptr<RawType> > returnType,
                          std::shared_ptr<BlockNode> blockNode,
                          std::vector<std::shared_ptr<RawAnnotation> > annotations)
-            : FunctionDefinitionBase(functionName, args, std::move(returnType), std::move(annotations),
+            : FunctionDefinitionBase(functionName, std::move(lastDeclarationToken), args, std::move(returnType),
+                                     std::move(annotations),
                                      VisibilityModifier::PRIVATE), m_blockNode(std::move(blockNode)) {
             setFunctionName("fn");
         }
@@ -27,6 +29,7 @@ namespace ast {
                 annotationsClones.push_back(annotation->cloneAnnotation());
             }
             auto cloneNode = std::make_shared<LambdaExpression>(expressionToken(),
+                                                                lastDeclarationToken(),
                                                                 args(),
                                                                 std::move(returnTypeClone),
                                                                 std::move(block),

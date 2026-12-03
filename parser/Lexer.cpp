@@ -210,8 +210,8 @@ namespace lexer {
                     return true;
                 }
                 if (content[start] == '/' && content[start + 1] == '/') {
-                    char current = content[start];
-                    *endPosition = start + 3;
+                    *endPosition = start + 2;
+                    char current = content[*endPosition];
 
                     while (current != '\n' && current != 0) {
                         *endPosition += 1;

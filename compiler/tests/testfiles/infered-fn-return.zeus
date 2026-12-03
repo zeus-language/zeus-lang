@@ -1,0 +1,15 @@
+//
+fn test() {
+
+}
+
+fn infer_ret() {
+    return 42;
+}
+
+fn main() {
+    test();
+    let value = infer_ret();
+    println("value = ${value}");
+    return 0;
+}

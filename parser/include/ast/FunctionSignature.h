@@ -5,11 +5,13 @@
 namespace ast {
     class FunctionSignature final : public FunctionDefinitionBase {
     public:
-        explicit FunctionSignature(const Token &functionName, std::vector<FunctionArgument> args,
+        explicit FunctionSignature(const Token &functionName, Token lastDeclarationToken,
+                                   std::vector<FunctionArgument> args,
                                    std::optional<std::shared_ptr<RawType> > returnType,
                                    std::vector<std::shared_ptr<RawAnnotation> >
                                    annotations) : FunctionDefinitionBase(
-            functionName, std::move(args), std::move(returnType), std::move(annotations), VisibilityModifier::PUBLIC) {
+            functionName, std::move(lastDeclarationToken), std::move(args), std::move(returnType),
+            std::move(annotations), VisibilityModifier::PUBLIC) {
         }
 
         ~FunctionSignature() override = default;

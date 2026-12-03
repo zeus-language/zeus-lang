@@ -533,6 +533,26 @@ let y = 10; // fourth comment
     VerifyTokenPosition(tokens[13], source, 75, 4, 13, 17, "// fourth comment");
 }
 
+TEST(LexerLexCommentTest, TestWithError) {
+    const std::string source = R"(//
+fn test() {
+
+}
+
+fn main() {
+    test();
+    return 0;
+}
+)";
+    const auto tokens = lexer::lex_file("test.zeus", source, false);
+    ASSERT_FALSE(tokens.empty());
+    EXPECT_EQ(tokens.size(), 21);
+    EXPECT_EQ(tokens[0].type, Token::Type::LINE_COMMENT);
+    VerifyTokenPosition(tokens[0], source, 0, 2, "//");
+    EXPECT_EQ(tokens[1].type, Token::Type::KEYWORD);
+    VerifyTokenPosition(tokens[1], source, 3, 2, 1, 2, "fn");
+}
+
 TEST(LexerLexCommentTest, TestMulipleSingleLineCommentsSkipped) {
     const std::string source = R"(let x = 5; // first comment
 // second comment

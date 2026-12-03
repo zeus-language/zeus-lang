@@ -15,6 +15,7 @@ namespace ast {
 
 
         auto cloneNode = std::make_shared<FunctionSignature>(expressionToken(),
+                                                             lastDeclarationToken(),
                                                              args(),
                                                              std::move(returnTypeClone),
                                                              std::move(annotationsClones));

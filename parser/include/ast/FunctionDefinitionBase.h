@@ -36,6 +36,7 @@ namespace ast {
         std::vector<std::shared_ptr<RawAnnotation> > m_rawAnnotations;
         VisibilityModifier m_visibilityModifier = VisibilityModifier::PRIVATE;
         std::string m_modulePathName;
+        const Token m_lastDeclarationToken;
 
     protected:
         void setFunctionName(const std::string &functionName) {
@@ -43,7 +44,8 @@ namespace ast {
         }
 
     public:
-        explicit FunctionDefinitionBase(const Token &functionName, std::vector<FunctionArgument> args,
+        explicit FunctionDefinitionBase(const Token &functionName, Token lastDeclarationToken,
+                                        std::vector<FunctionArgument> args,
                                         std::optional<std::shared_ptr<RawType> > returnType,
                                         std::vector<std::shared_ptr<RawAnnotation> > annotations,
                                         const VisibilityModifier visibilityModifier);
@@ -109,5 +111,7 @@ namespace ast {
         }
 
         [[nodiscard]] virtual std::vector<std::shared_ptr<types::VariableType> > matchingTypes(const std::string &name);
+
+        [[nodiscard]] Token lastDeclarationToken() const;
     };
 }
