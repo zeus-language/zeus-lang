@@ -206,6 +206,7 @@ std::optional<std::shared_ptr<types::VariableType> > types::UnionType::makeNonGe
         auto genParam = method->getGenericParam();
         auto functionClone = std::make_shared<ast::FunctionDefinition>(
             token,
+            method->lastDeclarationToken(),
             std::move(args),
             std::move(returnType),
             std::move(statements),
@@ -337,6 +338,7 @@ std::optional<std::shared_ptr<types::VariableType> > types::StructType::makeNonG
 
         auto functionClone = std::make_shared<ast::FunctionDefinition>(
             std::move(token),
+            method->lastDeclarationToken(),
             std::move(args),
             std::move(returnType),
             std::move(statements),

@@ -9,7 +9,8 @@ namespace ast {
         types::VariableType *m_parentStruct = nullptr;
 
     public:
-        explicit FunctionDefinition(const Token &functionName, std::vector<FunctionArgument> args,
+        explicit FunctionDefinition(const Token &functionName, Token lastDeclarationToken,
+                                    std::vector<FunctionArgument> args,
                                     std::optional<std::shared_ptr<RawType> > returnType,
                                     std::shared_ptr<BlockNode> blockNode,
                                     std::optional<Token> genericParam,

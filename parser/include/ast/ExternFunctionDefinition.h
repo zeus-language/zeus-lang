@@ -5,12 +5,14 @@
 namespace ast {
     class ExternFunctionDefinition final : public FunctionDefinitionBase {
     public:
-        explicit ExternFunctionDefinition(const Token &functionName, std::vector<FunctionArgument> args,
+        explicit ExternFunctionDefinition(const Token &functionName, Token lastDeclarationToken,
+                                          std::vector<FunctionArgument> args,
                                           std::optional<std::shared_ptr<RawType> > returnType,
                                           std::vector<std::shared_ptr<RawAnnotation> >
                                           annotations,
                                           const VisibilityModifier visibilityModifier) : FunctionDefinitionBase(
-            functionName, std::move(args), std::move(returnType), std::move(annotations), visibilityModifier) {
+            functionName, std::move(lastDeclarationToken), std::move(args), std::move(returnType),
+            std::move(annotations), visibilityModifier) {
         }
 
         ~ExternFunctionDefinition() override = default;

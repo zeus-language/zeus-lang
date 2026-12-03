@@ -7,13 +7,14 @@
 #include "ast/ReferenceAccess.h"
 
 namespace ast {
-    FunctionDefinition::FunctionDefinition(const Token &functionName, std::vector<FunctionArgument> args,
+    FunctionDefinition::FunctionDefinition(const Token &functionName, Token lastDeclarationToken,
+                                           std::vector<FunctionArgument> args,
                                            std::optional<std::shared_ptr<RawType> > returnType,
                                            std::shared_ptr<BlockNode> blockNode,
                                            std::optional<Token> genericParam,
                                            std::vector<std::shared_ptr<RawAnnotation> > annotations,
                                            const VisibilityModifier visibilityModifier)
-        : FunctionDefinitionBase(functionName, std::move(args), std::move(returnType),
+        : FunctionDefinitionBase(functionName, std::move(lastDeclarationToken), std::move(args), std::move(returnType),
                                  std::move(annotations), visibilityModifier),
           m_blockNode(std::move(blockNode)), genericParam(std::move(genericParam)) {
     }
@@ -54,6 +55,7 @@ namespace ast {
             annotationsClones.push_back(annotation->cloneAnnotation());
         }
         auto cloneNode = std::make_shared<FunctionDefinition>(expressionToken(),
+                                                              lastDeclarationToken(),
                                                               args(),
                                                               std::move(returnTypeClone),
                                                               std::move(block),

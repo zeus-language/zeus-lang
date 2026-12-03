@@ -554,20 +554,20 @@ static void resolveInlayHintForNode(const ast::ASTNode *node, std::vector<lsp::I
             break;
         }
         case ast::NodeType::MATCH_EXPRESSION: {
-            auto matchStmt = const_cast<ast::MatchExpression *>(dynamic_cast<const ast::MatchExpression *>(node));
+            const auto matchStmt = const_cast<ast::MatchExpression *>(dynamic_cast<const ast::MatchExpression *>(node));
             for (const auto &[matchKeys, expression]: matchStmt->matchCases()) {
                 resolveInlayHintForNode(expression.get(), hints);
             }
             break;
         }
         case ast::NodeType::FOR_LOOP: {
-            auto forLoop = const_cast<ast::ForLoop *>(dynamic_cast<const ast::ForLoop *>(node));
+            const auto forLoop = const_cast<ast::ForLoop *>(dynamic_cast<const ast::ForLoop *>(node));
             resolveInlayHintForNode(forLoop->block(), hints);
             break;
         }
 
         case ast::NodeType::BLOCK: {
-            auto blockStmt = const_cast<ast::BlockNode *>(dynamic_cast<const ast::BlockNode *>(node));
+            const auto blockStmt = const_cast<ast::BlockNode *>(dynamic_cast<const ast::BlockNode *>(node));
             for (const auto &stmt: blockStmt->statements()) {
                 resolveInlayHintForNode(stmt.get(), hints);
             }
@@ -622,6 +622,21 @@ void resolveInlayHintsForLambda(const ast::LambdaExpression *funcDef, std::vecto
 }
 
 void resolveInlayHintsForFunction(const ast::FunctionDefinition *funcDef, std::vector<lsp::InlayHint> &hints) {
+    if (!funcDef->returnType()) {
+        SourceLocation last_location = funcDef->lastDeclarationToken().source_location;
+
+        lsp::InlayHint hint;
+        hint.position.line = static_cast<uint32_t>(last_location.row - 1);
+        hint.position.character = static_cast<uint32_t>(last_location.col
+                                                        + last_location.num_bytes);
+        if (funcDef->resolvedReturnType()) {
+            hint.label = ":" + funcDef->resolvedReturnType().value()->name();
+        } else {
+            hint.label = ":unknown";
+        }
+        hint.kind = lsp::InlayHintKind::Type;
+        hints.push_back(std::move(hint));
+    }
     for (const auto &node: funcDef->block()->statements()) {
         resolveInlayHintForNode(node.get(), hints);
     }

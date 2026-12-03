@@ -2247,9 +2247,11 @@ namespace parser {
                     if (canConsume(Token::RIGHT_CURLY))
                         break;
                 }
+
                 consume(Token::RIGHT_CURLY);
                 consume(Token::COLON);
                 auto returnType = parseRawType();
+                auto lastDeclarationToken = current();
                 consume(Token::SEMICOLON);
                 auto annotations = std::vector<std::shared_ptr<ast::RawAnnotation> >{};
                 // Collect annotations
@@ -2258,6 +2260,7 @@ namespace parser {
                 }
                 m_pendingAnnotations.clear();
                 return std::make_shared<ast::ExternFunctionDefinition>(nameToken,
+                                                                       lastDeclarationToken,
                                                                        functionArgs,
                                                                        returnType,
                                                                        annotations, visibility);
@@ -2285,6 +2288,7 @@ namespace parser {
                 }
             }
             consume(Token::PIPE);
+            auto lastDeclarationToken = current();
             std::optional<std::shared_ptr<ast::RawType> > returnType = std::nullopt;
             if (tryConsume(Token::COLON)) {
                 returnType = parseRawType();
@@ -2319,7 +2323,7 @@ namespace parser {
             m_pendingAnnotations.clear();
 
 
-            return std::make_shared<ast::LambdaExpression>(lambdaToken, functionArgs, returnType,
+            return std::make_shared<ast::LambdaExpression>(lambdaToken, lastDeclarationToken, functionArgs, returnType,
                                                            std::move(block.value()), annotations);
         }
 
@@ -2373,9 +2377,20 @@ namespace parser {
                 if (canConsume(Token::RIGHT_CURLY))
                     break;
             }
+            auto lastDeclarationToken = current();
+
             consume(Token::RIGHT_CURLY);
-            consume(Token::COLON);
-            auto returnType = parseRawType();
+            std::optional<std::shared_ptr<ast::RawType> > returnType = std::nullopt;
+            if (tryConsume(Token::COLON)) {
+                returnType = parseRawType();
+                if (!returnType) {
+                    m_messages.push_back(ParserMessasge{
+                        .token = current(),
+                        .message = "Return type for the function is missing after the ':'."
+                    });
+                }
+            }
+
 
             auto block = parseBlock();
             auto annotations = std::vector<std::shared_ptr<ast::RawAnnotation> >{};
@@ -2384,10 +2399,13 @@ namespace parser {
                 annotations.push_back(m_pendingAnnotation);
             }
             m_pendingAnnotations.clear();
-            return std::make_shared<ast::FunctionDefinition>(nameToken, functionArgs,
+            return std::make_shared<ast::FunctionDefinition>(nameToken,
+                                                             lastDeclarationToken,
+                                                             functionArgs,
                                                              returnType,
-                                                             block
-                                                             , genericParam, annotations,
+                                                             block,
+                                                             genericParam,
+                                                             annotations,
                                                              visibility);
         }
 
@@ -2571,6 +2589,8 @@ namespace parser {
                 if (canConsume(Token::RIGHT_CURLY))
                     break;
             }
+            auto lastDeclarationToken = current();
+
             consume(Token::RIGHT_CURLY);
             consume(Token::COLON);
             auto returnType = parseRawType();
@@ -2581,7 +2601,8 @@ namespace parser {
                 annotations.push_back(m_pendingAnnotation);
             }
             m_pendingAnnotations.clear();
-            return std::make_shared<ast::FunctionSignature>(nameToken, functionArgs, returnType, annotations);
+            return std::make_shared<ast::FunctionSignature>(nameToken, lastDeclarationToken, functionArgs, returnType,
+                                                            annotations);
         }
 
         std::optional<std::shared_ptr<ast::ASTNode> > parseInterfaceDeclaration() {

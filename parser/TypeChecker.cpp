@@ -2403,8 +2403,8 @@ namespace types {
                         }
                     }
                 }
-            } else if (funcDef->returnType()) {
-                const auto type = resolveFromRawType(funcDef->returnType().value(), context.currentScope, true);
+            } else if (funcDef->resolvedReturnType()) {
+                const auto type = funcDef->resolvedReturnType();
                 if (!type) {
                     context.messages.insert({
                         .outputType = parser::OutputType::ERROR,
@@ -3011,8 +3011,30 @@ namespace types {
                 });
             }
         } else {
-            node->setExpressionType(context.currentScope->getTypeByName("void").value());
-            node->setResolvedReturnType(context.currentScope->getTypeByName("void").value());
+            if (auto inferedReturnType = resolveRawReturnTypeFromUsage(node->block())) {
+                if (const auto returnType = resolveFromRawType(inferedReturnType.value().get(), context.currentScope,
+                                                               true)) {
+                    if (returnType.value()->typeKind() == TypeKind::INTERFACE) {
+                        context.messages.insert({
+                            parser::OutputType::ERROR,
+                            node->expressionToken(),
+                            "Return type '" + returnType.value()->name() +
+                            "' cannot be of interface type. Interfaces cannot be returned by value."
+                        });
+                    }
+                    node->setExpressionType(returnType.value());
+                    node->setResolvedReturnType(returnType.value());
+                } else {
+                    context.messages.insert({
+                        parser::OutputType::ERROR,
+                        node->expressionToken(),
+                        "Unknown type '" + inferedReturnType.value()->fullTypeName() + "' for the function return."
+                    });
+                }
+            } else {
+                node->setExpressionType(context.currentScope->getTypeByName("void").value());
+                node->setResolvedReturnType(context.currentScope->getTypeByName("void").value());
+            }
         }
 
         for (auto &arg: node->args()) {
@@ -3046,7 +3068,7 @@ namespace types {
         }
         context.currentFunction = oldFunction;
         context.endScope();
-        if (node->functionName() == "main" and (!node->returnType() or node->returnType().value()->fullTypeName() !=
+        if (node->functionName() == "main" and (!node->expressionType() or node->expressionType().value()->name() !=
                                                 "i32")) {
             // main function must return i32
             context.messages.insert({
@@ -3110,9 +3132,10 @@ namespace types {
         context.endScope();
 
         if (node->returnType()) {
-            if (const auto returnType = resolveFromRawType(node->returnType().value(), context.currentScope))
+            if (const auto returnType = resolveFromRawType(node->returnType().value(), context.currentScope)) {
                 node->setExpressionType(returnType.value());
-            else {
+                node->setResolvedReturnType(returnType.value());
+            } else {
                 context.messages.insert({
                     parser::OutputType::ERROR,
                     node->expressionToken(),
@@ -3121,6 +3144,7 @@ namespace types {
             }
         } else {
             node->setExpressionType(context.currentScope->getTypeByName("void").value());
+            node->setResolvedReturnType(context.currentScope->getTypeByName("void").value());
         }
         // Further type checking logic would go here...
     }

@@ -16,6 +16,7 @@ namespace ast {
 
 
         auto cloneNode = std::make_shared<ExternFunctionDefinition>(expressionToken(),
+                                                                    lastDeclarationToken(),
                                                                     args(),
                                                                     std::move(returnTypeClone),
                                                                     std::move(annotationsClones),
