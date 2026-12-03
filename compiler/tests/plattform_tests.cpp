@@ -100,7 +100,8 @@ TEST_P(PlattformLinTest, Linux) {
     options.buildMode = compiler::BuildMode::Debug;
     options.outputDirectory = std::filesystem::current_path();
     env::Environment env = env::buildEnvironment();
-    compiler::parse_and_compile(options, env, moduleCache, input_path, erstream, ostream);
+    bool isOk = compiler::parse_and_compile(options, env, moduleCache, input_path, erstream, ostream);
+    ASSERT_TRUE(isOk);
 
     std::ifstream file;
     std::istringstream is;
