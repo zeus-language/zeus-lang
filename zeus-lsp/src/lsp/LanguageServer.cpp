@@ -274,6 +274,17 @@ LanguageServer::LanguageServer(lsp::LspOptions options, const env::Environment &
     m_env(env), m_moduleCache(true), m_endpoint(lsp::io::standardIO()) {
 }
 
+lsp::Opt<lsp::PositionEncodingKindEnum>
+resolveEncoding(lsp::Opt<lsp::Array<lsp::PositionEncodingKindEnum> > encodings) {
+    if (!encodings)
+        return std::nullopt;
+    for (const auto &encoding: encodings.value()) {
+        if (encoding == lsp::PositionEncodingKind::UTF8)
+            return lsp::PositionEncodingKind::UTF8;
+    }
+    return lsp::PositionEncodingKind::UTF16;
+}
+
 void LanguageServer::handleRequest() {
     try {
         auto connection = lsp::Connection(lsp::io::standardIO());
@@ -283,7 +294,10 @@ void LanguageServer::handleRequest() {
         // Register callbacks
         m_endpoint.onInitialize([&](lsp::requests::Initialize::Params &&params) {
             lsp::InitializeResult result;
-            result.capabilities.positionEncoding = lsp::PositionEncodingKind::UTF8;
+            if (params.capabilities.general) {
+                auto encodings = params.capabilities.general.value().positionEncodings;
+                result.capabilities.positionEncoding = resolveEncoding(encodings);
+            }
 
             result.capabilities.textDocumentSync = lsp::TextDocumentSyncOptions{
                 .openClose = true,
