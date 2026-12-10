@@ -77,6 +77,13 @@ std::vector<types::Variable> types::Scope::unusedVariables() const {
     return result;
 }
 
+types::Scope *types::Scope::rootScope() {
+    if (m_parentScope) {
+        return m_parentScope->rootScope();
+    }
+    return this;
+}
+
 std::vector<std::shared_ptr<types::VariableType> > types::Scope::registeredTypes() const {
     auto types = m_typeRegistry.registeredTypes();
     if (m_parentScope != nullptr) {

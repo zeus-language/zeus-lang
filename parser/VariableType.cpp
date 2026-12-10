@@ -295,6 +295,10 @@ std::optional<std::shared_ptr<types::VariableType> > types::StructType::makeNonG
         for (size_t genIndex = 0; genIndex < genericParams.size(); ++genIndex) {
             if (field.type == this->m_genericParams[genIndex]) {
                 field.type = genericParams[genIndex];
+            } else if (field.type->typeKind() != TypeKind::GENERIC && field.type->isGeneric()) {
+                if (auto r = field.type->makeNonGenericType(currentScope, genericParams)) {
+                    field.type = r.value();
+                }
             }
         }
     }
@@ -305,7 +309,7 @@ std::optional<std::shared_ptr<types::VariableType> > types::StructType::makeNonG
     if (auto type = currentScope->getTypeByName(structType->name(), false)) {
         return type.value();
     }
-    currentScope->registerType(structType);
+    currentScope->rootScope()->registerType(structType);
 
     for (const auto &method: this->methods()) {
         auto returnType = std::make_optional(method->returnType().value()->clone());
@@ -387,7 +391,7 @@ std::optional<std::shared_ptr<types::VariableType> > types::StructType::makeNonG
             }
         }
     }
-    currentScope->registerType(structType);
+    currentScope->rootScope()->registerType(structType);
     return structType;
 }
 

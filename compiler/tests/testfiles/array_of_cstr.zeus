@@ -1,0 +1,14 @@
+use std::array;
+
+fn main() {
+    let mut arr = new_array<*u8>();
+    arr.push(r"hallo" as *u8);
+    arr.push(r"welt" as *u8);
+
+    for i in 0i64 .. arr.length() {
+        let value = arr.unsafe_get(i);
+        println(value);
+    }
+    arr.destroy();
+    return 0;
+}

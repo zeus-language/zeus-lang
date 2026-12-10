@@ -62,6 +62,8 @@ namespace types {
 
         std::shared_ptr<Scope> parentScope() { return m_parentScope; }
 
+        [[nodiscard]] Scope *rootScope();
+
         std::vector<std::shared_ptr<VariableType> > registeredTypes() const;
 
         [[nodiscard]] bool isGlobalScope() const;

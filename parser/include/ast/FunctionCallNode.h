@@ -16,14 +16,14 @@ namespace ast {
     class FunctionCallNode : public ASTNode {
         std::vector<Token> m_namespacePrefix;
         std::vector<std::shared_ptr<ASTNode> > m_args;
-        std::optional<Token> m_genericParam;
+        std::optional<std::shared_ptr<ast::RawType> > m_genericParam;
         std::optional<std::shared_ptr<types::VariableType> > m_genericType = std::nullopt;
         FunctionDefinitionBase *m_functionDefinition = nullptr;
 
     public:
         explicit FunctionCallNode(Token functionName, std::vector<Token> namespacePrefix,
                                   std::vector<std::shared_ptr<ASTNode> > args,
-                                  const std::optional<Token> &genericParam);
+                                  const std::optional<std::shared_ptr<ast::RawType> > &genericParam);
 
         ~FunctionCallNode() override = default;
 
@@ -45,7 +45,7 @@ namespace ast {
 
         [[nodiscard]] std::string functionSignature() const;
 
-        [[nodiscard]] std::optional<Token> genericParam() const {
+        [[nodiscard]] std::optional<std::shared_ptr<ast::RawType> > genericParam() const {
             return m_genericParam;
         }
 

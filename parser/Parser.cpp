@@ -150,7 +150,7 @@ namespace parser {
             location.byte_offset += position;
             location.num_bytes -= position;
             auto typeToken = Token(Token::Type::IDENTIFIER, location);
-            auto genericParams = std::vector<Token>{};
+            auto genericParams = std::vector<std::shared_ptr<ast::RawType> >{};
             auto rawType = std::make_shared<ast::RawType>(typeToken, namespaceElements, ast::TypeModifier::NONE,
                                                           genericParams);
             return std::make_shared<ast::NumberConstant>(numberToken, ast::NumberType::INTEGER, rawType);
@@ -263,7 +263,7 @@ namespace parser {
             const auto tempToken = Token(tempVarName, Token::IDENTIFIER, stringToken.source_location);
             const auto typeToken = Token("string", Token::IDENTIFIER, stringToken.source_location);
             bool constant = false;
-            std::vector<Token> genericParams;
+            std::vector<std::shared_ptr<ast::RawType> > genericParams;
             auto type = std::make_shared<ast::RawType>(typeToken, std::vector<Token>{}, ast::TypeModifier::NONE,
                                                        genericParams);
             auto tempString = std::make_shared<ast::VariableDeclaration>(tempToken, type,
@@ -472,12 +472,10 @@ namespace parser {
             }
 
 
-            std::vector<Token> genericParams;
+            std::vector<std::shared_ptr<ast::RawType> > genericParams;
             if (tryConsume(Token::LESS)) {
-                while (canConsume(Token::IDENTIFIER)) {
-                    auto genericParam = current();
-                    consume(Token::IDENTIFIER);
-                    genericParams.push_back(genericParam);
+                while (auto subType = parseRawType()) {
+                    genericParams.push_back(subType.value());
                     if (!tryConsume(Token::COMMA))
                         break;
                 }
@@ -1237,7 +1235,7 @@ namespace parser {
                 });
                 return varAccess;
             }
-            auto value = parseExpression(false);
+            auto value = parseExpression(true);
             if (!value) {
                 m_messages.push_back(ParserMessasge{
                     .token = current(),
@@ -1412,12 +1410,10 @@ namespace parser {
             auto &typeToken = current();
 
             if (tryConsume(Token::IDENTIFIER)) {
-                std::vector<Token> genericParams;
+                std::vector<std::shared_ptr<ast::RawType> > genericParams;
                 if (tryConsume(Token::LESS)) {
-                    while (canConsume(Token::IDENTIFIER)) {
-                        auto genericParam = current();
-                        consume(Token::IDENTIFIER);
-                        genericParams.push_back(genericParam);
+                    while (auto subType = parseRawType()) {
+                        genericParams.push_back(subType.value());
 
                         if (!tryConsume(Token::COMMA)) {
                             if (!canConsume(Token::GREATER)) {
@@ -2423,10 +2419,19 @@ namespace parser {
             }
             if (canConsume(Token::LESS, lookaheadIndex)) {
                 lookaheadIndex++;
+                if (canConsume(Token::LEFT_SQUAR, lookaheadIndex)) {
+                    lookaheadIndex++;
+                }
+                if (canConsume(Token::MUL, lookaheadIndex)) {
+                    lookaheadIndex++;
+                }
                 if (!canConsume(Token::IDENTIFIER, lookaheadIndex)) {
                     return false;
                 }
                 lookaheadIndex++;
+                if (canConsume(Token::RIGHT_SQUAR, lookaheadIndex)) {
+                    lookaheadIndex++;
+                }
                 if (!canConsume(Token::GREATER, lookaheadIndex)) {
                     return false;
                 }
@@ -2482,10 +2487,9 @@ namespace parser {
                 consume(Token::IDENTIFIER);
             }
 
-            std::optional<Token> genericParam = std::nullopt;
+            std::optional<std::shared_ptr<ast::RawType> > genericParam = std::nullopt;
             if (tryConsume(Token::LESS)) {
-                genericParam = current();
-                consume(Token::IDENTIFIER);
+                genericParam = parseRawType();
 
 
                 if (!canConsume(Token::GREATER)) {
