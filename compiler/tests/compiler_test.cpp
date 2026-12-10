@@ -89,7 +89,7 @@ TEST_P(CompilerTest, TestNoError) {
     options.outputDirectory = std::filesystem::current_path();
     options.checkUsage = false;
     bool isOk = compiler::parse_and_compile(options, environment, moduleCache, input_path, erstream, ostream);
-    ASSERT_TRUE(isOk);
+
 
     std::ifstream file;
     std::istringstream is;
@@ -113,6 +113,7 @@ TEST_P(CompilerTest, TestNoError) {
 
     ASSERT_EQ(erstream.str(), "");
     ASSERT_EQ(result, expected);
+    ASSERT_TRUE(isOk);
 }
 
 TEST_P(CompilerIOTest, TestReadFileNoError) {
@@ -463,7 +464,7 @@ INSTANTIATE_TEST_SUITE_P(CompilerTestNoError, CompilerTest,
                              "shorthand_operators_int","shorthand_operators_double","arrayslices","pointer_array",
                              "nested-defer","numbersuffix","optionals","results","multi_results","option_unwrap",
                              "multilist","struct_multiparam_generic","optionals_match_alternative","struct-inner-slice",
-                             "infered-fn-return"
+                             "infered-fn-return","array_of_cstr","array_of_slice","array_of_struct"
                          ));
 INSTANTIATE_TEST_SUITE_P(TestReadFileNoError, CompilerIOTest,
                          testing::Values("readfile"));

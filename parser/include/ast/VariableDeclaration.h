@@ -18,7 +18,9 @@ namespace ast {
         NONE
     };
 
-    std::string joinTokenList(const std::vector<Token> &tokens);
+    struct RawType;
+
+    std::string joinTokenList(const std::vector<std::shared_ptr<ast::RawType> > &tokens);
 
     struct RawType {
     private:
@@ -28,10 +30,10 @@ namespace ast {
         Token typeToken;
         std::vector<Token> namespaceElements;
         TypeModifier typeModifier = TypeModifier::NONE;
-        std::vector<Token> genericParams;
+        std::vector<std::shared_ptr<ast::RawType> > genericParams;
 
         RawType(Token type_token, const std::vector<Token> &namespaceElements, const TypeModifier typeModifier,
-                std::vector<Token> genericParams)
+                std::vector<std::shared_ptr<ast::RawType> > genericParams)
             : typeToken(std::move(type_token)), namespaceElements(namespaceElements),
               typeModifier(typeModifier), genericParams(std::move(genericParams)) {
             m_fullTypeName = typeToken.lexical();
@@ -41,7 +43,7 @@ namespace ast {
         }
 
         RawType(Token type_token, const std::vector<Token> &namespaceElements, const TypeModifier typeModifier,
-                std::vector<Token> genericParams, std::string fullTypeName)
+                std::vector<std::shared_ptr<ast::RawType> > genericParams, std::string fullTypeName)
             : m_fullTypeName(std::move(fullTypeName)), typeToken(std::move(type_token)),
               namespaceElements(namespaceElements),
               typeModifier(typeModifier), genericParams(std::move(genericParams)) {

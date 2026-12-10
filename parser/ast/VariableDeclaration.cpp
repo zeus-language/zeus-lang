@@ -2,10 +2,10 @@
 #include <sstream>
 
 namespace ast {
-    std::string joinTokenList(const std::vector<Token> &tokens) {
+    std::string joinTokenList(const std::vector<std::shared_ptr<ast::RawType> > &tokens) {
         std::stringstream ss;
         for (size_t i = 0; i < tokens.size(); ++i) {
-            ss << tokens[i].lexical();
+            ss << tokens[i]->fullTypeName();
             if (i < tokens.size() - 1)
                 ss << ",";
         }

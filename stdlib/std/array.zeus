@@ -8,7 +8,7 @@ use core::option;
 struct array<T>{
     length : i64,
     capacity : i64,
-    data : *T,
+    pub data : *T,
 
     pub fn length(self: &array<T>) : i64 {
         return self.length;
@@ -18,13 +18,11 @@ struct array<T>{
         let size_of_t : i64 = sizeof<T>();
         if self.length >= self.capacity {
             // Resize logic (simple doubling strategy)
-            let mut new_capacity : i64;
             if self.capacity == 0 as i64 {
-                new_capacity = 1 as i64;
+                self.capacity = 1 as i64;
             }
-            else {
-                new_capacity = self.capacity * 2 as i64;
-            }
+            let new_capacity = self.capacity * 2 as i64;
+
             self.data = realloc(self.data as *u8, new_capacity as u64 * size_of_t as u64) as *T;
 
             self.capacity = new_capacity;
@@ -48,6 +46,14 @@ struct array<T>{
         self.length = self.length - 1 as i64;
         return self.data[self.length];
     }
+
+    pub fn unsafe_get(self: &array<T>,index : i64) : T {
+        if index < 0 as i64 or index >= self.length {
+            panic("index out of range");
+        }
+        return self.data[index];
+    }
+
     pub fn get(self: &array<T>,index : i64) : Option<T> {
         if index < 0 as i64 or index >= self.length {
             return Option::None;

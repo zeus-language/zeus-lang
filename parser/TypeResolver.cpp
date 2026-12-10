@@ -200,12 +200,12 @@ namespace types {
                     return nonGenericType;
                 std::vector<std::shared_ptr<VariableType> > genericParams;
                 for (auto &p: rawType->genericParams) {
-                    auto param = currentScope->getTypeByName(p.lexical(), false);
+                    auto param = resolveFromRawType(p.get(), currentScope, resolveGeneric);
                     if (!param) {
                         messages.insert({
                             .outputType = parser::OutputType::ERROR,
-                            .token = p,
-                            .message = "The generic parameter '" + p.lexical() +
+                            .token = p->typeToken,
+                            .message = "The generic parameter '" + p->fullTypeName() +
                                        "' could not be resolved for the type '" + rawType->fullTypeName() + "'."
                         });
                         return std::nullopt;
@@ -217,7 +217,7 @@ namespace types {
                     return std::nullopt;
                 nonGenericType = type.value()->makeNonGenericType(currentScope, genericParams);
                 if (nonGenericType)
-                    currentScope->registerType(nonGenericType.value());
+                    currentScope->rootScope()->registerType(nonGenericType.value());
                 else {
                     messages.insert({
                         .outputType = parser::OutputType::ERROR,
