@@ -47,12 +47,12 @@ struct array<T>{
         return self.data[self.length];
     }
 
-        pub fn unsafe_get(self: &array<T>,index : i64) : T {
-            if index < 0 as i64 or index >= self.length {
-                panic("index out of range");
-            }
-            return self.data[index];
+    pub fn unsafe_get(self: &array<T>,index : i64) : T {
+        if index < 0 as i64 or index >= self.length {
+            panic("index out of range");
         }
+        return self.data[index];
+    }
 
     pub fn get(self: &array<T>,index : i64) : Option<T> {
         if index < 0 as i64 or index >= self.length {
