@@ -190,7 +190,8 @@ namespace types {
             if (!baseType) return std::nullopt;
             return currentScope->getPointerType(baseType.value());
         } else if (rawType->typeModifier == ast::TypeModifier::REFERENCE) {
-            const auto baseType = currentScope->getTypeByName(rawType->fullTypeName(), useRawGenericName);
+            auto clone = rawType->cloneWithoutModifier();
+            const auto baseType = resolveFromRawType(clone.get(), currentScope, messages, resolveGeneric);
             if (!baseType) return std::nullopt;
             return currentScope->getReferenceType(baseType.value());
         } else {
@@ -213,8 +214,15 @@ namespace types {
                     genericParams.push_back(param.value());
                 }
                 auto type = currentScope->getTypeByName(rawType->typeToken.lexical(), useRawGenericName);
-                if (!type)
+                if (!type) {
+                    messages.insert({
+                        .outputType = parser::OutputType::ERROR,
+                        .token = rawType->typeToken,
+                        .message = "The type '" + rawType->typeToken.lexical() +
+                                   "' was not found."
+                    });
                     return std::nullopt;
+                }
                 nonGenericType = type.value()->makeNonGenericType(currentScope, genericParams);
                 if (nonGenericType)
                     currentScope->rootScope()->registerType(nonGenericType.value());

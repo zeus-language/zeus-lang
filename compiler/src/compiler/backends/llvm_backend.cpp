@@ -757,6 +757,10 @@ namespace llvm_backend {
 
         const size_t size = DL.getTypeAllocSize(fieldtype);
 
+        if (!src->getType()->isPointerTy()) {
+            src = llvm::getLoadStorePointerOperand(src);
+        }
+
         llvmState.Builder->CreateMemCpy(dest, llvm::MaybeAlign(), src, llvm::MaybeAlign(), size);
     }
 
@@ -1027,6 +1031,9 @@ namespace llvm_backend {
 
     llvm::Value *codegen_binexpr(ast::BinaryOperator op, llvm::Value *lhs, llvm::Value *rhs,
                                  LLVMBackendState &llvmState) {
+        if (lhs) {
+            assert(lhs->getType() == rhs->getType() && "both operands of a binary expression have to be the same type");
+        }
         switch (op) {
             case ast::BinaryOperator::ADD:
                 if (lhs->getType()->isIntegerTy() && rhs->getType()->isIntegerTy()) {
@@ -2375,8 +2382,6 @@ namespace llvm_backend {
                                                     size);
                 }
                 return alloca;
-            } else if (varType->isPointerTy()) {
-                std::cerr << "var decl for other type\n";
             }
             if (llvm::Value *initValue = codegen_base(initialValue.value(), llvmState)) {
                 llvmState.Builder->CreateStore(initValue, alloca);
@@ -2424,7 +2429,7 @@ namespace llvm_backend {
     llvm::Value *codegen(const ast::NumberConstant *node, LLVMBackendState &llvmState) {
         switch (node->numberType()) {
             case ast::NumberType::INTEGER:
-                if (node->rawType()) {
+                if (node->expressionType()) {
                     const auto llvmType = resolveLlvmType(node->expressionType().value(), llvmState, false, true);
                     const auto intType = std::dynamic_pointer_cast<types::IntegerType>(node->expressionType().value());
                     return llvm::ConstantInt::get(llvmType, std::get<int64_t>(node->value()), intType->isSigned());

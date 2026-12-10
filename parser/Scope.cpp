@@ -77,11 +77,11 @@ std::vector<types::Variable> types::Scope::unusedVariables() const {
     return result;
 }
 
-types::Scope *types::Scope::rootScope() {
+types::Scope *types::Scope::rootScope() const {
     if (m_parentScope) {
         return m_parentScope->rootScope();
     }
-    return this;
+    return const_cast<Scope *>(this);
 }
 
 std::vector<std::shared_ptr<types::VariableType> > types::Scope::registeredTypes() const {

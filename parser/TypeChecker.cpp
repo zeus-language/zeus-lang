@@ -99,7 +99,7 @@ namespace types {
             return result;
         }
 
-        void endScope() {
+        void endScope(bool closeScope = true) {
             if (options.checkUsage) {
                 for (auto &var: currentScope->unusedVariables()) {
                     messages.insert(parser::ParserMessasge{
@@ -116,7 +116,19 @@ namespace types {
                     });
                 }
             }
-            currentScope = currentScope->parentScope();
+            if (closeScope)
+                currentScope = currentScope->parentScope();
+        }
+
+        std::shared_ptr<Scope> rootScope2(const std::shared_ptr<Scope> &current) {
+            if (current->parentScope() != nullptr) {
+                return rootScope2(current->parentScope());
+            }
+            return current;
+        }
+
+        std::shared_ptr<Scope> rootScope() {
+            return rootScope2(currentScope);
         }
     };
 
@@ -2986,8 +2998,9 @@ namespace types {
         }
 
         eval_function(node, context);
-
-        context.currentScope = std::make_shared<Scope>(context.typeRegistry, context.currentScope);
+        auto oldScope = context.currentScope;
+        context.currentScope = std::make_shared<Scope>(context.typeRegistry,
+                                                       oldScope);
 
         for (auto &raw: node->rawAnnotations()) {
             if (const auto annotationType = resolveAnnotation(raw.get(), context)) {
@@ -3050,7 +3063,11 @@ namespace types {
                     "'."
                 });
             } else {
-                arg.type = resolveFromRawType(arg.rawType.value().get(), context.currentScope, true);
+                std::set<parser::ParserMessasge> messages;
+                arg.type = resolveFromRawType(arg.rawType.value().get(), context.currentScope, messages, true);
+                for (const auto &msg: messages) {
+                    context.messages.insert(msg);
+                }
                 if (!arg.type) {
                     context.messages.insert({
                         parser::OutputType::ERROR,
@@ -3080,7 +3097,8 @@ namespace types {
             type_check_base(stmt.get(), context);
         }
         context.currentFunction = oldFunction;
-        context.endScope();
+        context.endScope(false);
+        context.currentScope = oldScope;
         if (node->functionName() == "main" and (!node->expressionType() or node->expressionType().value()->name() !=
                                                 "i32")) {
             // main function must return i32
@@ -3538,6 +3556,14 @@ namespace types {
         context.currentScope = parentScope;
     }
 
+    void type_check_type(std::shared_ptr<VariableType> &type, Context &context) {
+        if (const auto structType = std::dynamic_pointer_cast<StructType>(type)) {
+            for (auto &method: structType->methods()) {
+                type_check_funcdef(method.get(), context);
+            }
+        }
+    }
+
     static void type_check_internal(const std::shared_ptr<parser::Module> &module,
                                     const env::Environment &environment,
                                     Context &context) {
@@ -3614,7 +3640,11 @@ namespace types {
             .options = options
         };
         type_check_internal(module, environment, context);
+        for (auto &type: context.currentScope->registeredTypes()) {
+            type_check_type(type, context);
+        }
         result.registeredTypes = std::move(context.currentScope->registeredTypes());
+
         context.endScope();
         std::ranges::copy(context.messages, std::back_inserter(result.messages));
         context.currentScope = nullptr; // release scope memory

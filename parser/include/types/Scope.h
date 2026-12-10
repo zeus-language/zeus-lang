@@ -60,9 +60,9 @@ namespace types {
 
         [[nodiscard]] std::vector<Variable> unusedVariables() const;
 
-        std::shared_ptr<Scope> parentScope() { return m_parentScope; }
+        std::shared_ptr<Scope> parentScope() const { return m_parentScope; }
 
-        [[nodiscard]] Scope *rootScope();
+        [[nodiscard]] Scope *rootScope() const;
 
         std::vector<std::shared_ptr<VariableType> > registeredTypes() const;
 
