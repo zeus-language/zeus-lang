@@ -1096,6 +1096,20 @@ namespace parser {
                 return parseExpression(false,
                                        std::make_shared<ast::LogicalExpression>(token, ast::LogicalOperator::NOT,
                                            std::move(rhs.value())));
+            } else if (canConsume(Token::BANG) && !canConsume(Token::EQUAL, 1)) {
+                consume(Token::BANG);
+                auto token = current();
+                auto rhs = parseExpression(false);
+                if (!rhs) {
+                    m_messages.push_back(ParserMessasge{
+                        .token = current(),
+                        .message = "expected a right hand side after an '!'!"
+                    });
+                    return std::nullopt;
+                }
+                return parseExpression(false,
+                                       std::make_shared<ast::LogicalExpression>(token, ast::LogicalOperator::NOT,
+                                           std::move(rhs.value())));
             }
 
             if (canConsume(Token::MUL) && !lhs) {
