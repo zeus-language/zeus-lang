@@ -8,7 +8,7 @@ use core::option;
 struct array<T>{
     length : i64,
     capacity : i64,
-    data : *T,
+    pub data : *T,
 
     pub fn length(self: &array<T>) : i64 {
         return self.length;
@@ -18,13 +18,11 @@ struct array<T>{
         let size_of_t : i64 = sizeof<T>();
         if self.length >= self.capacity {
             // Resize logic (simple doubling strategy)
-            let mut new_capacity : i64;
             if self.capacity == 0 as i64 {
-                new_capacity = 1 as i64;
+                self.capacity = 1 as i64;
             }
-            else {
-                new_capacity = self.capacity * 2 as i64;
-            }
+            let new_capacity = self.capacity * 2 as i64;
+
             self.data = realloc(self.data as *u8, new_capacity as u64 * size_of_t as u64) as *T;
 
             self.capacity = new_capacity;
@@ -48,6 +46,14 @@ struct array<T>{
         self.length = self.length - 1 as i64;
         return self.data[self.length];
     }
+
+    pub fn unsafe_get(self: &array<T>,index : i64) : T {
+        if index < 0 as i64 or index >= self.length {
+            panic("unsafe_get: index out of range");
+        }
+        return self.data[index];
+    }
+
     pub fn get(self: &array<T>,index : i64) : Option<T> {
         if index < 0 as i64 or index >= self.length {
             return Option::None;
@@ -67,6 +73,33 @@ struct array<T>{
         self.length = 0 as i64;
         self.capacity = 0 as i64;
         self = null as &array<T>;
+    }
+
+    pub fn remove(self : mut &array<T>, index : i64): void {
+        if index < 0 as i64 or index >= self.length {
+            panic("remove: index out of range");
+        }
+        let size_of_t : i64 = sizeof<T>();
+
+        let new_capacity = self.capacity;
+        let new_size = self.length  - 1i64;
+
+        let mut data = malloc(new_capacity as u64 * size_of_t as u64) as *T;
+        // copy 0 - index
+        // copy index + 1 - end
+        for i in 0i64 .. self.length {
+            let mut new_index = i ;
+            if(i> index){
+                new_index = new_index - 1 as i64;
+            }
+            if(i != index){
+              data[new_index] = self.data[i];
+            }
+        }
+        free(self.data as *u8);
+        self.length = new_size;
+        self.data = data;
+
     }
 }
 

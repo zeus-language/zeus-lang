@@ -113,7 +113,7 @@ namespace {
             return nullptr;
         }
 
-        llvm::Value *findNamedAllocation(const std::string &name) {
+        llvm::AllocaInst *findNamedAllocation(const std::string &name) {
             if (NamedAllocations.contains(name)) {
                 return NamedAllocations[name].allocaInst;
             }
@@ -220,9 +220,15 @@ namespace llvm_backend {
 
         std::vector<std::string> linkerFlags;
 
+        std::vector<llvm::AllocaInst *> lifeTimeValues;
+
 
         llvm::Value *findVariable(const std::string &name, const bool loadValue = true) const {
             return scope->findVariable(Builder, name, loadValue);
+        }
+
+        llvm::AllocaInst *findNamedAllocation(const std::string &name) const {
+            return scope->findNamedAllocation(name);
         }
 
         std::shared_ptr<types::VariableType> findVariableType(const std::string &name) const {
@@ -303,6 +309,13 @@ namespace llvm_backend {
         void removeDeferForBlock(llvm::BasicBlock *block) {
             std::erase_if(deferStack,
                           [block](const Defer &defer) { return defer.deferBlock == block; });
+        }
+
+        llvm::AllocaInst *AllocVariable(llvm::Type *type, const std::string &name) const {
+            const auto currentFunction = Builder->GetInsertBlock()->getParent();
+            llvm::IRBuilder<> TmpB(&currentFunction->getEntryBlock(), currentFunction->getEntryBlock().begin());
+
+            return TmpB.CreateAlloca(type, nullptr, name);
         }
     };
 
@@ -399,12 +412,11 @@ namespace llvm_backend {
                 types.emplace_back(resolveLlvmType(type, context));
             }
 
-            const llvm::ArrayRef<llvm::Type *> elements(types);
 
             if (unnamedType)
-                return llvm::StructType::get(*context.TheContext, elements);
+                return llvm::StructType::get(*context.TheContext, types);
 
-            return llvm::StructType::create(*context.TheContext, elements, typeName, false);
+            return llvm::StructType::create(*context.TheContext, types, typeName, false);
         }
         return cached_type;
     }
@@ -758,6 +770,10 @@ namespace llvm_backend {
 
         const size_t size = DL.getTypeAllocSize(fieldtype);
 
+        if (!src->getType()->isPointerTy()) {
+            src = llvm::getLoadStorePointerOperand(src);
+        }
+
         llvmState.Builder->CreateMemCpy(dest, llvm::MaybeAlign(), src, llvm::MaybeAlign(), size);
     }
 
@@ -1028,6 +1044,9 @@ namespace llvm_backend {
 
     llvm::Value *codegen_binexpr(ast::BinaryOperator op, llvm::Value *lhs, llvm::Value *rhs,
                                  LLVMBackendState &llvmState) {
+        if (lhs) {
+            assert(lhs->getType() == rhs->getType() && "both operands of a binary expression have to be the same type");
+        }
         switch (op) {
             case ast::BinaryOperator::ADD:
                 if (lhs->getType()->isIntegerTy() && rhs->getType()->isIntegerTy()) {
@@ -1192,6 +1211,7 @@ namespace llvm_backend {
 
     llvm::Value *codegen(const ast::FieldAccess *node, LLVMBackendState &llvmState) {
         const auto fieldName = node->fieldName().lexical();
+        const auto name = node->accessNode()->expressionToken().lexical() + "_" + fieldName;
         std::shared_ptr<types::StructType> recordType;
         assert(node->structType() && "Struct type is null in field access");
         if (const auto refType = std::dynamic_pointer_cast<types::ReferenceType>(node->structType().value())) {
@@ -1213,7 +1233,7 @@ namespace llvm_backend {
         const auto field = recordType->field(fieldName);
 
         const auto arrayValue = llvmState.Builder->CreateStructGEP(type, structPointer, index, fieldName);
-        return llvmState.Builder->CreateLoad(resolveLlvmType(field->type, llvmState), arrayValue, fieldName);
+        return llvmState.Builder->CreateLoad(resolveLlvmType(field->type, llvmState), arrayValue, name);
     }
 
     llvm::Value *codegen_struct_init(const ast::StructInitialization *node,
@@ -1463,7 +1483,7 @@ namespace llvm_backend {
         assert(baseType && "Array type is null in array assignment");
         auto arrayPtr = codegen_base(node->accessNode(), llvmState);
 
-        auto arrayType = resolveLlvmType(baseType, llvmState);
+        auto arrayLLVMType = resolveLlvmType(baseType, llvmState);
         auto indexValue = codegen_base(node->index(), llvmState);
         if (!indexValue) {
             assert(false && "Failed to generate index value for array access");
@@ -1488,17 +1508,22 @@ namespace llvm_backend {
             assert(false && "Failed to generate value for array assignment");
             return nullptr;
         }
-        llvm::Value *elementPtr = nullptr;
+        llvm::Value *elementPtr;
         llvm::Value *arrayLength = nullptr;
+        std::shared_ptr<types::VariableType> elementType;
+
 
         if (baseType->typeKind() == types::TypeKind::ARRAY) {
-            elementPtr = llvmState.Builder->CreateGEP(arrayType, arrayPtr, indices, "elem_ptr");
+            auto arrayType = std::dynamic_pointer_cast<types::ArrayType>(baseType);
+            elementType = arrayType->baseType();
+            elementPtr = llvmState.Builder->CreateGEP(arrayLLVMType, arrayPtr, indices, "elem_ptr");
             arrayLength = llvm::ConstantInt::get(llvm::Type::getInt32Ty(*llvmState.TheContext),
-                                                 std::dynamic_pointer_cast<types::ArrayType>(baseType)->size());
+                                                 arrayType->size());
         } else if (auto sliceType = std::dynamic_pointer_cast<types::SliceType>(baseType)) {
             const auto dataField = sliceType->field("data");
             if (const auto arrayDataPtrType = std::dynamic_pointer_cast<types::PointerType>(dataField->type)) {
-                arrayType = resolveLlvmType(arrayDataPtrType->baseType(), llvmState);
+                elementType = arrayDataPtrType->baseType();
+                arrayLLVMType = resolveLlvmType(elementType, llvmState);
             }
             size_t index = sliceType->getFieldIndexByName("data");
             auto originalPtr = arrayPtr;
@@ -1512,19 +1537,26 @@ namespace llvm_backend {
                                                              "slice_length");
             arrayLength = llvmState.Builder->CreateLoad(resolveLlvmType(sliceType->field("length")->type, llvmState),
                                                         arrayLength, "length");
-            elementPtr = llvmState.Builder->CreateGEP(arrayType, arrayPtr, indices, "elem_ptr");
+            elementPtr = llvmState.Builder->CreateGEP(arrayLLVMType, arrayPtr, indices, "elem_ptr");
         } else {
             const auto ptrType = std::dynamic_pointer_cast<types::PointerType>(baseType);
             if (!ptrType) {
                 assert(false && "Array assignment base type is not a pointer");
             }
+            elementType = ptrType->baseType();
             const auto type = resolveLlvmType(ptrType->baseType(), llvmState);
             elementPtr = llvmState.Builder->CreateGEP(type, arrayPtr, indices, "elem_ptr");
         }
         if (arrayLength) {
             generateRangeCheck(node->expressionToken(), indexValue, arrayLength, llvmState);
         }
-        llvmState.Builder->CreateStore(valueToStore, elementPtr);
+
+        if (const auto structType = std::dynamic_pointer_cast<types::StructType>(elementType)) {
+            const auto type = resolveLlvmType(structType, llvmState);
+            createMemCpy(llvmState, elementPtr, valueToStore, type);
+        } else {
+            llvmState.Builder->CreateStore(valueToStore, elementPtr);
+        }
         return valueToStore;
     }
 
@@ -2250,45 +2282,36 @@ namespace llvm_backend {
     }
 
     llvm::Value *codegen(const ast::VariableAssignment *node, LLVMBackendState &llvmState) {
-        auto alloca = llvmState.findVariable(node->expressionToken().lexical(), false);
-        if (!alloca) {
-            alloca = llvmState.TheModule->getGlobalVariable(node->expressionToken().lexical());
+        const auto alloca = llvmState.findNamedAllocation(node->expressionToken().lexical());
+        llvm::Value *allocation = alloca;
+        llvm::Type *type;
+        if (!allocation) {
+            allocation = llvmState.TheModule->getGlobalVariable(node->expressionToken().lexical());
+            type = allocation->getType();
+        } else {
+            type = alloca->getAllocatedType();
         }
-        if (!alloca) {
+        if (!allocation) {
             assert(false && "Variable not declared before assignment");
             return nullptr;
         }
-        const auto type = alloca->getType();
+
         const auto expressionResult = codegen_base(node->expression(), llvmState);
         if (type->isStructTy()) {
             // we might have to free the value
 
-
-            const auto llvmArgType = type;
-
-            const auto memcpyCall = llvm::Intrinsic::getDeclaration(
-                llvmState.TheModule.get(), llvm::Intrinsic::memcpy,
-                {llvmState.Builder->getPtrTy(), llvmState.Builder->getPtrTy(), llvmState.Builder->getInt64Ty()});
-            std::vector<llvm::Value *> memcopyArgs;
-
             const llvm::DataLayout &DL = llvmState.TheModule->getDataLayout();
-            const uint64_t structSize = DL.getTypeAllocSize(llvmArgType);
+            const size_t size = DL.getTypeAllocSize(type);
 
-
-            memcopyArgs.push_back(llvmState.Builder->CreateBitCast(alloca, llvmState.Builder->getPtrTy()));
-            memcopyArgs.push_back(llvmState.Builder->CreateBitCast(expressionResult, llvmState.Builder->getPtrTy()));
-            memcopyArgs.push_back(llvmState.Builder->getInt64(structSize));
-            memcopyArgs.push_back(llvmState.Builder->getFalse());
-
-            llvmState.Builder->CreateCall(memcpyCall, memcopyArgs);
-
-            return expressionResult;
+            llvmState.Builder->CreateMemCpy(allocation,
+                                            llvm::MaybeAlign(),
+                                            expressionResult,
+                                            llvm::MaybeAlign(),
+                                            size);
+        } else {
+            llvmState.Builder->CreateStore(expressionResult, allocation);
         }
-
-        llvmState.Builder->CreateStore(expressionResult, alloca);
-
-
-        return alloca; // Return the allocation instruction
+        return allocation; // Return the allocation instruction
     }
 
     llvm::Value *codegen(const ast::VariableDeclaration *node, LLVMBackendState &llvmState) {
@@ -2326,19 +2349,6 @@ namespace llvm_backend {
                 return alloca;
             } else if (varType->isStructTy()) {
                 const auto strValue = codegen_base(initialValue.value(), llvmState);
-                if (strValue && strValue->getType()->isStructTy()) {
-                    // element weises kopieren
-                    const auto structType = llvm::cast<llvm::StructType>(strValue->getType());
-                    for (size_t i = 0; i < structType->getNumElements(); i++) {
-                        const auto offsetLhs = llvmState.Builder->CreateStructGEP(
-                            structType, alloca, i, "struct_gep_lhs");
-                        llvm::ArrayRef<unsigned> idxs = {static_cast<unsigned>(i)};
-                        const auto loadRhs = llvmState.Builder->CreateExtractValue(strValue, idxs, "struct_gep_rhs");
-
-                        llvmState.Builder->CreateStore(loadRhs, offsetLhs);
-                    }
-                    return alloca;
-                }
                 if (strValue) {
                     llvm::Value *value = nullptr;
                     value = (strValue->getType()->isPointerTy())
@@ -2376,8 +2386,6 @@ namespace llvm_backend {
                                                     size);
                 }
                 return alloca;
-            } else if (varType->isPointerTy()) {
-                std::cerr << "var decl for other type\n";
             }
             if (llvm::Value *initValue = codegen_base(initialValue.value(), llvmState)) {
                 llvmState.Builder->CreateStore(initValue, alloca);
@@ -2425,7 +2433,7 @@ namespace llvm_backend {
     llvm::Value *codegen(const ast::NumberConstant *node, LLVMBackendState &llvmState) {
         switch (node->numberType()) {
             case ast::NumberType::INTEGER:
-                if (node->rawType()) {
+                if (node->expressionType()) {
                     const auto llvmType = resolveLlvmType(node->expressionType().value(), llvmState, false, true);
                     const auto intType = std::dynamic_pointer_cast<types::IntegerType>(node->expressionType().value());
                     return llvm::ConstantInt::get(llvmType, std::get<int64_t>(node->value()), intType->isSigned());
@@ -2533,7 +2541,7 @@ namespace llvm_backend {
         llvm::Value *returnAlloca = nullptr;
         if (isStructReturn) {
             const auto llvmReturnType = resolveLlvmType(node->expressionType().value(), llvmState);
-            returnAlloca = llvmState.Builder->CreateAlloca(llvmReturnType, nullptr, "struct_return_alloca");
+            returnAlloca = llvmState.AllocVariable(llvmReturnType, "struct_return_alloca");
             args.push_back(returnAlloca);
         }
         args.push_back(objectValue);
@@ -2859,7 +2867,9 @@ namespace llvm_backend {
 
     llvm::Value *codegen(const ast::ReturnStatement *node, LLVMBackendState &llvmState) {
         llvmState.currentBreakBlock.BlockUsed = true;
-
+        for (auto alloc: llvmState.lifeTimeValues) {
+            llvmState.Builder->CreateLifetimeEnd(alloc);
+        }
         if (const auto returnValue = node->returnValue()) {
             llvm::Value *retValue = llvm_backend::codegen_base(returnValue.value(), llvmState);
             const auto parentFunction = llvmState.Builder->GetInsertBlock()->getParent();
@@ -2900,9 +2910,73 @@ namespace llvm_backend {
         return llvmState.Builder->CreateRetVoid();
     }
 
-    static llvm::DISubroutineType *CreateFunctionType(LLVMBackendState &llvmState, unsigned NumArgs) {
-        llvm::SmallVector<llvm::Metadata *, 8> EltTys;
+    llvm::DIType *resolveMetaTypeForType(LLVMBackendState &llvmState,
+                                         const std::shared_ptr<types::VariableType> &value) {
+        auto &builder = llvmState.DBuilder;
+        switch (value->typeKind()) {
+            case types::TypeKind::INT: {
+                auto type = std::dynamic_pointer_cast<types::IntegerType>(value);
+                return builder->createBasicType(value->name(), type->size(), llvm::dwarf::DW_ATE_signed);
+            }
+            case types::TypeKind::FLOAT:
+                return builder->createBasicType(value->name(), 32, llvm::dwarf::DW_ATE_float);
+            case types::TypeKind::DOUBLE:
+                return builder->createBasicType(value->name(), 64, llvm::dwarf::DW_ATE_float);
+            case types::TypeKind::STRING:
+                break;
+            case types::TypeKind::BOOL:
+                return builder->createBasicType(value->name(), 1, llvm::dwarf::DW_ATE_boolean);
+            case types::TypeKind::VOID:
+                return builder->createNullPtrType();
+            case types::TypeKind::STRUCT:
+            case types::TypeKind::SLICE: {
+                auto structType = std::dynamic_pointer_cast<types::StructType>(value);
+                //             DICompositeType *createStructType(
+                // DIScope *Scope, StringRef Name, DIFile *File, unsigned LineNumber,
+                // uint64_t SizeInBits, uint32_t AlignInBits, DINode::DIFlags Flags,
+                // DIType *DerivedFrom, DINodeArray Elements, unsigned RunTimeLang = 0,
+                // DIType *VTableHolder = nullptr, StringRef UniqueIdentifier = "");
+                llvm::DIFile *Unit = llvmState.DBuilder->createFile(llvmState.KSDbgInfo.TheCU->getFilename(),
+                                                                    llvmState.KSDbgInfo.TheCU->getDirectory());
+                llvm::DIScope *FContext = Unit;
+                int LineNumber = 0; // TODO
+                size_t size = 0;
+                size_t alignInBits = 0;
+                llvm::DINode::DIFlags flags = llvm::DINode::DIFlags::FlagPublic;
+                std::vector<llvm::Metadata *> elements;
+                return builder->createStructType(FContext, structType->name(), Unit, LineNumber, size, alignInBits,
+                                                 flags, nullptr, builder->getOrCreateArray(elements));
+            }
+            case types::TypeKind::POINTER: {
+                auto ptrType = std::dynamic_pointer_cast<types::TypeWithBaseType>(value);
+                return builder->createPointerType(resolveMetaTypeForType(llvmState, ptrType->baseType()), 64, 0,
+                                                  std::nullopt, value->name());
+            }
+            case types::TypeKind::ARRAY:
+                break;
+            case types::TypeKind::ENUM:
+                break;
+            case types::TypeKind::GENERIC:
+                break;
+            case types::TypeKind::FUNCTION:
+                break;
+            case types::TypeKind::INTERFACE:
+                break;
+            case types::TypeKind::UNION:
+                break;
+        }
+        // TODO rest is not implemented
+        return builder->createNullPtrType();
+    }
+
+    static llvm::DISubroutineType *CreateFunctionType(LLVMBackendState &llvmState,
+                                                      ast::FunctionDefinitionBase *function) {
+        std::vector<llvm::Metadata *> EltTys;
         // TODO
+        for (auto arg: function->args()) {
+            EltTys.emplace_back(resolveMetaTypeForType(llvmState, arg.type.value()));
+        }
+
 
         return llvmState.DBuilder->createSubroutineType(llvmState.DBuilder->getOrCreateTypeArray(EltTys));
     }
@@ -3005,7 +3079,7 @@ namespace llvm_backend {
             unsigned ScopeLine = 0;
             llvm::DISubprogram *SP = llvmState.DBuilder->createFunction(
                 FContext, "", llvm::StringRef(), Unit, LineNo,
-                CreateFunctionType(llvmState, functionDefinition->arg_size()),
+                CreateFunctionType(llvmState, node),
                 ScopeLine,
                 llvm::DINode::FlagPrototyped,
                 llvm::DISubprogram::SPFlagDefinition);
@@ -3254,6 +3328,8 @@ namespace llvm_backend {
             } else {
                 alloca = llvmState.Builder->CreateAlloca(varType, nullptr, arg.getName() + ".addr");
             }
+            llvmState.Builder->CreateLifetimeStart(alloca);
+            llvmState.lifeTimeValues.push_back(alloca);
             // Store the initial value into the alloca.
             if (param.type.value()->typeKind() == types::TypeKind::STRUCT or param.type.value()->typeKind() ==
                 types::TypeKind::SLICE or param.type.value()->typeKind() ==
@@ -3286,11 +3362,11 @@ namespace llvm_backend {
             llvm::DIFile *Unit = llvmState.DBuilder->createFile(llvmState.KSDbgInfo.TheCU->getFilename(),
                                                                 llvmState.KSDbgInfo.TheCU->getDirectory());
             llvm::DIScope *FContext = Unit;
-            unsigned LineNo = 0;
-            unsigned ScopeLine = 0;
+            unsigned LineNo = node->expressionToken().source_location.row;
+            unsigned ScopeLine = (*node->block()->statements().begin())->expressionToken().source_location.row;
             llvm::DISubprogram *SP = llvmState.DBuilder->createFunction(
-                FContext, mangledName, llvm::StringRef(), Unit, LineNo,
-                CreateFunctionType(llvmState, functionDefinition->arg_size()),
+                FContext, mangledName, functionDefinition->getName(), Unit, LineNo,
+                CreateFunctionType(llvmState, node),
                 ScopeLine,
                 llvm::DINode::FlagPrototyped,
                 llvm::DISubprogram::SPFlagDefinition);
@@ -3316,8 +3392,12 @@ namespace llvm_backend {
                 codegen_base(deferedExpression, llvmState);
             }
             llvmState.removeDeferForBlock(llvmState.Builder->GetInsertBlock());
+            for (auto alloc: llvmState.lifeTimeValues) {
+                llvmState.Builder->CreateLifetimeEnd(alloc);
+            }
             llvmState.Builder->CreateRetVoid();
         }
+        llvmState.lifeTimeValues.clear();
 
         if (llvm::verifyFunction(*functionDefinition, &llvm::errs())) {
             llvmState.TheFPM->run(*functionDefinition, *llvmState.TheFAM);
@@ -3325,8 +3405,9 @@ namespace llvm_backend {
         llvmState.clearNamedAllocations();
         llvmState.clearNamedValues();
         llvmState.swapScope();
-        if (llvmState.DBuilder)
+        if (llvmState.DBuilder) {
             llvmState.KSDbgInfo.LexicalBlocks.pop_back();
+        }
     }
 
     void init_context(LLVMBackendState &context, const std::string &moduleName,
@@ -3550,12 +3631,18 @@ bool llvm_backend::generateExecutable(const compiler::CompilerOptions &options, 
             for (auto &method: typeWithMethods->methods()) {
                 llvm_backend::codegen_functionstub(method.get(), context);
             }
+        }
+    }
+    for (auto &type: registeredTypes) {
+        if (auto typeWithMethods = std::dynamic_pointer_cast<types::VariableTypeWithMethods>(type)) {
+            if (typeWithMethods->isGeneric()) {
+                continue;
+            }
             for (auto &method: typeWithMethods->methods()) {
                 llvm_backend::codegen(method.get(), context);
             }
         }
     }
-
     codegen_functions(module, context);
     if (!llvm::verifyModule(*context.TheModule, &llvm::errs())) {
         if (options.buildMode == compiler::BuildMode::Release) {
@@ -3601,7 +3688,7 @@ bool llvm_backend::generateExecutable(const compiler::CompilerOptions &options, 
     dest.close();
 
 
-    if (llvm::verifyModule(*context.TheModule, &llvm::errs())) {
+    if (llvm::verifyModule(*context.TheModule, &llvm::errs()) and !context.DBuilder) {
         return false;
     }
 

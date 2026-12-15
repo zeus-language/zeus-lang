@@ -1,0 +1,18 @@
+use std::array;
+
+struct Point {
+    pub x : i32,
+    pub y : i32
+}
+fn main() {
+    let mut arr2 : [Point;2];
+    arr2[0] = Point{x: 10,y:20};
+    arr2[1] = Point{x: 30,y:40};
+    for i in 0 .. arr2.length() {
+        let value = arr2[i];
+        println(value.y);
+    }
+
+    return 0;
+}
+

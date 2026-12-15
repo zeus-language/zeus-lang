@@ -1,0 +1,15 @@
+use std::array;
+let hallo = "hallo";
+let welt = "welt";
+fn main() {
+    let mut arr = new_array<[u8]>();
+    arr.push(hallo);
+    arr.push(welt);
+
+    for i in 0i64 .. arr.length() {
+        let value = arr.unsafe_get(i);
+        println(value);
+    }
+    arr.destroy();
+    return 0;
+}

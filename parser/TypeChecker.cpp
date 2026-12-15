@@ -99,7 +99,7 @@ namespace types {
             return result;
         }
 
-        void endScope() {
+        void endScope(bool closeScope = true) {
             if (options.checkUsage) {
                 for (auto &var: currentScope->unusedVariables()) {
                     messages.insert(parser::ParserMessasge{
@@ -116,7 +116,19 @@ namespace types {
                     });
                 }
             }
-            currentScope = currentScope->parentScope();
+            if (closeScope)
+                currentScope = currentScope->parentScope();
+        }
+
+        std::shared_ptr<Scope> rootScope2(const std::shared_ptr<Scope> &current) {
+            if (current->parentScope() != nullptr) {
+                return rootScope2(current->parentScope());
+            }
+            return current;
+        }
+
+        std::shared_ptr<Scope> rootScope() {
+            return rootScope2(currentScope);
         }
     };
 
@@ -2310,8 +2322,7 @@ namespace types {
                 return;
             }
             // 'sizeof' returns an integer type
-            if (const auto type = context.currentScope->
-                    getTypeByName(node->genericParam().value().lexical(), false))
+            if (const auto type = resolveFromRawType(node->genericParam().value().get(), context.currentScope, false))
                 node->setGenericType(type.value());
             node->setExpressionType(context.currentScope->getTypeByName("i64").value());
             return;
@@ -2382,8 +2393,8 @@ namespace types {
 
                 auto nonGenericType = context.currentScope->getTypeByName(rawType->fullTypeName(), false);
                 if (nonGenericType) {
-                    const auto param = context.currentScope->getTypeByName(
-                        node->genericParam().value().lexical(), false);
+                    const auto param = resolveFromRawType(
+                        node->genericParam().value().get(), context.currentScope, false);
                     const auto typeWithGeneric = context.currentScope->findResolvedGenericTypes(
                         rawType->typeToken.lexical(), {param.value()}, false);
                     if (!typeWithGeneric.empty()) {
@@ -2979,12 +2990,17 @@ namespace types {
 
 
     void type_check_funcdef(ast::FunctionDefinition *node, Context &context) {
-        if (node->expressionType().has_value() && !node->expressionType().value()->isGeneric())
+        if (node->expressionType().has_value()) {
+            if (node->resolvedReturnType()) {
+                context.currentScope->rootScope()->registerType(node->resolvedReturnType().value());
+            }
             return;
+        }
 
         eval_function(node, context);
-
-        context.currentScope = std::make_shared<Scope>(context.typeRegistry, context.currentScope);
+        auto oldScope = context.currentScope;
+        context.currentScope = std::make_shared<Scope>(context.typeRegistry,
+                                                       oldScope);
 
         for (auto &raw: node->rawAnnotations()) {
             if (const auto annotationType = resolveAnnotation(raw.get(), context)) {
@@ -3038,23 +3054,37 @@ namespace types {
         }
 
         for (auto &arg: node->args()) {
-            arg.type = resolveFromRawType(arg.rawType.value().get(), context.currentScope, true);
-            if (!arg.type) {
+            if (!arg.rawType) {
                 context.messages.insert({
                     parser::OutputType::ERROR,
                     node->expressionToken(),
-                    "Unknown type '" + arg.rawType.value()->fullTypeName() + "' for argument '" + arg.name.lexical()
+                    "Missing type for argument '" + arg.name.lexical()
                     +
                     "'."
                 });
-            }
-            if (arg.type.has_value() and arg.type.value()->typeKind() == TypeKind::INTERFACE) {
-                context.messages.insert({
-                    parser::OutputType::ERROR,
-                    node->expressionToken(),
-                    "Argument '" + arg.name.lexical() +
-                    "' cannot be of interface type. Interfaces cannot be passed by value."
-                });
+            } else {
+                std::set<parser::ParserMessasge> messages;
+                arg.type = resolveFromRawType(arg.rawType.value().get(), context.currentScope, messages, true);
+                for (const auto &msg: messages) {
+                    context.messages.insert(msg);
+                }
+                if (!arg.type) {
+                    context.messages.insert({
+                        parser::OutputType::ERROR,
+                        node->expressionToken(),
+                        "Unknown type '" + arg.rawType.value()->fullTypeName() + "' for argument '" + arg.name.lexical()
+                        +
+                        "'."
+                    });
+                }
+                if (arg.type.has_value() and arg.type.value()->typeKind() == TypeKind::INTERFACE) {
+                    context.messages.insert({
+                        parser::OutputType::ERROR,
+                        node->expressionToken(),
+                        "Argument '" + arg.name.lexical() +
+                        "' cannot be of interface type. Interfaces cannot be passed by value."
+                    });
+                }
             }
 
             context.currentScope->addVariable(arg.name.lexical(), Variable{
@@ -3067,7 +3097,8 @@ namespace types {
             type_check_base(stmt.get(), context);
         }
         context.currentFunction = oldFunction;
-        context.endScope();
+        context.endScope(false);
+        context.currentScope = oldScope;
         if (node->functionName() == "main" and (!node->expressionType() or node->expressionType().value()->name() !=
                                                 "i32")) {
             // main function must return i32
@@ -3295,6 +3326,10 @@ namespace types {
         std::vector<types::StructField> structFields;
         if (structDecl->expressionType()) {
             context.currentScope->registerType(structDecl->expressionType().value());
+            auto structType = std::dynamic_pointer_cast<StructType>(structDecl->expressionType().value());
+            for (auto &method: structType->methods()) {
+                type_check_funcdef(method.get(), context);
+            }
             return;
         }
         context.currentScope = std::make_shared<Scope>(context.typeRegistry, context.currentScope);
@@ -3521,6 +3556,14 @@ namespace types {
         context.currentScope = parentScope;
     }
 
+    void type_check_type(std::shared_ptr<VariableType> &type, Context &context) {
+        if (const auto structType = std::dynamic_pointer_cast<StructType>(type)) {
+            for (auto &method: structType->methods()) {
+                type_check_funcdef(method.get(), context);
+            }
+        }
+    }
+
     static void type_check_internal(const std::shared_ptr<parser::Module> &module,
                                     const env::Environment &environment,
                                     Context &context) {
@@ -3597,7 +3640,11 @@ namespace types {
             .options = options
         };
         type_check_internal(module, environment, context);
+        for (auto &type: context.currentScope->registeredTypes()) {
+            type_check_type(type, context);
+        }
         result.registeredTypes = std::move(context.currentScope->registeredTypes());
+
         context.endScope();
         std::ranges::copy(context.messages, std::back_inserter(result.messages));
         context.currentScope = nullptr; // release scope memory

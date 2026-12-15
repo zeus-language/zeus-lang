@@ -1,6 +1,7 @@
 use core::libc;
 use core::utils;
 use std::math;
+use std::array;
 
 struct string {
     pub data : *u8, // Pointer to the string data
@@ -136,6 +137,10 @@ struct string {
         num_str2.destroy();
     }
     pub fn append(self : mut &string, other : [u8]) : void {
+        if(other.data == null) {
+            panic("string::append: the target data is null");
+        }
+
         let new_length : i32 = self.length + other.length as i32 ;
         self.increase_capacity(new_length);
         // Append the new data
@@ -334,6 +339,32 @@ struct string {
             }
         }
         return result;
+    }
+
+    pub fn split(self: & string, split_char: u8) : array<[u8]> {
+        let mut result = new_array<[u8]>();
+        let mut last_split_pos = 0;
+        for let i in 0 .. self.length {
+            if self.data[i] == split_char {
+                let sub = self.bsubstring(last_split_pos,i);
+                last_split_pos = i+1;
+                result.push(sub);
+            }
+        }
+
+        return result;
+    }
+
+    pub fn bsubstring(self : &string, start : i32, end : i32) : [u8] {
+        if(self.data == null){
+            panic("string::bsubstring: self.data is null");
+        }
+        let mut slice : [u8];
+        slice.data = self.data + start as *u8;
+        slice.length = end - start;
+
+
+        return slice;
     }
 }
 

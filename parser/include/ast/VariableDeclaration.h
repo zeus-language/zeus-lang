@@ -18,7 +18,9 @@ namespace ast {
         NONE
     };
 
-    std::string joinTokenList(const std::vector<Token> &tokens);
+    struct RawType;
+
+    std::string joinTokenList(const std::vector<std::shared_ptr<ast::RawType> > &tokens);
 
     struct RawType {
     private:
@@ -28,10 +30,10 @@ namespace ast {
         Token typeToken;
         std::vector<Token> namespaceElements;
         TypeModifier typeModifier = TypeModifier::NONE;
-        std::vector<Token> genericParams;
+        std::vector<std::shared_ptr<ast::RawType> > genericParams;
 
         RawType(Token type_token, const std::vector<Token> &namespaceElements, const TypeModifier typeModifier,
-                std::vector<Token> genericParams)
+                std::vector<std::shared_ptr<ast::RawType> > genericParams)
             : typeToken(std::move(type_token)), namespaceElements(namespaceElements),
               typeModifier(typeModifier), genericParams(std::move(genericParams)) {
             m_fullTypeName = typeToken.lexical();
@@ -41,7 +43,7 @@ namespace ast {
         }
 
         RawType(Token type_token, const std::vector<Token> &namespaceElements, const TypeModifier typeModifier,
-                std::vector<Token> genericParams, std::string fullTypeName)
+                std::vector<std::shared_ptr<ast::RawType> > genericParams, std::string fullTypeName)
             : m_fullTypeName(std::move(fullTypeName)), typeToken(std::move(type_token)),
               namespaceElements(namespaceElements),
               typeModifier(typeModifier), genericParams(std::move(genericParams)) {
@@ -65,6 +67,11 @@ namespace ast {
         [[nodiscard]] bool hasGenericParam() const {
             return !genericParams.empty();
         }
+
+        virtual std::shared_ptr<RawType> cloneWithoutModifier() {
+            return std::make_unique<RawType>(typeToken, namespaceElements, TypeModifier::NONE, genericParams,
+                                             m_fullTypeName);
+        }
     };
 
     struct PointerRawType final : RawType {
@@ -81,6 +88,11 @@ namespace ast {
         [[nodiscard]] std::shared_ptr<RawType> clone() const override {
             return std::make_shared<PointerRawType>(typeToken, namespaceElements, typeModifier, baseType->clone());
         }
+
+        virtual std::shared_ptr<RawType> cloneWithoutModifier() {
+            return std::make_shared<
+                PointerRawType>(typeToken, namespaceElements, TypeModifier::NONE, baseType->clone());
+        }
     };
 
     struct SliceRawType final : RawType {
@@ -88,7 +100,7 @@ namespace ast {
 
         SliceRawType(const Token &type_token, const std::vector<Token> &namespaceElements, TypeModifier typeModifier,
                      std::shared_ptr<RawType> base_type)
-            : RawType(type_token, namespaceElements, typeModifier, {}),
+            : RawType(type_token, namespaceElements, typeModifier, {}, "[" + type_token.lexical() + "]"),
               baseType(std::move(base_type)) {
         }
 
@@ -96,6 +108,10 @@ namespace ast {
 
         [[nodiscard]] std::shared_ptr<RawType> clone() const override {
             return std::make_shared<SliceRawType>(typeToken, namespaceElements, typeModifier, baseType->clone());
+        }
+
+        virtual std::shared_ptr<RawType> cloneWithoutModifier() {
+            return std::make_shared<SliceRawType>(typeToken, namespaceElements, TypeModifier::NONE, baseType->clone());
         }
     };
 

@@ -7,7 +7,7 @@
 namespace ast {
     FunctionCallNode::FunctionCallNode(Token functionName, std::vector<Token> namespacePrefix,
                                        std::vector<std::shared_ptr<ASTNode> > args,
-                                       const std::optional<Token> &genericParam)
+                                       const std::optional<std::shared_ptr<ast::RawType> > &genericParam)
         : ASTNode(std::move(functionName)), m_namespacePrefix(std::move(namespacePrefix)), m_args(std::move(args)),
           m_genericParam(genericParam) {
     }
