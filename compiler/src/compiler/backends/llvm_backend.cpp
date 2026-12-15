@@ -113,7 +113,7 @@ namespace {
             return nullptr;
         }
 
-        llvm::Value *findNamedAllocation(const std::string &name) {
+        llvm::AllocaInst *findNamedAllocation(const std::string &name) {
             if (NamedAllocations.contains(name)) {
                 return NamedAllocations[name].allocaInst;
             }
@@ -220,9 +220,15 @@ namespace llvm_backend {
 
         std::vector<std::string> linkerFlags;
 
+        std::vector<llvm::AllocaInst *> lifeTimeValues;
+
 
         llvm::Value *findVariable(const std::string &name, const bool loadValue = true) const {
             return scope->findVariable(Builder, name, loadValue);
+        }
+
+        llvm::AllocaInst *findNamedAllocation(const std::string &name) const {
+            return scope->findNamedAllocation(name);
         }
 
         std::shared_ptr<types::VariableType> findVariableType(const std::string &name) const {
@@ -303,6 +309,13 @@ namespace llvm_backend {
         void removeDeferForBlock(llvm::BasicBlock *block) {
             std::erase_if(deferStack,
                           [block](const Defer &defer) { return defer.deferBlock == block; });
+        }
+
+        llvm::AllocaInst *AllocVariable(llvm::Type *type, const std::string &name) const {
+            const auto currentFunction = Builder->GetInsertBlock()->getParent();
+            llvm::IRBuilder<> TmpB(&currentFunction->getEntryBlock(), currentFunction->getEntryBlock().begin());
+
+            return TmpB.CreateAlloca(type, nullptr, name);
         }
     };
 
@@ -2269,45 +2282,36 @@ namespace llvm_backend {
     }
 
     llvm::Value *codegen(const ast::VariableAssignment *node, LLVMBackendState &llvmState) {
-        auto alloca = llvmState.findVariable(node->expressionToken().lexical(), false);
-        if (!alloca) {
-            alloca = llvmState.TheModule->getGlobalVariable(node->expressionToken().lexical());
+        const auto alloca = llvmState.findNamedAllocation(node->expressionToken().lexical());
+        llvm::Value *allocation = alloca;
+        llvm::Type *type;
+        if (!allocation) {
+            allocation = llvmState.TheModule->getGlobalVariable(node->expressionToken().lexical());
+            type = allocation->getType();
+        } else {
+            type = alloca->getAllocatedType();
         }
-        if (!alloca) {
+        if (!allocation) {
             assert(false && "Variable not declared before assignment");
             return nullptr;
         }
-        const auto type = alloca->getType();
+
         const auto expressionResult = codegen_base(node->expression(), llvmState);
         if (type->isStructTy()) {
             // we might have to free the value
 
-
-            const auto llvmArgType = type;
-
-            const auto memcpyCall = llvm::Intrinsic::getDeclaration(
-                llvmState.TheModule.get(), llvm::Intrinsic::memcpy,
-                {llvmState.Builder->getPtrTy(), llvmState.Builder->getPtrTy(), llvmState.Builder->getInt64Ty()});
-            std::vector<llvm::Value *> memcopyArgs;
-
             const llvm::DataLayout &DL = llvmState.TheModule->getDataLayout();
-            const uint64_t structSize = DL.getTypeAllocSize(llvmArgType);
+            const size_t size = DL.getTypeAllocSize(type);
 
-
-            memcopyArgs.push_back(llvmState.Builder->CreateBitCast(alloca, llvmState.Builder->getPtrTy()));
-            memcopyArgs.push_back(llvmState.Builder->CreateBitCast(expressionResult, llvmState.Builder->getPtrTy()));
-            memcopyArgs.push_back(llvmState.Builder->getInt64(structSize));
-            memcopyArgs.push_back(llvmState.Builder->getFalse());
-
-            llvmState.Builder->CreateCall(memcpyCall, memcopyArgs);
-
-            return expressionResult;
+            llvmState.Builder->CreateMemCpy(allocation,
+                                            llvm::MaybeAlign(),
+                                            expressionResult,
+                                            llvm::MaybeAlign(),
+                                            size);
+        } else {
+            llvmState.Builder->CreateStore(expressionResult, allocation);
         }
-
-        llvmState.Builder->CreateStore(expressionResult, alloca);
-
-
-        return alloca; // Return the allocation instruction
+        return allocation; // Return the allocation instruction
     }
 
     llvm::Value *codegen(const ast::VariableDeclaration *node, LLVMBackendState &llvmState) {
@@ -2537,7 +2541,7 @@ namespace llvm_backend {
         llvm::Value *returnAlloca = nullptr;
         if (isStructReturn) {
             const auto llvmReturnType = resolveLlvmType(node->expressionType().value(), llvmState);
-            returnAlloca = llvmState.Builder->CreateAlloca(llvmReturnType, nullptr, "struct_return_alloca");
+            returnAlloca = llvmState.AllocVariable(llvmReturnType, "struct_return_alloca");
             args.push_back(returnAlloca);
         }
         args.push_back(objectValue);
@@ -2863,7 +2867,9 @@ namespace llvm_backend {
 
     llvm::Value *codegen(const ast::ReturnStatement *node, LLVMBackendState &llvmState) {
         llvmState.currentBreakBlock.BlockUsed = true;
-
+        for (auto alloc: llvmState.lifeTimeValues) {
+            llvmState.Builder->CreateLifetimeEnd(alloc);
+        }
         if (const auto returnValue = node->returnValue()) {
             llvm::Value *retValue = llvm_backend::codegen_base(returnValue.value(), llvmState);
             const auto parentFunction = llvmState.Builder->GetInsertBlock()->getParent();
@@ -3322,6 +3328,8 @@ namespace llvm_backend {
             } else {
                 alloca = llvmState.Builder->CreateAlloca(varType, nullptr, arg.getName() + ".addr");
             }
+            llvmState.Builder->CreateLifetimeStart(alloca);
+            llvmState.lifeTimeValues.push_back(alloca);
             // Store the initial value into the alloca.
             if (param.type.value()->typeKind() == types::TypeKind::STRUCT or param.type.value()->typeKind() ==
                 types::TypeKind::SLICE or param.type.value()->typeKind() ==
@@ -3384,8 +3392,12 @@ namespace llvm_backend {
                 codegen_base(deferedExpression, llvmState);
             }
             llvmState.removeDeferForBlock(llvmState.Builder->GetInsertBlock());
+            for (auto alloc: llvmState.lifeTimeValues) {
+                llvmState.Builder->CreateLifetimeEnd(alloc);
+            }
             llvmState.Builder->CreateRetVoid();
         }
+        llvmState.lifeTimeValues.clear();
 
         if (llvm::verifyFunction(*functionDefinition, &llvm::errs())) {
             llvmState.TheFPM->run(*functionDefinition, *llvmState.TheFAM);
