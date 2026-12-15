@@ -1,0 +1,12 @@
+fn main() : i32 {
+    let test = false;
+
+    if not test {
+        println("not test");
+    }
+
+    if !test {
+        println("! test");
+    }
+    return 0;
+}
