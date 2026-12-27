@@ -18,6 +18,17 @@ public:
     }
 };
 
+static std::string replaceOSType(std::string input) {
+#if defined(_WIN32) || defined(_WIN64)
+    std::string  targetOS = "WINDOWS";
+    std::string sourceOS = "LINUX";
+    while (input.find(sourceOS) != std::string::npos)
+        input = input.replace(input.find(sourceOS), sourceOS.size(), targetOS);
+#endif
+    return input;
+}
+
+
 
 TEST_P(DumpAstTest, TestNoError) {
     // Inside a test, access the test parameter with the GetParam() method
@@ -73,10 +84,13 @@ TEST_P(DumpAstTest, TestNoError) {
     std::string placeholder = "FILENAME";
     while (expected.find(placeholder) != std::string::npos)
         expected = expected.replace(expected.find(placeholder), placeholder.size(), input_path.string());
+    expected = replaceOSType(expected);
+    if (expected != result) {
+        std::cout << "current path" << std::filesystem::current_path();
+        std::cout << "expected: " << expected;
+        std::cout << ostream.str() << "\n";
+    }
 
-    std::cout << "current path" << std::filesystem::current_path();
-    std::cout << "expected: " << expected;
-    std::cout << ostream.str() << "\n";
     ASSERT_EQ(erstream.str(), "");
     ASSERT_EQ(result, expected);
     ASSERT_GT(ostream.str().size(), 0);

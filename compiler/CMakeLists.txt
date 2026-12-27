@@ -30,6 +30,14 @@ file(GLOB SRC
         src/compiler/backends/llvm_backend.h
         src/compiler/backends/llvm_intrinsics.h
         src/compiler/backends/llvm_intrinsics.cpp)
+
+if (MSVC)
+    set_source_files_properties(
+            "${CMAKE_CURRENT_SOURCE_DIR}/src/compiler/backends/llvm_backend.cpp"
+            PROPERTIES COMPILE_OPTIONS "/std:c++20"
+    )
+endif ()
+
 option(BUILD_TESTS "Build test programs" ON)
 if (BUILD_TESTS)
     FetchContent_Declare(

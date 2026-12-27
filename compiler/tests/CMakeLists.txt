@@ -74,6 +74,12 @@ endmacro()
 
 
 package_add_test(zeus_test compiler_test.cpp plattform_tests.cpp lexer_test.cpp ast_test.cpp)
+if (MSVC)
+    set_source_files_properties(
+            "${CMAKE_CURRENT_SOURCE_DIR}/../src/compiler/backends/llvm_backend.cpp"
+            PROPERTIES COMPILE_OPTIONS "/std:c++20"
+    )
+endif ()
 message(STATUS $<TARGET_FILE_DIR:zeus_test>)
 message(STATUS ${CMAKE_SOURCE_DIR})
 add_custom_command(TARGET zeus_test POST_BUILD
