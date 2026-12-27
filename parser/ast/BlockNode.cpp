@@ -92,4 +92,12 @@ namespace ast {
         }
         return false;
     }
+
+    printer::PrintNode BlockNode::printNode(printer::PrintNode &parentNode) {
+        auto printNode = parentNode.print("BlockNode", "", expressionToken().source_location);
+        for (const auto &node: m_statements) {
+            node->printNode(printNode);
+        }
+        return printNode;
+    }
 } // namespace ast

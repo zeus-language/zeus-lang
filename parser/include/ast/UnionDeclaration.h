@@ -1,6 +1,7 @@
 #pragma once
 #include "ASTNode.h"
 #include "VariableDeclaration.h"
+#include "ast/StructDeclaration.h"
 
 namespace ast {
     enum class UnionVariantType {
@@ -14,28 +15,15 @@ namespace ast {
         UnionVariantType type = UnionVariantType::UNIT;
         std::vector<std::shared_ptr<RawType> > associatedRawTypes; // for TUPLE
         std::vector<StructField> fields; // for STRUCT
-        UnionVariant(Token name) : name(std::move(name)) {
-        }
+        UnionVariant(Token name);
 
         UnionVariant(Token name, const UnionVariantType type,
                      std::vector<std::shared_ptr<RawType> > associatedRawTypes,
-                     std::vector<StructField> fields)
-            : name(std::move(name)), type(type),
-              associatedRawTypes(std::move(associatedRawTypes)), fields(std::move(fields)) {
-        }
+                     std::vector<StructField> fields);
 
-        UnionVariant(UnionVariant &&) = default;
+        UnionVariant(UnionVariant &&) noexcept;
 
-        UnionVariant(const UnionVariant &other) : name(other.name), type(other.type) {
-            this->name = other.name;
-            this->type = other.type;
-            for (const auto &rawType: other.associatedRawTypes) {
-                this->associatedRawTypes.push_back(rawType->clone());
-            }
-            for (const auto &field: other.fields) {
-                this->fields.push_back(field);
-            }
-        }
+        UnionVariant(const UnionVariant &other);
     };
 
     class UnionDeclaration final : public ASTNode {
@@ -48,15 +36,11 @@ namespace ast {
         explicit UnionDeclaration(Token name, std::vector<Token> genericArguments,
                                   std::vector<UnionVariant> variants,
                                   const std::vector<std::shared_ptr<ast::FunctionDefinition> > &
-                                  methods) : ASTNode(std::move(name)),
-                                             m_variants(std::move(variants)),
-                                             m_genericArguments(
-                                                 std::move(genericArguments)), m_methods(methods) {
-        }
+                                  methods);
 
-        ~UnionDeclaration() override = default;
+        ~UnionDeclaration() override;
 
-        UnionDeclaration(UnionDeclaration &&) = default;
+        UnionDeclaration(UnionDeclaration &&) noexcept;
 
         UnionDeclaration(const UnionDeclaration &) = delete;
 
@@ -64,46 +48,16 @@ namespace ast {
 
         UnionVariantType &operator=(const UnionDeclaration &) = delete;
 
-        [[nodiscard]] const std::vector<UnionVariant> &variants() const { return m_variants; }
+        [[nodiscard]] const std::vector<UnionVariant> &variants() const;
 
-        [[nodiscard]] const std::vector<Token> &genericParams() const { return m_genericArguments; }
+        [[nodiscard]] const std::vector<Token> &genericParams() const;
 
-        std::vector<std::shared_ptr<ast::FunctionDefinition> > &methods() { return m_methods; }
+        std::vector<std::shared_ptr<ast::FunctionDefinition> > &methods();
 
-        [[nodiscard]] std::optional<ASTNode *> getNodeByToken(const Token &token) const override {
-            if (expressionToken() == token) {
-                return const_cast<UnionDeclaration *>(this);
-            }
-            for (const auto &field: m_variants) {
-                if (field.name == token) {
-                    return const_cast<UnionDeclaration *>(this);
-                }
-            }
-            for (const auto &method: m_methods) {
-                if (const auto result = method->getNodeByToken(token)) {
-                    return result;
-                }
-            }
-            return std::nullopt;
-        }
+        [[nodiscard]] std::optional<ASTNode *> getNodeByToken(const Token &token) const override;
 
-        std::shared_ptr<ASTNode> clone() override {
-            std::vector<UnionVariant> variants;
-            for (const auto &variant: m_variants) {
-                variants.emplace_back(variant);
-            }
-            std::vector<Token> genericArguments(m_genericArguments);
-            std::vector<std::shared_ptr<ast::FunctionDefinition> > methodsClone;
-            methodsClone.reserve(m_methods.size());
-            for (const auto &method: m_methods) {
-                methodsClone.push_back(method->cloneFunction2());
-            }
-            auto node = std::make_shared<UnionDeclaration>(expressionToken(), std::move(genericArguments),
-                                                           std::move(variants),
-                                                           std::move(methodsClone));
-            if (expressionType())
-                node->setExpressionType(expressionType().value());
-            return std::move(node);
-        }
+        std::shared_ptr<ASTNode> clone() override;
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override;
     };
 }

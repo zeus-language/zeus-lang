@@ -59,4 +59,9 @@ namespace ast {
             m_expressionType = newType;
         }
     }
+
+    printer::PrintNode ASTNode::printNode(printer::PrintNode &parentNode) {
+        return parentNode.print("UnknownNode", expressionToken().lexical(), expressionToken().source_location,
+                                expressionType());
+    }
 } // ast

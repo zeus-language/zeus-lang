@@ -19,38 +19,23 @@ namespace ast {
 
     public:
         explicit ArrayAssignment(Token name, std::shared_ptr<ASTNode> accessNode, std::shared_ptr<ASTNode> expression,
-                                 std::shared_ptr<ASTNode> index)
-            : ASTNode(std::move(name)), m_accessNode(std::move(accessNode)), m_value(std::move(expression)),
-              m_index(std::move(index)) {
-        }
+                                 std::shared_ptr<ASTNode> index);
 
-        [[nodiscard]] ASTNode *index() const {
-            return m_index.get();
-        }
+        [[nodiscard]] ASTNode *index() const;
 
-        [[nodiscard]] ASTNode *value() const {
-            return m_value.get();
-        }
+        [[nodiscard]] ASTNode *value() const;
 
-        [[nodiscard]] ASTNode *accessNode() const {
-            return m_accessNode.get();
-        }
+        [[nodiscard]] ASTNode *accessNode() const;
 
-        ~ArrayAssignment() override = default;
+        ~ArrayAssignment() override;
 
-        [[nodiscard]] Token arrayToken() const {
-            return expressionToken();
-        }
+        [[nodiscard]] Token arrayToken() const;
 
-        void setArrayType(const std::shared_ptr<types::VariableType> &arrayType) {
-            m_arrayType = arrayType;
-        }
+        void setArrayType(const std::shared_ptr<types::VariableType> &arrayType);
 
-        [[nodiscard]] std::shared_ptr<types::VariableType> arrayType() const {
-            return m_arrayType;
-        }
+        [[nodiscard]] std::shared_ptr<types::VariableType> arrayType() const;
 
-        ArrayAssignment(ArrayAssignment &&) = default;
+        ArrayAssignment(ArrayAssignment &&) noexcept;
 
         ArrayAssignment(const ArrayAssignment &) = delete;
 
@@ -58,43 +43,14 @@ namespace ast {
 
         ArrayAssignment &operator=(const ArrayAssignment &) = delete;
 
-        std::optional<ASTNode *> getNodeByToken(const Token &token) const override {
-            auto result = m_accessNode->getNodeByToken(token);
-            if (result.has_value()) {
-                return result;
-            }
-            result = m_value->getNodeByToken(token);
-            if (result.has_value()) {
-                return result;
-            }
-            result = m_index->getNodeByToken(token);
-            if (result.has_value()) {
-                return result;
-            }
-            auto ownToken = expressionToken();
-            return ownToken == token ? std::make_optional(const_cast<ArrayAssignment *>(this)) : std::nullopt;
-        }
+        [[nodiscard]] std::optional<ASTNode *> getNodeByToken(const Token &token) const override;
 
-        std::shared_ptr<ASTNode> clone() override {
-            auto cloneNode = std::make_shared<ArrayAssignment>(expressionToken(),
-                                                               m_accessNode->clone(),
-                                                               m_value->clone(),
-                                                               m_index->clone());
-            if (expressionType())
-                cloneNode->setExpressionType(expressionType().value());
-            if (m_arrayType)
-                cloneNode->setArrayType(m_arrayType);
-            return std::move(cloneNode);
-        }
+        std::shared_ptr<ASTNode> clone() override;
 
         void makeNonGeneric(std::shared_ptr<types::Scope> &scope,
                             const std::shared_ptr<types::VariableType> &sourceParam,
-                            const std::shared_ptr<types::VariableType> &genericParam) override {
-            ASTNode::makeNonGeneric(scope, sourceParam, genericParam);
-            m_accessNode->makeNonGeneric(scope, sourceParam, genericParam);
-            m_value->makeNonGeneric(scope, sourceParam, genericParam);
-            m_index->makeNonGeneric(scope, sourceParam, genericParam);
-            m_arrayType = getOrMakeNonGenericType(m_arrayType, genericParam, scope);
-        }
+                            const std::shared_ptr<types::VariableType> &genericParam) override;
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override;
     };
 } // ast

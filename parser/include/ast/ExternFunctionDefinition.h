@@ -10,15 +10,12 @@ namespace ast {
                                           std::optional<std::shared_ptr<RawType> > returnType,
                                           std::vector<std::shared_ptr<RawAnnotation> >
                                           annotations,
-                                          const VisibilityModifier visibilityModifier) : FunctionDefinitionBase(
-            functionName, std::move(lastDeclarationToken), std::move(args), std::move(returnType),
-            std::move(annotations), visibilityModifier) {
-        }
+                                          const VisibilityModifier visibilityModifier);
 
         ~ExternFunctionDefinition() override = default;
 
 
-        ExternFunctionDefinition(ExternFunctionDefinition &&) = default;
+        ExternFunctionDefinition(ExternFunctionDefinition &&) noexcept = default;
 
         ExternFunctionDefinition(const ExternFunctionDefinition &) = delete;
 
@@ -29,5 +26,7 @@ namespace ast {
         std::shared_ptr<ast::FunctionDefinitionBase> cloneFunction() override;
 
         [[nodiscard]] bool isMethod() const override;
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override;
     };
 }

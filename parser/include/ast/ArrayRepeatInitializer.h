@@ -9,13 +9,11 @@ namespace ast {
 
     public:
         ArrayRepeatInitializer(Token token, std::shared_ptr<ast::ASTNode> value,
-                               std::shared_ptr<ast::ASTNode> count)
-            : ASTNode(std::move(token)), m_value(std::move(value)), m_count(std::move(count)) {
-        }
+                               std::shared_ptr<ast::ASTNode> count);
 
-        ~ArrayRepeatInitializer() override = default;
+        ~ArrayRepeatInitializer() override;
 
-        ArrayRepeatInitializer(ArrayRepeatInitializer &&) = default;
+        ArrayRepeatInitializer(ArrayRepeatInitializer &&);
 
         ArrayRepeatInitializer(const ArrayRepeatInitializer &) = delete;
 
@@ -23,26 +21,12 @@ namespace ast {
 
         ArrayRepeatInitializer &operator=(const ArrayRepeatInitializer &) = delete;
 
-        [[nodiscard]] ASTNode *value() const {
-            return m_value.get();
-        }
+        [[nodiscard]] ASTNode *value() const;
 
-        [[nodiscard]] ASTNode *count() const {
-            return m_count.get();
-        }
+        [[nodiscard]] ASTNode *count() const;
 
-        [[nodiscard]] bool constant() const override {
-            return true;
-        }
+        [[nodiscard]] bool constant() const override;
 
-        std::shared_ptr<ASTNode> clone() override {
-            auto values = m_value->clone();
-            auto counts = m_count->clone();
-            auto cloneNode = std::make_shared<ArrayRepeatInitializer>(expressionToken(),
-                                                                      std::move(values), std::move(counts));
-            if (expressionType())
-                cloneNode->setExpressionType(expressionType().value());
-            return std::move(cloneNode);
-        }
+        std::shared_ptr<ASTNode> clone() override;
     };
 }

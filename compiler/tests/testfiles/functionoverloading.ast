@@ -1,0 +1,47 @@
+Module functionoverloading.zeus::
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition add<testfiles/functionoverloading.zeus:2:4> 'fn(i32,i32):i32'
+        FnArg x<testfiles/functionoverloading.zeus:2:8> 'i32'
+        FnArg y<testfiles/functionoverloading.zeus:2:17> 'i32'
+        BlockNode <testfiles/functionoverloading.zeus:2:32>
+            ReturnStatement return<testfiles/functionoverloading.zeus:3:5> 'i32'
+                BinaryExpression +<testfiles/functionoverloading.zeus:3:14> 'i32'
+                    VariableAccess x<testfiles/functionoverloading.zeus:3:12> 'i32'
+                    VariableAccess y<testfiles/functionoverloading.zeus:3:16> 'i32'
+    FunctionDefinition add<testfiles/functionoverloading.zeus:6:4> 'fn(double,double):double'
+        FnArg x<testfiles/functionoverloading.zeus:6:8> 'double'
+        FnArg y<testfiles/functionoverloading.zeus:6:20> 'double'
+        BlockNode <testfiles/functionoverloading.zeus:6:41>
+            ReturnStatement return<testfiles/functionoverloading.zeus:7:5> 'double'
+                BinaryExpression +<testfiles/functionoverloading.zeus:7:14> 'double'
+                    VariableAccess x<testfiles/functionoverloading.zeus:7:12> 'double'
+                    VariableAccess y<testfiles/functionoverloading.zeus:7:16> 'double'
+    FunctionDefinition main<testfiles/functionoverloading.zeus:10:4> 'fn():i32'
+        BlockNode <testfiles/functionoverloading.zeus:10:17>
+            VariableDeclaration int_result<testfiles/functionoverloading.zeus:11:9> 'i32'
+                FnCall add<testfiles/functionoverloading.zeus:11:28> 'i32'
+                    FnArg 5<testfiles/functionoverloading.zeus:11:32>
+                        NumberConstant 5<testfiles/functionoverloading.zeus:11:32> 'i32'
+                    FnArg 10<testfiles/functionoverloading.zeus:11:35>
+                        NumberConstant 10<testfiles/functionoverloading.zeus:11:35> 'i32'
+            VariableDeclaration float_result<testfiles/functionoverloading.zeus:12:9> 'double'
+                FnCall add<testfiles/functionoverloading.zeus:12:33> 'double'
+                    FnArg 5.5<testfiles/functionoverloading.zeus:12:37>
+                        NumberConstant 5.5<testfiles/functionoverloading.zeus:12:37> 'double'
+                    FnArg 10.2<testfiles/functionoverloading.zeus:12:42>
+                        NumberConstant 10.2<testfiles/functionoverloading.zeus:12:42> 'double'
+            FnCall println<testfiles/functionoverloading.zeus:14:5> 'void'
+                FnArg "Integer addition result:"<testfiles/functionoverloading.zeus:14:13>
+                    StringConstant "Integer addition result:"<testfiles/functionoverloading.zeus:14:13> '[u8]'
+            FnCall println<testfiles/functionoverloading.zeus:15:5> 'void'
+                FnArg int_result<testfiles/functionoverloading.zeus:15:13>
+                    VariableAccess int_result<testfiles/functionoverloading.zeus:15:13> 'i32'
+            FnCall println<testfiles/functionoverloading.zeus:16:5> 'void'
+                FnArg "Float addition result:"<testfiles/functionoverloading.zeus:16:13>
+                    StringConstant "Float addition result:"<testfiles/functionoverloading.zeus:16:13> '[u8]'
+            FnCall println<testfiles/functionoverloading.zeus:17:5> 'void'
+                FnArg float_result<testfiles/functionoverloading.zeus:17:13>
+                    VariableAccess float_result<testfiles/functionoverloading.zeus:17:13> 'double'
+            ReturnStatement return<testfiles/functionoverloading.zeus:18:5> 'i32'
+                NumberConstant 0<testfiles/functionoverloading.zeus:18:12> 'i32'

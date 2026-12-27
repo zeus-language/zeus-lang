@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.10)
 project(zeus)
 
 
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 23)
 
 
 find_package(LLVM 18.1.0 REQUIRED CONFIG)

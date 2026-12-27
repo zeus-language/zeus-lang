@@ -1,0 +1,90 @@
+Module uselibc.zeus::
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition main<testfiles/uselibc.zeus:3:4> 'fn():i32'
+        BlockNode <testfiles/uselibc.zeus:3:16>
+            VariableDeclaration data<testfiles/uselibc.zeus:4:13> '*u8'
+                FnCall malloc<testfiles/uselibc.zeus:4:37> '*u8'
+                    FnArg as<testfiles/uselibc.zeus:4:47>
+                        TypeCast as<testfiles/uselibc.zeus:4:47> 'u64'
+                            NumberConstant 13<testfiles/uselibc.zeus:4:44> 'i32'
+            IfExpression if<testfiles/uselibc.zeus:5:5>
+                BlockNode <testfiles/uselibc.zeus:5:25>
+                    ReturnStatement return<testfiles/uselibc.zeus:6:9> 'i32'
+                        NumberConstant 1<testfiles/uselibc.zeus:6:16> 'i32'
+            ArrayAssignment data<testfiles/uselibc.zeus:8:5> 'u8'
+                IndexNode 0<testfiles/uselibc.zeus:8:10>
+                    NumberConstant 0<testfiles/uselibc.zeus:8:10> 'i32'
+                TypeCast as<testfiles/uselibc.zeus:8:19> 'u8'
+                    NumberConstant 'H'<testfiles/uselibc.zeus:8:15> 'u8'
+            ArrayAssignment data<testfiles/uselibc.zeus:9:5> 'u8'
+                IndexNode 1<testfiles/uselibc.zeus:9:10>
+                    NumberConstant 1<testfiles/uselibc.zeus:9:10> 'i32'
+                TypeCast as<testfiles/uselibc.zeus:9:19> 'u8'
+                    NumberConstant 'e'<testfiles/uselibc.zeus:9:15> 'u8'
+            ArrayAssignment data<testfiles/uselibc.zeus:10:5> 'u8'
+                IndexNode 2<testfiles/uselibc.zeus:10:10>
+                    NumberConstant 2<testfiles/uselibc.zeus:10:10> 'i32'
+                TypeCast as<testfiles/uselibc.zeus:10:19> 'u8'
+                    NumberConstant 'l'<testfiles/uselibc.zeus:10:15> 'u8'
+            ArrayAssignment data<testfiles/uselibc.zeus:11:5> 'u8'
+                IndexNode 3<testfiles/uselibc.zeus:11:10>
+                    NumberConstant 3<testfiles/uselibc.zeus:11:10> 'i32'
+                TypeCast as<testfiles/uselibc.zeus:11:19> 'u8'
+                    NumberConstant 'l'<testfiles/uselibc.zeus:11:15> 'u8'
+            ArrayAssignment data<testfiles/uselibc.zeus:12:5> 'u8'
+                IndexNode 4<testfiles/uselibc.zeus:12:10>
+                    NumberConstant 4<testfiles/uselibc.zeus:12:10> 'i32'
+                TypeCast as<testfiles/uselibc.zeus:12:19> 'u8'
+                    NumberConstant 'o'<testfiles/uselibc.zeus:12:15> 'u8'
+            ArrayAssignment data<testfiles/uselibc.zeus:13:5> 'u8'
+                IndexNode 5<testfiles/uselibc.zeus:13:10>
+                    NumberConstant 5<testfiles/uselibc.zeus:13:10> 'i32'
+                TypeCast as<testfiles/uselibc.zeus:13:19> 'u8'
+                    NumberConstant ','<testfiles/uselibc.zeus:13:15> 'u8'
+            ArrayAssignment data<testfiles/uselibc.zeus:14:5> 'u8'
+                IndexNode 6<testfiles/uselibc.zeus:14:10>
+                    NumberConstant 6<testfiles/uselibc.zeus:14:10> 'i32'
+                TypeCast as<testfiles/uselibc.zeus:14:19> 'u8'
+                    NumberConstant ' '<testfiles/uselibc.zeus:14:15> 'u8'
+            ArrayAssignment data<testfiles/uselibc.zeus:15:5> 'u8'
+                IndexNode 7<testfiles/uselibc.zeus:15:10>
+                    NumberConstant 7<testfiles/uselibc.zeus:15:10> 'i32'
+                TypeCast as<testfiles/uselibc.zeus:15:19> 'u8'
+                    NumberConstant 'Z'<testfiles/uselibc.zeus:15:15> 'u8'
+            ArrayAssignment data<testfiles/uselibc.zeus:16:5> 'u8'
+                IndexNode 8<testfiles/uselibc.zeus:16:10>
+                    NumberConstant 8<testfiles/uselibc.zeus:16:10> 'i32'
+                TypeCast as<testfiles/uselibc.zeus:16:19> 'u8'
+                    NumberConstant 'e'<testfiles/uselibc.zeus:16:15> 'u8'
+            ArrayAssignment data<testfiles/uselibc.zeus:17:5> 'u8'
+                IndexNode 9<testfiles/uselibc.zeus:17:10>
+                    NumberConstant 9<testfiles/uselibc.zeus:17:10> 'i32'
+                TypeCast as<testfiles/uselibc.zeus:17:19> 'u8'
+                    NumberConstant 'u'<testfiles/uselibc.zeus:17:15> 'u8'
+            ArrayAssignment data<testfiles/uselibc.zeus:18:5> 'u8'
+                IndexNode 10<testfiles/uselibc.zeus:18:10>
+                    NumberConstant 10<testfiles/uselibc.zeus:18:10> 'i32'
+                TypeCast as<testfiles/uselibc.zeus:18:20> 'u8'
+                    NumberConstant 's'<testfiles/uselibc.zeus:18:16> 'u8'
+            ArrayAssignment data<testfiles/uselibc.zeus:19:5> 'u8'
+                IndexNode 11<testfiles/uselibc.zeus:19:10>
+                    NumberConstant 11<testfiles/uselibc.zeus:19:10> 'i32'
+                TypeCast as<testfiles/uselibc.zeus:19:20> 'u8'
+                    NumberConstant '!'<testfiles/uselibc.zeus:19:16> 'u8'
+            ArrayAssignment data<testfiles/uselibc.zeus:20:5> 'u8'
+                IndexNode 12<testfiles/uselibc.zeus:20:10>
+                    NumberConstant 12<testfiles/uselibc.zeus:20:10> 'i32'
+                TypeCast as<testfiles/uselibc.zeus:20:18> 'u8'
+                    NumberConstant 0<testfiles/uselibc.zeus:20:16> 'i32'
+            FnCall println<testfiles/uselibc.zeus:21:5> 'void'
+                FnArg "Hello, Zeus with libc!"<testfiles/uselibc.zeus:21:13>
+                    StringConstant "Hello, Zeus with libc!"<testfiles/uselibc.zeus:21:13> '[u8]'
+            FnCall println<testfiles/uselibc.zeus:22:5> 'void'
+                FnArg data<testfiles/uselibc.zeus:22:13>
+                    VariableAccess data<testfiles/uselibc.zeus:22:13> '*u8'
+            FnCall free<testfiles/uselibc.zeus:23:17> 'void'
+                FnArg data<testfiles/uselibc.zeus:23:22>
+                    VariableAccess data<testfiles/uselibc.zeus:23:22> '*u8'
+            ReturnStatement return<testfiles/uselibc.zeus:24:5> 'i32'
+                NumberConstant 0<testfiles/uselibc.zeus:24:12> 'i32'

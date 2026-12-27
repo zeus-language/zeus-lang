@@ -1,0 +1,60 @@
+Module arrayslices.zeus::
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition sum_slice<testfiles/arrayslices.zeus:1:4> 'fn([i32]):i32'
+        FnArg s<testfiles/arrayslices.zeus:1:15> '[i32]'
+        BlockNode <testfiles/arrayslices.zeus:1:32>
+            VariableDeclaration result<testfiles/arrayslices.zeus:2:13> 'i32'
+                NumberConstant 0<testfiles/arrayslices.zeus:2:27> 'i32'
+            ForNode for<testfiles/arrayslices.zeus:3:5> 'i32'
+                iterator x<testfiles/arrayslices.zeus:3:13>
+                    VariableAccess s<testfiles/arrayslices.zeus:3:18> '[i32]'
+                BlockNode <testfiles/arrayslices.zeus:3:20>
+                    BinaryAssignment result<testfiles/arrayslices.zeus:4:9> 'i32'
+                        VariableAccess result<testfiles/arrayslices.zeus:4:9> 'i32'
+                        VariableAccess x<testfiles/arrayslices.zeus:4:19> 'i32'
+            ReturnStatement return<testfiles/arrayslices.zeus:6:5> 'i32'
+                VariableAccess result<testfiles/arrayslices.zeus:6:12> 'i32'
+    FunctionDefinition main<testfiles/arrayslices.zeus:9:4> 'fn():i32'
+        BlockNode <testfiles/arrayslices.zeus:9:17>
+            VariableDeclaration hello<testfiles/arrayslices.zeus:10:9> 'array[i32; 5]'
+                ArrayInitializer -<testfiles/arrayslices.zeus:10:17> 'array[i32; 5]'
+                    NumberConstant 1<testfiles/arrayslices.zeus:10:18> 'i32'
+                    NumberConstant 2<testfiles/arrayslices.zeus:10:20> 'i32'
+                    NumberConstant 3<testfiles/arrayslices.zeus:10:22> 'i32'
+                    NumberConstant 4<testfiles/arrayslices.zeus:10:24> 'i32'
+                    NumberConstant 5<testfiles/arrayslices.zeus:10:26> 'i32'
+            VariableDeclaration r<testfiles/arrayslices.zeus:12:9> 'i32'
+                FnCall sum_slice<testfiles/arrayslices.zeus:12:19> 'i32'
+                    FnArg hello<testfiles/arrayslices.zeus:12:29>
+                        VariableAccess hello<testfiles/arrayslices.zeus:12:29> 'array[i32; 5]'
+            FnCall println<testfiles/arrayslices.zeus:13:5> 'void'
+                FnArg temp0<testfiles/arrayslices.zeus:13:13>
+                    InterpolatedString temp0<testfiles/arrayslices.zeus:13:13> 'string'
+                        VariableAccess temp0<testfiles/arrayslices.zeus:13:13> 'string'
+                        VariableDeclaration temp0<testfiles/arrayslices.zeus:13:13> 'string'
+                        MethodCall append<testfiles/arrayslices.zeus:13:13> 'void'
+                            instance temp0<testfiles/arrayslices.zeus:13:13>
+                                ReferneceAccess temp0<testfiles/arrayslices.zeus:13:13> '&string'
+                                    VariableAccess temp0<testfiles/arrayslices.zeus:13:13> 'string'
+                            FnArg "result = <testfiles/arrayslices.zeus:13:13>
+                                StringConstant "result = <testfiles/arrayslices.zeus:13:13> '[u8]'
+                        DeferStatement "result = <testfiles/arrayslices.zeus:13:13>
+                            MethodCall destroy<testfiles/arrayslices.zeus:13:13> 'void'
+                                instance temp0<testfiles/arrayslices.zeus:13:13>
+                                    ReferneceAccess temp0<testfiles/arrayslices.zeus:13:13> '&string'
+                                        VariableAccess temp0<testfiles/arrayslices.zeus:13:13> 'string'
+                        MethodCall append<testfiles/arrayslices.zeus:13:13> 'void'
+                            instance temp0<testfiles/arrayslices.zeus:13:13>
+                                ReferneceAccess temp0<testfiles/arrayslices.zeus:13:13> '&string'
+                                    VariableAccess temp0<testfiles/arrayslices.zeus:13:13> 'string'
+                            FnArg r<testfiles/arrayslices.zeus:13:25>
+                                VariableAccess r<testfiles/arrayslices.zeus:13:25> 'i32'
+                        MethodCall append<testfiles/arrayslices.zeus:13:13> 'void'
+                            instance temp0<testfiles/arrayslices.zeus:13:13>
+                                ReferneceAccess temp0<testfiles/arrayslices.zeus:13:13> '&string'
+                                    VariableAccess temp0<testfiles/arrayslices.zeus:13:13> 'string'
+                            FnArg "<testfiles/arrayslices.zeus:13:27>
+                                StringConstant "<testfiles/arrayslices.zeus:13:27> '[u8]'
+            ReturnStatement return<testfiles/arrayslices.zeus:15:5> 'i32'
+                NumberConstant 0<testfiles/arrayslices.zeus:15:12> 'i32'

@@ -1,0 +1,83 @@
+Module math.zeus::
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition main<testfiles/math.zeus:4:4> 'fn():i32'
+        BlockNode <testfiles/math.zeus:4:17>
+            VariableDeclaration MY_CONST<testfiles/math.zeus:5:9> 'i32'
+                NumberConstant 234<testfiles/math.zeus:5:25> 'i32'
+            VariableDeclaration TEST_CONST<testfiles/math.zeus:6:9> 'i32'
+                NumberConstant 500<testfiles/math.zeus:6:28> 'i32'
+            VariableDeclaration test_var<testfiles/math.zeus:7:13> 'i32'
+            VariableDeclaration x<testfiles/math.zeus:8:16> 'i32'
+                NumberConstant 25<testfiles/math.zeus:8:26> 'i32'
+            VariableAssignment test_var<testfiles/math.zeus:9:5>
+                NumberConstant -5000<testfiles/math.zeus:9:16> 'i32'
+            FnCall println<testfiles/math.zeus:10:5> 'void'
+                FnArg test_var<testfiles/math.zeus:10:13>
+                    VariableAccess test_var<testfiles/math.zeus:10:13> 'i32'
+            VariableAssignment test_var<testfiles/math.zeus:12:5>
+                BinaryExpression *<testfiles/math.zeus:12:25> 'i32'
+                    VariableAccess test_var<testfiles/math.zeus:12:16> 'i32'
+                    NumberConstant 2<testfiles/math.zeus:12:27> 'i32'
+            FnCall println<testfiles/math.zeus:14:5> 'void'
+                FnArg test_var<testfiles/math.zeus:14:13>
+                    VariableAccess test_var<testfiles/math.zeus:14:13> 'i32'
+            VariableAssignment test_var<testfiles/math.zeus:16:5>
+                BinaryExpression +<testfiles/math.zeus:16:25> 'i32'
+                    VariableAccess test_var<testfiles/math.zeus:16:16> 'i32'
+                    NumberConstant 4000<testfiles/math.zeus:16:27> 'i32'
+            FnCall println<testfiles/math.zeus:17:5> 'void'
+                FnArg test_var<testfiles/math.zeus:17:13>
+                    VariableAccess test_var<testfiles/math.zeus:17:13> 'i32'
+            VariableAssignment test_var<testfiles/math.zeus:18:5>
+                NumberConstant 500<testfiles/math.zeus:18:16> 'i32'
+            FnCall println<testfiles/math.zeus:19:5> 'void'
+                FnArg test_var<testfiles/math.zeus:19:13>
+                    VariableAccess test_var<testfiles/math.zeus:19:13> 'i32'
+            VariableAssignment test_var<testfiles/math.zeus:20:5>
+                NumberConstant 0<testfiles/math.zeus:20:16> 'i32'
+            FnCall println<testfiles/math.zeus:21:5> 'void'
+                FnArg test_var<testfiles/math.zeus:21:13>
+                    VariableAccess test_var<testfiles/math.zeus:21:13> 'i32'
+            VariableAssignment test_var<testfiles/math.zeus:24:5>
+                BinaryExpression +<testfiles/math.zeus:24:39> 'i32'
+                    BinaryExpression *<testfiles/math.zeus:24:34> 'i32'
+                        BinaryExpression +<testfiles/math.zeus:24:28> 'i32'
+                            VariableAccess TEST_CONST<testfiles/math.zeus:24:17> 'i32'
+                            NumberConstant 10<testfiles/math.zeus:24:30> 'i32'
+                        VariableAccess x<testfiles/math.zeus:24:36> 'i32'
+                    VariableAccess MY_CONST<testfiles/math.zeus:24:41> 'i32'
+            FnCall println<testfiles/math.zeus:25:5> 'void'
+                FnArg test_var<testfiles/math.zeus:25:13>
+                    VariableAccess test_var<testfiles/math.zeus:25:13> 'i32'
+            VariableAssignment test_var<testfiles/math.zeus:26:5>
+                BinaryExpression +<testfiles/math.zeus:26:27> 'i32'
+                    VariableAccess TEST_CONST<testfiles/math.zeus:26:16> 'i32'
+                    BinaryExpression +<testfiles/math.zeus:26:36> 'i32'
+                        BinaryExpression *<testfiles/math.zeus:26:32> 'i32'
+                            NumberConstant 10<testfiles/math.zeus:26:29> 'i32'
+                            VariableAccess x<testfiles/math.zeus:26:34> 'i32'
+                        VariableAccess MY_CONST<testfiles/math.zeus:26:38> 'i32'
+            FnCall println<testfiles/math.zeus:27:5> 'void'
+                FnArg test_var<testfiles/math.zeus:27:13>
+                    VariableAccess test_var<testfiles/math.zeus:27:13> 'i32'
+            VariableAssignment test_var<testfiles/math.zeus:28:5>
+                BinaryExpression +<testfiles/math.zeus:28:27> 'i32'
+                    VariableAccess TEST_CONST<testfiles/math.zeus:28:16> 'i32'
+                    BinaryExpression +<testfiles/math.zeus:28:38> 'i32'
+                        BinaryExpression *<testfiles/math.zeus:28:33> 'i32'
+                            NumberConstant 10<testfiles/math.zeus:28:30> 'i32'
+                            VariableAccess x<testfiles/math.zeus:28:35> 'i32'
+                        VariableAccess MY_CONST<testfiles/math.zeus:28:40> 'i32'
+            FnCall println<testfiles/math.zeus:29:5> 'void'
+                FnArg test_var<testfiles/math.zeus:29:13>
+                    VariableAccess test_var<testfiles/math.zeus:29:13> 'i32'
+            VariableDeclaration sqrt_x<testfiles/math.zeus:30:9> 'float'
+                FnCall sqrtf<testfiles/math.zeus:30:26> 'float'
+                    FnArg 16.0f<testfiles/math.zeus:30:32>
+                        NumberConstant 16.0f<testfiles/math.zeus:30:32> 'float'
+            FnCall println<testfiles/math.zeus:31:5> 'void'
+                FnArg sqrt_x<testfiles/math.zeus:31:13>
+                    VariableAccess sqrt_x<testfiles/math.zeus:31:13> 'float'
+            ReturnStatement return<testfiles/math.zeus:32:5> 'i32'
+                NumberConstant 0<testfiles/math.zeus:32:12> 'i32'

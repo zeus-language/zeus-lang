@@ -1,0 +1,235 @@
+Module convert2string.zeus::
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition main<testfiles/convert2string.zeus:4:4> 'fn():i32'
+        BlockNode <testfiles/convert2string.zeus:4:17>
+            VariableDeclaration num<testfiles/convert2string.zeus:5:9> 'i32'
+                NumberConstant -12345<testfiles/convert2string.zeus:5:20> 'i32'
+            VariableDeclaration str_num<testfiles/convert2string.zeus:6:13> 'string'
+                FnCall int_to_str<testfiles/convert2string.zeus:6:31> 'string'
+                    FnArg num<testfiles/convert2string.zeus:6:42>
+                        VariableAccess num<testfiles/convert2string.zeus:6:42> 'i32'
+            FnCall println<testfiles/convert2string.zeus:7:5> 'void'
+                FnArg temp0<testfiles/convert2string.zeus:7:13>
+                    InterpolatedString temp0<testfiles/convert2string.zeus:7:13> 'string'
+                        VariableAccess temp0<testfiles/convert2string.zeus:7:13> 'string'
+                        VariableDeclaration temp0<testfiles/convert2string.zeus:7:13> 'string'
+                        MethodCall append<testfiles/convert2string.zeus:7:13> 'void'
+                            instance temp0<testfiles/convert2string.zeus:7:13>
+                                ReferneceAccess temp0<testfiles/convert2string.zeus:7:13> '&string'
+                                    VariableAccess temp0<testfiles/convert2string.zeus:7:13> 'string'
+                            FnArg "The string representation of <testfiles/convert2string.zeus:7:13>
+                                StringConstant "The string representation of <testfiles/convert2string.zeus:7:13> '[u8]'
+                        DeferStatement "The string representation of <testfiles/convert2string.zeus:7:13>
+                            MethodCall destroy<testfiles/convert2string.zeus:7:13> 'void'
+                                instance temp0<testfiles/convert2string.zeus:7:13>
+                                    ReferneceAccess temp0<testfiles/convert2string.zeus:7:13> '&string'
+                                        VariableAccess temp0<testfiles/convert2string.zeus:7:13> 'string'
+                        MethodCall append<testfiles/convert2string.zeus:7:13> 'void'
+                            instance temp0<testfiles/convert2string.zeus:7:13>
+                                ReferneceAccess temp0<testfiles/convert2string.zeus:7:13> '&string'
+                                    VariableAccess temp0<testfiles/convert2string.zeus:7:13> 'string'
+                            FnArg str_num<testfiles/convert2string.zeus:7:45>
+                                VariableAccess str_num<testfiles/convert2string.zeus:7:45> 'string'
+                        MethodCall append<testfiles/convert2string.zeus:7:13> 'void'
+                            instance temp0<testfiles/convert2string.zeus:7:13>
+                                ReferneceAccess temp0<testfiles/convert2string.zeus:7:13> '&string'
+                                    VariableAccess temp0<testfiles/convert2string.zeus:7:13> 'string'
+                            FnArg "<testfiles/convert2string.zeus:7:53>
+                                StringConstant "<testfiles/convert2string.zeus:7:53> '[u8]'
+            VariableDeclaration pos_num<testfiles/convert2string.zeus:8:9> 'i32'
+                NumberConstant 67890<testfiles/convert2string.zeus:8:24> 'i32'
+            VariableDeclaration str_pos_num<testfiles/convert2string.zeus:9:13> 'string'
+                FnCall int_to_str<testfiles/convert2string.zeus:9:35> 'string'
+                    FnArg pos_num<testfiles/convert2string.zeus:9:46>
+                        VariableAccess pos_num<testfiles/convert2string.zeus:9:46> 'i32'
+            FnCall println<testfiles/convert2string.zeus:10:5> 'void'
+                FnArg temp1<testfiles/convert2string.zeus:10:13>
+                    InterpolatedString temp1<testfiles/convert2string.zeus:10:13> 'string'
+                        VariableAccess temp1<testfiles/convert2string.zeus:10:13> 'string'
+                        VariableDeclaration temp1<testfiles/convert2string.zeus:10:13> 'string'
+                        MethodCall append<testfiles/convert2string.zeus:10:13> 'void'
+                            instance temp1<testfiles/convert2string.zeus:10:13>
+                                ReferneceAccess temp1<testfiles/convert2string.zeus:10:13> '&string'
+                                    VariableAccess temp1<testfiles/convert2string.zeus:10:13> 'string'
+                            FnArg "The string representation of <testfiles/convert2string.zeus:10:13>
+                                StringConstant "The string representation of <testfiles/convert2string.zeus:10:13> '[u8]'
+                        DeferStatement "The string representation of <testfiles/convert2string.zeus:10:13>
+                            MethodCall destroy<testfiles/convert2string.zeus:10:13> 'void'
+                                instance temp1<testfiles/convert2string.zeus:10:13>
+                                    ReferneceAccess temp1<testfiles/convert2string.zeus:10:13> '&string'
+                                        VariableAccess temp1<testfiles/convert2string.zeus:10:13> 'string'
+                        MethodCall append<testfiles/convert2string.zeus:10:13> 'void'
+                            instance temp1<testfiles/convert2string.zeus:10:13>
+                                ReferneceAccess temp1<testfiles/convert2string.zeus:10:13> '&string'
+                                    VariableAccess temp1<testfiles/convert2string.zeus:10:13> 'string'
+                            FnArg str_pos_num<testfiles/convert2string.zeus:10:45>
+                                VariableAccess str_pos_num<testfiles/convert2string.zeus:10:45> 'string'
+                        MethodCall append<testfiles/convert2string.zeus:10:13> 'void'
+                            instance temp1<testfiles/convert2string.zeus:10:13>
+                                ReferneceAccess temp1<testfiles/convert2string.zeus:10:13> '&string'
+                                    VariableAccess temp1<testfiles/convert2string.zeus:10:13> 'string'
+                            FnArg "<testfiles/convert2string.zeus:10:57>
+                                StringConstant "<testfiles/convert2string.zeus:10:57> '[u8]'
+            VariableDeclaration float_num<testfiles/convert2string.zeus:12:9> 'float'
+                NumberConstant -123.456f<testfiles/convert2string.zeus:12:28> 'float'
+            VariableDeclaration str_float_num<testfiles/convert2string.zeus:13:13> 'string'
+                FnCall float_to_str<testfiles/convert2string.zeus:13:37> 'string'
+                    FnArg float_num<testfiles/convert2string.zeus:13:50>
+                        VariableAccess float_num<testfiles/convert2string.zeus:13:50> 'float'
+            FnCall println<testfiles/convert2string.zeus:14:5> 'void'
+                FnArg temp2<testfiles/convert2string.zeus:14:13>
+                    InterpolatedString temp2<testfiles/convert2string.zeus:14:13> 'string'
+                        VariableAccess temp2<testfiles/convert2string.zeus:14:13> 'string'
+                        VariableDeclaration temp2<testfiles/convert2string.zeus:14:13> 'string'
+                        MethodCall append<testfiles/convert2string.zeus:14:13> 'void'
+                            instance temp2<testfiles/convert2string.zeus:14:13>
+                                ReferneceAccess temp2<testfiles/convert2string.zeus:14:13> '&string'
+                                    VariableAccess temp2<testfiles/convert2string.zeus:14:13> 'string'
+                            FnArg "The string representation of <testfiles/convert2string.zeus:14:13>
+                                StringConstant "The string representation of <testfiles/convert2string.zeus:14:13> '[u8]'
+                        DeferStatement "The string representation of <testfiles/convert2string.zeus:14:13>
+                            MethodCall destroy<testfiles/convert2string.zeus:14:13> 'void'
+                                instance temp2<testfiles/convert2string.zeus:14:13>
+                                    ReferneceAccess temp2<testfiles/convert2string.zeus:14:13> '&string'
+                                        VariableAccess temp2<testfiles/convert2string.zeus:14:13> 'string'
+                        MethodCall append<testfiles/convert2string.zeus:14:13> 'void'
+                            instance temp2<testfiles/convert2string.zeus:14:13>
+                                ReferneceAccess temp2<testfiles/convert2string.zeus:14:13> '&string'
+                                    VariableAccess temp2<testfiles/convert2string.zeus:14:13> 'string'
+                            FnArg str_float_num<testfiles/convert2string.zeus:14:45>
+                                VariableAccess str_float_num<testfiles/convert2string.zeus:14:45> 'string'
+                        MethodCall append<testfiles/convert2string.zeus:14:13> 'void'
+                            instance temp2<testfiles/convert2string.zeus:14:13>
+                                ReferneceAccess temp2<testfiles/convert2string.zeus:14:13> '&string'
+                                    VariableAccess temp2<testfiles/convert2string.zeus:14:13> 'string'
+                            FnArg "<testfiles/convert2string.zeus:14:59>
+                                StringConstant "<testfiles/convert2string.zeus:14:59> '[u8]'
+            VariableDeclaration pos_float_num<testfiles/convert2string.zeus:15:9> 'float'
+                NumberConstant 789.012f<testfiles/convert2string.zeus:15:32> 'float'
+            VariableDeclaration str_pos_float_num<testfiles/convert2string.zeus:16:13> 'string'
+                FnCall float_to_str<testfiles/convert2string.zeus:16:41> 'string'
+                    FnArg pos_float_num<testfiles/convert2string.zeus:16:54>
+                        VariableAccess pos_float_num<testfiles/convert2string.zeus:16:54> 'float'
+            FnCall println<testfiles/convert2string.zeus:17:5> 'void'
+                FnArg temp3<testfiles/convert2string.zeus:17:13>
+                    InterpolatedString temp3<testfiles/convert2string.zeus:17:13> 'string'
+                        VariableAccess temp3<testfiles/convert2string.zeus:17:13> 'string'
+                        VariableDeclaration temp3<testfiles/convert2string.zeus:17:13> 'string'
+                        MethodCall append<testfiles/convert2string.zeus:17:13> 'void'
+                            instance temp3<testfiles/convert2string.zeus:17:13>
+                                ReferneceAccess temp3<testfiles/convert2string.zeus:17:13> '&string'
+                                    VariableAccess temp3<testfiles/convert2string.zeus:17:13> 'string'
+                            FnArg "The string representation of <testfiles/convert2string.zeus:17:13>
+                                StringConstant "The string representation of <testfiles/convert2string.zeus:17:13> '[u8]'
+                        DeferStatement "The string representation of <testfiles/convert2string.zeus:17:13>
+                            MethodCall destroy<testfiles/convert2string.zeus:17:13> 'void'
+                                instance temp3<testfiles/convert2string.zeus:17:13>
+                                    ReferneceAccess temp3<testfiles/convert2string.zeus:17:13> '&string'
+                                        VariableAccess temp3<testfiles/convert2string.zeus:17:13> 'string'
+                        MethodCall append<testfiles/convert2string.zeus:17:13> 'void'
+                            instance temp3<testfiles/convert2string.zeus:17:13>
+                                ReferneceAccess temp3<testfiles/convert2string.zeus:17:13> '&string'
+                                    VariableAccess temp3<testfiles/convert2string.zeus:17:13> 'string'
+                            FnArg str_pos_float_num<testfiles/convert2string.zeus:17:45>
+                                VariableAccess str_pos_float_num<testfiles/convert2string.zeus:17:45> 'string'
+                        MethodCall append<testfiles/convert2string.zeus:17:13> 'void'
+                            instance temp3<testfiles/convert2string.zeus:17:13>
+                                ReferneceAccess temp3<testfiles/convert2string.zeus:17:13> '&string'
+                                    VariableAccess temp3<testfiles/convert2string.zeus:17:13> 'string'
+                            FnArg "<testfiles/convert2string.zeus:17:63>
+                                StringConstant "<testfiles/convert2string.zeus:17:63> '[u8]'
+            VariableDeclaration double_num<testfiles/convert2string.zeus:20:9> 'double'
+                NumberConstant -123456.789012<testfiles/convert2string.zeus:20:30> 'double'
+            VariableDeclaration str_double_num<testfiles/convert2string.zeus:21:13> 'string'
+                FnCall double_to_str<testfiles/convert2string.zeus:21:38> 'string'
+                    FnArg double_num<testfiles/convert2string.zeus:21:52>
+                        VariableAccess double_num<testfiles/convert2string.zeus:21:52> 'double'
+            FnCall println<testfiles/convert2string.zeus:22:5> 'void'
+                FnArg temp4<testfiles/convert2string.zeus:22:13>
+                    InterpolatedString temp4<testfiles/convert2string.zeus:22:13> 'string'
+                        VariableAccess temp4<testfiles/convert2string.zeus:22:13> 'string'
+                        VariableDeclaration temp4<testfiles/convert2string.zeus:22:13> 'string'
+                        MethodCall append<testfiles/convert2string.zeus:22:13> 'void'
+                            instance temp4<testfiles/convert2string.zeus:22:13>
+                                ReferneceAccess temp4<testfiles/convert2string.zeus:22:13> '&string'
+                                    VariableAccess temp4<testfiles/convert2string.zeus:22:13> 'string'
+                            FnArg "The string representation of <testfiles/convert2string.zeus:22:13>
+                                StringConstant "The string representation of <testfiles/convert2string.zeus:22:13> '[u8]'
+                        DeferStatement "The string representation of <testfiles/convert2string.zeus:22:13>
+                            MethodCall destroy<testfiles/convert2string.zeus:22:13> 'void'
+                                instance temp4<testfiles/convert2string.zeus:22:13>
+                                    ReferneceAccess temp4<testfiles/convert2string.zeus:22:13> '&string'
+                                        VariableAccess temp4<testfiles/convert2string.zeus:22:13> 'string'
+                        MethodCall append<testfiles/convert2string.zeus:22:13> 'void'
+                            instance temp4<testfiles/convert2string.zeus:22:13>
+                                ReferneceAccess temp4<testfiles/convert2string.zeus:22:13> '&string'
+                                    VariableAccess temp4<testfiles/convert2string.zeus:22:13> 'string'
+                            FnArg str_double_num<testfiles/convert2string.zeus:22:45>
+                                VariableAccess str_double_num<testfiles/convert2string.zeus:22:45> 'string'
+                        MethodCall append<testfiles/convert2string.zeus:22:13> 'void'
+                            instance temp4<testfiles/convert2string.zeus:22:13>
+                                ReferneceAccess temp4<testfiles/convert2string.zeus:22:13> '&string'
+                                    VariableAccess temp4<testfiles/convert2string.zeus:22:13> 'string'
+                            FnArg "<testfiles/convert2string.zeus:22:60>
+                                StringConstant "<testfiles/convert2string.zeus:22:60> '[u8]'
+            VariableDeclaration pos_double_num<testfiles/convert2string.zeus:23:9> 'double'
+                NumberConstant 987654.321098<testfiles/convert2string.zeus:23:34> 'double'
+            VariableDeclaration str_pos_double_num<testfiles/convert2string.zeus:24:13> 'string'
+                FnCall double_to_str<testfiles/convert2string.zeus:24:42> 'string'
+                    FnArg pos_double_num<testfiles/convert2string.zeus:24:56>
+                        VariableAccess pos_double_num<testfiles/convert2string.zeus:24:56> 'double'
+            FnCall println<testfiles/convert2string.zeus:25:5> 'void'
+                FnArg temp5<testfiles/convert2string.zeus:25:13>
+                    InterpolatedString temp5<testfiles/convert2string.zeus:25:13> 'string'
+                        VariableAccess temp5<testfiles/convert2string.zeus:25:13> 'string'
+                        VariableDeclaration temp5<testfiles/convert2string.zeus:25:13> 'string'
+                        MethodCall append<testfiles/convert2string.zeus:25:13> 'void'
+                            instance temp5<testfiles/convert2string.zeus:25:13>
+                                ReferneceAccess temp5<testfiles/convert2string.zeus:25:13> '&string'
+                                    VariableAccess temp5<testfiles/convert2string.zeus:25:13> 'string'
+                            FnArg "The string representation of <testfiles/convert2string.zeus:25:13>
+                                StringConstant "The string representation of <testfiles/convert2string.zeus:25:13> '[u8]'
+                        DeferStatement "The string representation of <testfiles/convert2string.zeus:25:13>
+                            MethodCall destroy<testfiles/convert2string.zeus:25:13> 'void'
+                                instance temp5<testfiles/convert2string.zeus:25:13>
+                                    ReferneceAccess temp5<testfiles/convert2string.zeus:25:13> '&string'
+                                        VariableAccess temp5<testfiles/convert2string.zeus:25:13> 'string'
+                        MethodCall append<testfiles/convert2string.zeus:25:13> 'void'
+                            instance temp5<testfiles/convert2string.zeus:25:13>
+                                ReferneceAccess temp5<testfiles/convert2string.zeus:25:13> '&string'
+                                    VariableAccess temp5<testfiles/convert2string.zeus:25:13> 'string'
+                            FnArg str_pos_double_num<testfiles/convert2string.zeus:25:45>
+                                VariableAccess str_pos_double_num<testfiles/convert2string.zeus:25:45> 'string'
+                        MethodCall append<testfiles/convert2string.zeus:25:13> 'void'
+                            instance temp5<testfiles/convert2string.zeus:25:13>
+                                ReferneceAccess temp5<testfiles/convert2string.zeus:25:13> '&string'
+                                    VariableAccess temp5<testfiles/convert2string.zeus:25:13> 'string'
+                            FnArg "<testfiles/convert2string.zeus:25:64>
+                                StringConstant "<testfiles/convert2string.zeus:25:64> '[u8]'
+            MethodCall destroy<testfiles/convert2string.zeus:26:13> 'void'
+                instance str_num<testfiles/convert2string.zeus:26:5>
+                    ReferneceAccess str_num<testfiles/convert2string.zeus:26:5> '&string'
+                        VariableAccess str_num<testfiles/convert2string.zeus:26:5> 'string'
+            MethodCall destroy<testfiles/convert2string.zeus:27:17> 'void'
+                instance str_pos_num<testfiles/convert2string.zeus:27:5>
+                    ReferneceAccess str_pos_num<testfiles/convert2string.zeus:27:5> '&string'
+                        VariableAccess str_pos_num<testfiles/convert2string.zeus:27:5> 'string'
+            MethodCall destroy<testfiles/convert2string.zeus:28:19> 'void'
+                instance str_float_num<testfiles/convert2string.zeus:28:5>
+                    ReferneceAccess str_float_num<testfiles/convert2string.zeus:28:5> '&string'
+                        VariableAccess str_float_num<testfiles/convert2string.zeus:28:5> 'string'
+            MethodCall destroy<testfiles/convert2string.zeus:29:23> 'void'
+                instance str_pos_float_num<testfiles/convert2string.zeus:29:5>
+                    ReferneceAccess str_pos_float_num<testfiles/convert2string.zeus:29:5> '&string'
+                        VariableAccess str_pos_float_num<testfiles/convert2string.zeus:29:5> 'string'
+            MethodCall destroy<testfiles/convert2string.zeus:30:20> 'void'
+                instance str_double_num<testfiles/convert2string.zeus:30:5>
+                    ReferneceAccess str_double_num<testfiles/convert2string.zeus:30:5> '&string'
+                        VariableAccess str_double_num<testfiles/convert2string.zeus:30:5> 'string'
+            MethodCall destroy<testfiles/convert2string.zeus:31:24> 'void'
+                instance str_pos_double_num<testfiles/convert2string.zeus:31:5>
+                    ReferneceAccess str_pos_double_num<testfiles/convert2string.zeus:31:5> '&string'
+                        VariableAccess str_pos_double_num<testfiles/convert2string.zeus:31:5> 'string'
+            ReturnStatement return<testfiles/convert2string.zeus:32:5> 'i32'
+                NumberConstant 0<testfiles/convert2string.zeus:32:12> 'i32'

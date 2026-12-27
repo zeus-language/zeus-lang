@@ -114,4 +114,9 @@ namespace ast {
         base = (base > 32) ? 64 : 32;
         return base;
     }
+
+    printer::PrintNode NumberConstant::printNode(printer::PrintNode &parentNode) {
+        return parentNode.print("NumberConstant", expressionToken().lexical(), expressionToken().source_location,
+                                expressionType());
+    }
 } // ast

@@ -34,4 +34,14 @@ namespace ast {
     bool FunctionSignature::isMethod() const {
         return true;
     }
+
+    printer::PrintNode FunctionSignature::printNode(printer::PrintNode &parentNode) {
+        auto node = parentNode.print("FunctionSignature", expressionToken().lexical(),
+                                     expressionToken().source_location, asFunctionType());
+        for (const auto &arg: args()) {
+            auto argNode = node.print("FnArg", arg.name.lexical(),
+                                      arg.name.source_location, arg.type);
+        }
+        return node;
+    }
 }

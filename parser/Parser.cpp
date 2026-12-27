@@ -12,7 +12,7 @@
 #include "ast/BinaryAssignmentExpression.h"
 #include "ast/BinaryExpression.h"
 #include "ast/BreakStatement.h"
-#include "ast/Comparisson.h"
+#include "ast/Comparison.h"
 #include "ast/ContinueStatement.h"
 #include "ast/DeferStatement.h"
 #include "ast/DerefNode.h"
@@ -342,9 +342,9 @@ namespace parser {
         std::optional<std::shared_ptr<ast::ReturnStatement> > parseReturnStatement() {
             if (!canConsumeKeyWord("return"))
                 return std::nullopt;
-
-            consumeKeyWord("return");
             auto returnToken = current();
+            consumeKeyWord("return");
+
             const auto returnValue = parseExpression(true);
             return std::make_shared<ast::ReturnStatement>(returnToken, returnValue.value_or(nullptr));
         }
@@ -1010,13 +1010,13 @@ namespace parser {
 
             if (includeCompare && lhs) {
                 if (canConsume(Token::GREATER)) {
-                    consume(Token::GREATER);
                     auto operatorToken = current();
+                    consume(Token::GREATER);
                     if (canConsume(Token::EQUAL)) {
                         consume(Token::EQUAL);
                         auto rhs = parseBaseExpression(allowInit);
-                        return std::make_shared<ast::Comparisson>(operatorToken, ast::CMPOperator::GREATER_EQUAL,
-                                                                  std::move(lhs.value()), std::move(rhs.value()));
+                        return std::make_shared<ast::Comparison>(operatorToken, ast::CMPOperator::GREATER_EQUAL,
+                                                                 std::move(lhs.value()), std::move(rhs.value()));
                     }
                     auto rhs = parseBaseExpression(allowInit);
                     if (!rhs) {
@@ -1027,23 +1027,23 @@ namespace parser {
                         return std::nullopt;
                     }
                     return parseExpression(false,
-                                           std::make_shared<ast::Comparisson>(
+                                           std::make_shared<ast::Comparison>(
                                                operatorToken, ast::CMPOperator::GREATER, std::move(lhs.value()),
                                                std::move(rhs.value())));
                 }
                 if (canConsume(Token::LESS)) {
-                    consume(Token::LESS);
                     auto operatorToken = current();
+                    consume(Token::LESS);
                     if (canConsume(Token::EQUAL)) {
                         consume(Token::EQUAL);
                         auto rhs = parseBaseExpression(allowInit);
-                        return std::make_shared<ast::Comparisson>(operatorToken, ast::CMPOperator::LESS_EQUAL,
-                                                                  std::move(lhs.value()), std::move(rhs.value()));
+                        return std::make_shared<ast::Comparison>(operatorToken, ast::CMPOperator::LESS_EQUAL,
+                                                                 std::move(lhs.value()), std::move(rhs.value()));
                     } else if (canConsume(Token::GREATER)) {
                         consume(Token::GREATER);
                         auto rhs = parseBaseExpression(allowInit);
                         return parseExpression(false,
-                                               std::make_shared<ast::Comparisson>(
+                                               std::make_shared<ast::Comparison>(
                                                    operatorToken, ast::CMPOperator::NOT_EQUALS,
                                                    std::move(lhs.value()), std::move(rhs.value())));
                     }
@@ -1056,7 +1056,7 @@ namespace parser {
                         return std::nullopt;
                     }
                     return parseExpression(false,
-                                           std::make_shared<ast::Comparisson>(
+                                           std::make_shared<ast::Comparison>(
                                                operatorToken, ast::CMPOperator::LESS, std::move(lhs.value()),
                                                std::move(rhs.value())));
                 }
@@ -1067,7 +1067,7 @@ namespace parser {
                     auto operatorToken = current();
                     auto rhs = parseBaseExpression(allowInit);
                     return parseExpression(false,
-                                           std::make_shared<ast::Comparisson>(
+                                           std::make_shared<ast::Comparison>(
                                                operatorToken, ast::CMPOperator::NOT_EQUALS,
                                                std::move(lhs.value()), std::move(rhs.value())));
                 }
@@ -1078,7 +1078,7 @@ namespace parser {
                     auto operatorToken = current();
                     auto rhs = parseBaseExpression(allowInit);
                     return parseExpression(false,
-                                           std::make_shared<ast::Comparisson>(
+                                           std::make_shared<ast::Comparison>(
                                                operatorToken, ast::CMPOperator::EQUALS, std::move(lhs.value()),
                                                std::move(rhs.value())));
                 }
@@ -3127,6 +3127,19 @@ namespace parser {
             }
         }
         return std::nullopt;
+    }
+
+    void Module::dumpAst(const printer::PrintSettings &settings, std::ostream &ostream) const {
+        printer::ASTPrinter printer(ostream, settings);
+        const auto rootNode = printer::PrintNode{printer, 0};
+        SourceLocation location;
+        auto moduleNode = rootNode.print("Module", this->modName, location);
+        for (const auto &node: nodes) {
+            node->printNode(moduleNode);
+        }
+        for (const auto &function: functions) {
+            function->printNode(moduleNode);
+        }
     }
 
     Module::Module(const Module &other) {

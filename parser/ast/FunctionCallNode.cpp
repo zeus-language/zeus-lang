@@ -41,6 +41,16 @@ namespace ast {
         return (m_functionDefinition != nullptr) ? std::make_optional(m_functionDefinition) : std::nullopt;
     }
 
+    std::optional<ASTNode *> FunctionCallNode::getNodeByToken(const Token &token) const {
+        for (auto &arg: m_args) {
+            if (auto result = arg->getNodeByToken(token); result.has_value()) {
+                return result;
+            }
+        }
+        const auto ownToken = expressionToken();
+        return ownToken == token ? std::make_optional(const_cast<FunctionCallNode *>(this)) : std::nullopt;
+    }
+
     std::shared_ptr<ASTNode> FunctionCallNode::clone() {
         std::vector<std::shared_ptr<ASTNode> > argClones;
         argClones.reserve(m_args.size());
@@ -64,5 +74,29 @@ namespace ast {
             cloneNode->setGenericType(genericType().value());
         }
         return std::move(cloneNode);
+    }
+
+    void FunctionCallNode::makeNonGeneric(std::shared_ptr<types::Scope> &scope,
+                                          const std::shared_ptr<types::VariableType> &sourceParam,
+                                          const std::shared_ptr<types::VariableType> &genericParam) {
+        ASTNode::makeNonGeneric(scope, sourceParam, genericParam);
+        if (genericType() && genericType() == sourceParam) {
+            m_genericType = std::make_optional<std::shared_ptr<types::VariableType> >(genericParam);
+        }
+
+        for (const auto &arg: m_args) {
+            arg->makeNonGeneric(scope, sourceParam, genericParam);
+        }
+    }
+
+    printer::PrintNode FunctionCallNode::printNode(printer::PrintNode &parentNode) {
+        const auto callNode = parentNode.print("FnCall", expressionToken().lexical(), expressionToken().source_location,
+                                               expressionType());
+        for (const auto &arg: m_args) {
+            auto argNode = callNode.print("FnArg", arg->expressionToken().lexical(),
+                                          arg->expressionToken().source_location);
+            arg->printNode(argNode);
+        }
+        return callNode;
     }
 } // ast

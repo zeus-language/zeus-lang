@@ -22,5 +22,7 @@ namespace ast {
         [[nodiscard]] std::optional<ASTNode *> getVariableDefinition(const std::string &name) const;
 
         [[nodiscard]] bool hasReturnStatement() const override;
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override;
     };
 } // namespace ast

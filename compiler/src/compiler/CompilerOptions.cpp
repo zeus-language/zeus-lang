@@ -33,6 +33,8 @@ namespace compiler {
                 options.buildMode = BuildMode::Debug;
             } else if (arg == "--ggdb") {
                 options.ggdb = true;
+            } else if (arg == "--dump-ast") {
+                options.dumpAst = true;
             } else if (arg.starts_with("-L")) {
                 options.libraryDirectories.emplace_back(arg.substr(2));
             } else if (arg.starts_with("-I")) {

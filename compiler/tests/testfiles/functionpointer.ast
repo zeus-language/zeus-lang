@@ -1,0 +1,53 @@
+Module functionpointer.zeus::
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition do_function<testfiles/functionpointer.zeus:2:4> 'fn(fn(i32):i32,i32):i32'
+        FnArg f<testfiles/functionpointer.zeus:2:16> 'fn(i32):i32'
+        FnArg value<testfiles/functionpointer.zeus:2:34> 'i32'
+        BlockNode <testfiles/functionpointer.zeus:2:52>
+            ReturnStatement return<testfiles/functionpointer.zeus:3:5> 'i32'
+                FnCall f<testfiles/functionpointer.zeus:3:12> 'i32'
+                    FnArg value<testfiles/functionpointer.zeus:3:14>
+                        VariableAccess value<testfiles/functionpointer.zeus:3:14> 'i32'
+    FunctionDefinition square<testfiles/functionpointer.zeus:5:4> 'fn(i32):i32'
+        FnArg x<testfiles/functionpointer.zeus:5:11> 'i32'
+        BlockNode <testfiles/functionpointer.zeus:5:25>
+            ReturnStatement return<testfiles/functionpointer.zeus:6:5> 'i32'
+                BinaryExpression *<testfiles/functionpointer.zeus:6:14> 'i32'
+                    VariableAccess x<testfiles/functionpointer.zeus:6:12> 'i32'
+                    VariableAccess x<testfiles/functionpointer.zeus:6:16> 'i32'
+    FunctionDefinition increment<testfiles/functionpointer.zeus:8:4> 'fn(i32):i32'
+        FnArg x<testfiles/functionpointer.zeus:8:14> 'i32'
+        BlockNode <testfiles/functionpointer.zeus:8:28>
+            ReturnStatement return<testfiles/functionpointer.zeus:9:5> 'i32'
+                BinaryExpression +<testfiles/functionpointer.zeus:9:14> 'i32'
+                    VariableAccess x<testfiles/functionpointer.zeus:9:12> 'i32'
+                    NumberConstant 1<testfiles/functionpointer.zeus:9:16> 'i32'
+    FunctionDefinition main<testfiles/functionpointer.zeus:11:4> 'fn():i32'
+        BlockNode <testfiles/functionpointer.zeus:11:16>
+            VariableDeclaration val1<testfiles/functionpointer.zeus:12:9> 'i32'
+                FnCall do_function<testfiles/functionpointer.zeus:12:22> 'i32'
+                    FnArg square<testfiles/functionpointer.zeus:12:34>
+                        VariableAccess square<testfiles/functionpointer.zeus:12:34> 'fn(i32):i32'
+                    FnArg 5<testfiles/functionpointer.zeus:12:42>
+                        NumberConstant 5<testfiles/functionpointer.zeus:12:42> 'i32'
+            VariableDeclaration val2<testfiles/functionpointer.zeus:13:9> 'i32'
+                FnCall do_function<testfiles/functionpointer.zeus:13:22> 'i32'
+                    FnArg increment<testfiles/functionpointer.zeus:13:34>
+                        VariableAccess increment<testfiles/functionpointer.zeus:13:34> 'fn(i32):i32'
+                    FnArg 5<testfiles/functionpointer.zeus:13:45>
+                        NumberConstant 5<testfiles/functionpointer.zeus:13:45> 'i32'
+            FnCall println<testfiles/functionpointer.zeus:14:5> 'void'
+                FnArg "Square of 5:"<testfiles/functionpointer.zeus:14:13>
+                    StringConstant "Square of 5:"<testfiles/functionpointer.zeus:14:13> '[u8]'
+            FnCall println<testfiles/functionpointer.zeus:15:5> 'void'
+                FnArg val1<testfiles/functionpointer.zeus:15:13>
+                    VariableAccess val1<testfiles/functionpointer.zeus:15:13> 'i32'
+            FnCall println<testfiles/functionpointer.zeus:16:5> 'void'
+                FnArg "Increment of 5:"<testfiles/functionpointer.zeus:16:13>
+                    StringConstant "Increment of 5:"<testfiles/functionpointer.zeus:16:13> '[u8]'
+            FnCall println<testfiles/functionpointer.zeus:17:5> 'void'
+                FnArg val2<testfiles/functionpointer.zeus:17:13>
+                    VariableAccess val2<testfiles/functionpointer.zeus:17:13> 'i32'
+            ReturnStatement return<testfiles/functionpointer.zeus:18:5> 'i32'
+                NumberConstant 0<testfiles/functionpointer.zeus:18:12> 'i32'

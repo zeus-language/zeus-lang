@@ -58,5 +58,7 @@ namespace ast {
 
         [[nodiscard]] std::vector<std::shared_ptr<types::VariableType> >
         matchingTypes(const std::string &name) override;
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override;
     };
 } // ast

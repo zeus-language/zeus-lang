@@ -100,4 +100,15 @@ namespace ast {
         }
         return matches;
     }
+
+    printer::PrintNode FunctionDefinition::printNode(printer::PrintNode &parentNode) {
+        auto node = parentNode.print("FunctionDefinition", expressionToken().lexical(),
+                                     expressionToken().source_location, asFunctionType());
+        for (const auto &arg: args()) {
+            auto argNode = node.print("FnArg", arg.name.lexical(),
+                                      arg.name.source_location, arg.type);
+        }
+        m_blockNode->printNode(node);
+        return node;
+    }
 } // ast

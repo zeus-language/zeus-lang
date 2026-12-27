@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "lexer/Lexer.h"
+#include "printer/ASTPrinter.h"
 #include "types/VariableType.h"
 
 namespace types {
@@ -120,6 +121,8 @@ namespace ast {
 
         [[nodiscard]] NodeType nodeType() const { return m_nodeType; }
         [[nodiscard]] virtual bool hasReturnStatement() const { return false; }
+
+        virtual printer::PrintNode printNode(printer::PrintNode &parentNode);
     };
 } // ast
 

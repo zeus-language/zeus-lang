@@ -1,0 +1,115 @@
+Module nestedstructs.zeus::
+    StructDeclaration Vec2<testfiles/nestedstructs.zeus:1:8> 'Vec2'
+        FieldDeclaration x<testfiles/nestedstructs.zeus:2:9>
+        FieldDeclaration y<testfiles/nestedstructs.zeus:3:9>
+    StructDeclaration Vec3<testfiles/nestedstructs.zeus:6:8> 'Vec3'
+        FieldDeclaration v2<testfiles/nestedstructs.zeus:7:9>
+        FieldDeclaration z<testfiles/nestedstructs.zeus:8:9>
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition main<testfiles/nestedstructs.zeus:11:4> 'fn():i32'
+        BlockNode <testfiles/nestedstructs.zeus:11:16>
+            VariableDeclaration vec2<testfiles/nestedstructs.zeus:12:9> 'Vec2'
+                StructInitialization Vec2<testfiles/nestedstructs.zeus:12:22> 'Vec2'
+                    FieldInitialization x<testfiles/nestedstructs.zeus:12:29>
+                        NumberConstant 1.0f<testfiles/nestedstructs.zeus:12:32> 'float'
+                    FieldInitialization y<testfiles/nestedstructs.zeus:12:38>
+                        NumberConstant 2.0f<testfiles/nestedstructs.zeus:12:41> 'float'
+            VariableDeclaration vec3<testfiles/nestedstructs.zeus:13:13> 'Vec3'
+                StructInitialization Vec3<testfiles/nestedstructs.zeus:13:26> 'Vec3'
+                    FieldInitialization v2<testfiles/nestedstructs.zeus:13:33>
+                        VariableAccess vec2<testfiles/nestedstructs.zeus:13:37> 'Vec2'
+                    FieldInitialization z<testfiles/nestedstructs.zeus:13:43>
+                        NumberConstant 3.0f<testfiles/nestedstructs.zeus:13:46> 'float'
+            FieldAssignment z<testfiles/nestedstructs.zeus:15:10> 'float'
+                FieldAccess z<testfiles/nestedstructs.zeus:15:10> 'float'
+                    VariableAccess vec3<testfiles/nestedstructs.zeus:15:5> 'Vec3'
+                NumberConstant 3.0f<testfiles/nestedstructs.zeus:15:14> 'float'
+            FnCall println<testfiles/nestedstructs.zeus:18:5> 'void'
+                FnArg "Vec2:"<testfiles/nestedstructs.zeus:18:13>
+                    StringConstant "Vec2:"<testfiles/nestedstructs.zeus:18:13> '[u8]'
+            FnCall println<testfiles/nestedstructs.zeus:19:5> 'void'
+                FnArg x<testfiles/nestedstructs.zeus:19:18>
+                    FieldAccess x<testfiles/nestedstructs.zeus:19:18> 'float'
+                        VariableAccess vec2<testfiles/nestedstructs.zeus:19:13> 'Vec2'
+            FnCall println<testfiles/nestedstructs.zeus:20:5> 'void'
+                FnArg y<testfiles/nestedstructs.zeus:20:18>
+                    FieldAccess y<testfiles/nestedstructs.zeus:20:18> 'float'
+                        VariableAccess vec2<testfiles/nestedstructs.zeus:20:13> 'Vec2'
+            FnCall println<testfiles/nestedstructs.zeus:21:5> 'void'
+                FnArg "Vec3:"<testfiles/nestedstructs.zeus:21:13>
+                    StringConstant "Vec3:"<testfiles/nestedstructs.zeus:21:13> '[u8]'
+            FnCall println<testfiles/nestedstructs.zeus:22:5> 'void'
+                FnArg x<testfiles/nestedstructs.zeus:22:21>
+                    FieldAccess x<testfiles/nestedstructs.zeus:22:21> 'float'
+                        FieldAccess v2<testfiles/nestedstructs.zeus:22:18> 'Vec2'
+                            VariableAccess vec3<testfiles/nestedstructs.zeus:22:13> 'Vec3'
+            FnCall println<testfiles/nestedstructs.zeus:23:5> 'void'
+                FnArg y<testfiles/nestedstructs.zeus:23:21>
+                    FieldAccess y<testfiles/nestedstructs.zeus:23:21> 'float'
+                        FieldAccess v2<testfiles/nestedstructs.zeus:23:18> 'Vec2'
+                            VariableAccess vec3<testfiles/nestedstructs.zeus:23:13> 'Vec3'
+            FnCall println<testfiles/nestedstructs.zeus:24:5> 'void'
+                FnArg z<testfiles/nestedstructs.zeus:24:18>
+                    FieldAccess z<testfiles/nestedstructs.zeus:24:18> 'float'
+                        VariableAccess vec3<testfiles/nestedstructs.zeus:24:13> 'Vec3'
+            FieldAssignment x<testfiles/nestedstructs.zeus:26:13> 'float'
+                FieldAccess x<testfiles/nestedstructs.zeus:26:13> 'float'
+                    FieldAccess v2<testfiles/nestedstructs.zeus:26:10> 'Vec2'
+                        VariableAccess vec3<testfiles/nestedstructs.zeus:26:5> 'Vec3'
+                NumberConstant 4.0f<testfiles/nestedstructs.zeus:26:17> 'float'
+            FieldAssignment y<testfiles/nestedstructs.zeus:27:13> 'float'
+                FieldAccess y<testfiles/nestedstructs.zeus:27:13> 'float'
+                    FieldAccess v2<testfiles/nestedstructs.zeus:27:10> 'Vec2'
+                        VariableAccess vec3<testfiles/nestedstructs.zeus:27:5> 'Vec3'
+                NumberConstant 5.0f<testfiles/nestedstructs.zeus:27:17> 'float'
+            FieldAssignment z<testfiles/nestedstructs.zeus:28:10> 'float'
+                FieldAccess z<testfiles/nestedstructs.zeus:28:10> 'float'
+                    VariableAccess vec3<testfiles/nestedstructs.zeus:28:5> 'Vec3'
+                NumberConstant 6.0f<testfiles/nestedstructs.zeus:28:14> 'float'
+            FnCall println<testfiles/nestedstructs.zeus:30:5> 'void'
+                FnArg "(modified) Vec3:"<testfiles/nestedstructs.zeus:30:13>
+                    StringConstant "(modified) Vec3:"<testfiles/nestedstructs.zeus:30:13> '[u8]'
+            FnCall println<testfiles/nestedstructs.zeus:31:5> 'void'
+                FnArg x<testfiles/nestedstructs.zeus:31:21>
+                    FieldAccess x<testfiles/nestedstructs.zeus:31:21> 'float'
+                        FieldAccess v2<testfiles/nestedstructs.zeus:31:18> 'Vec2'
+                            VariableAccess vec3<testfiles/nestedstructs.zeus:31:13> 'Vec3'
+            FnCall println<testfiles/nestedstructs.zeus:32:5> 'void'
+                FnArg y<testfiles/nestedstructs.zeus:32:21>
+                    FieldAccess y<testfiles/nestedstructs.zeus:32:21> 'float'
+                        FieldAccess v2<testfiles/nestedstructs.zeus:32:18> 'Vec2'
+                            VariableAccess vec3<testfiles/nestedstructs.zeus:32:13> 'Vec3'
+            FnCall println<testfiles/nestedstructs.zeus:33:5> 'void'
+                FnArg z<testfiles/nestedstructs.zeus:33:18>
+                    FieldAccess z<testfiles/nestedstructs.zeus:33:18> 'float'
+                        VariableAccess vec3<testfiles/nestedstructs.zeus:33:13> 'Vec3'
+            VariableDeclaration vec4<testfiles/nestedstructs.zeus:34:9> 'Vec2'
+                StructInitialization Vec2<testfiles/nestedstructs.zeus:34:22> 'Vec2'
+                    FieldInitialization x<testfiles/nestedstructs.zeus:34:29>
+                        NumberConstant 11.0f<testfiles/nestedstructs.zeus:34:32> 'float'
+                    FieldInitialization y<testfiles/nestedstructs.zeus:34:39>
+                        NumberConstant 12.0f<testfiles/nestedstructs.zeus:34:42> 'float'
+            FieldAssignment v2<testfiles/nestedstructs.zeus:35:10> 'Vec2'
+                FieldAccess v2<testfiles/nestedstructs.zeus:35:10> 'Vec2'
+                    VariableAccess vec3<testfiles/nestedstructs.zeus:35:5> 'Vec3'
+                VariableAccess vec4<testfiles/nestedstructs.zeus:35:16> 'Vec2'
+            FnCall println<testfiles/nestedstructs.zeus:37:5> 'void'
+                FnArg "(copy) Vec3:"<testfiles/nestedstructs.zeus:37:13>
+                    StringConstant "(copy) Vec3:"<testfiles/nestedstructs.zeus:37:13> '[u8]'
+            FnCall println<testfiles/nestedstructs.zeus:38:5> 'void'
+                FnArg x<testfiles/nestedstructs.zeus:38:21>
+                    FieldAccess x<testfiles/nestedstructs.zeus:38:21> 'float'
+                        FieldAccess v2<testfiles/nestedstructs.zeus:38:18> 'Vec2'
+                            VariableAccess vec3<testfiles/nestedstructs.zeus:38:13> 'Vec3'
+            FnCall println<testfiles/nestedstructs.zeus:39:5> 'void'
+                FnArg y<testfiles/nestedstructs.zeus:39:21>
+                    FieldAccess y<testfiles/nestedstructs.zeus:39:21> 'float'
+                        FieldAccess v2<testfiles/nestedstructs.zeus:39:18> 'Vec2'
+                            VariableAccess vec3<testfiles/nestedstructs.zeus:39:13> 'Vec3'
+            FnCall println<testfiles/nestedstructs.zeus:40:5> 'void'
+                FnArg z<testfiles/nestedstructs.zeus:40:18>
+                    FieldAccess z<testfiles/nestedstructs.zeus:40:18> 'float'
+                        VariableAccess vec3<testfiles/nestedstructs.zeus:40:13> 'Vec3'
+            ReturnStatement return<testfiles/nestedstructs.zeus:42:5> 'i32'
+                NumberConstant 0<testfiles/nestedstructs.zeus:42:12> 'i32'

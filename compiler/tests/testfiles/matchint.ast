@@ -1,0 +1,63 @@
+Module matchint.zeus::
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition print_match<testfiles/matchint.zeus:2:4> 'fn(i32):void'
+        FnArg value<testfiles/matchint.zeus:2:16> 'i32'
+        BlockNode <testfiles/matchint.zeus:2:36>
+            MatchExpression match<testfiles/matchint.zeus:3:5> 'void'
+                VariableAccess value<testfiles/matchint.zeus:3:11> 'i32'
+                NumberConstant 1<testfiles/matchint.zeus:4:9> 'i32'
+                    BlockNode <testfiles/matchint.zeus:4:11>
+                        FnCall println<testfiles/matchint.zeus:4:14> 'void'
+                            FnArg "One"<testfiles/matchint.zeus:4:22>
+                                StringConstant "One"<testfiles/matchint.zeus:4:22> '[u8]'
+                NumberConstant 3<testfiles/matchint.zeus:6:13> 'i32'
+                NumberConstant 5<testfiles/matchint.zeus:6:17> 'i32'
+                NumberConstant 7<testfiles/matchint.zeus:6:21> 'i32'
+                NumberConstant 11<testfiles/matchint.zeus:6:25> 'i32'
+                NumberConstant 2<testfiles/matchint.zeus:6:9> 'i32'
+                    BlockNode <testfiles/matchint.zeus:6:28>
+                        FnCall println<testfiles/matchint.zeus:6:31> 'void'
+                            FnArg "This is a prime"<testfiles/matchint.zeus:6:39>
+                                StringConstant "This is a prime"<testfiles/matchint.zeus:6:39> '[u8]'
+                RangeExpression 13<testfiles/matchint.zeus:8:9> 'i32'
+                    NumberConstant 13<testfiles/matchint.zeus:8:9> 'i32'
+                    NumberConstant 19<testfiles/matchint.zeus:8:14> 'i32'
+                    BlockNode <testfiles/matchint.zeus:8:17>
+                        FnCall println<testfiles/matchint.zeus:8:20> 'void'
+                            FnArg "A teen"<testfiles/matchint.zeus:8:28>
+                                StringConstant "A teen"<testfiles/matchint.zeus:8:28> '[u8]'
+                RangeExpression 20<testfiles/matchint.zeus:9:9> 'i32'
+                    NumberConstant 20<testfiles/matchint.zeus:9:9> 'i32'
+                    NumberConstant 29<testfiles/matchint.zeus:9:14> 'i32'
+                    BlockNode <testfiles/matchint.zeus:9:17>
+                        FnCall println<testfiles/matchint.zeus:9:20> 'void'
+                            FnArg "In the twenties"<testfiles/matchint.zeus:9:28>
+                                StringConstant "In the twenties"<testfiles/matchint.zeus:9:28> '[u8]'
+                VariableAccess _<testfiles/matchint.zeus:11:9>
+                    BlockNode <testfiles/matchint.zeus:11:11>
+                        FnCall println<testfiles/matchint.zeus:11:14> 'void'
+                            FnArg "Ain't special"<testfiles/matchint.zeus:11:22>
+                                StringConstant "Ain't special"<testfiles/matchint.zeus:11:22> '[u8]'
+    FunctionDefinition main<testfiles/matchint.zeus:15:4> 'fn():i32'
+        BlockNode <testfiles/matchint.zeus:15:17>
+            FnCall print_match<testfiles/matchint.zeus:16:5> 'void'
+                FnArg 128<testfiles/matchint.zeus:16:17>
+                    NumberConstant 128<testfiles/matchint.zeus:16:17> 'i32'
+            FnCall print_match<testfiles/matchint.zeus:17:5> 'void'
+                FnArg 1<testfiles/matchint.zeus:17:17>
+                    NumberConstant 1<testfiles/matchint.zeus:17:17> 'i32'
+            FnCall print_match<testfiles/matchint.zeus:18:5> 'void'
+                FnArg 3<testfiles/matchint.zeus:18:17>
+                    NumberConstant 3<testfiles/matchint.zeus:18:17> 'i32'
+            FnCall print_match<testfiles/matchint.zeus:19:5> 'void'
+                FnArg 19<testfiles/matchint.zeus:19:17>
+                    NumberConstant 19<testfiles/matchint.zeus:19:17> 'i32'
+            FnCall print_match<testfiles/matchint.zeus:20:5> 'void'
+                FnArg 15<testfiles/matchint.zeus:20:17>
+                    NumberConstant 15<testfiles/matchint.zeus:20:17> 'i32'
+            FnCall print_match<testfiles/matchint.zeus:21:5> 'void'
+                FnArg 25<testfiles/matchint.zeus:21:17>
+                    NumberConstant 25<testfiles/matchint.zeus:21:17> 'i32'
+            ReturnStatement return<testfiles/matchint.zeus:22:5> 'i32'
+                NumberConstant 0<testfiles/matchint.zeus:22:12> 'i32'

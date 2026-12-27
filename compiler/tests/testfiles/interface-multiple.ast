@@ -1,0 +1,52 @@
+Module interface-multiple.zeus::
+    InterfaceDeclaration A<testfiles/interface-multiple.zeus:1:11>
+        FunctionSignature a<testfiles/interface-multiple.zeus:2:8> 'fn(&A):void'
+            FnArg self<testfiles/interface-multiple.zeus:2:10> '&A'
+    InterfaceDeclaration B<testfiles/interface-multiple.zeus:4:11>
+        FunctionSignature b<testfiles/interface-multiple.zeus:5:8> 'fn(&B):void'
+            FnArg self<testfiles/interface-multiple.zeus:5:10> '&B'
+    StructDeclaration C<testfiles/interface-multiple.zeus:8:8> 'C'
+        Interface A<testfiles/interface-multiple.zeus:8:21>
+        Interface B<testfiles/interface-multiple.zeus:8:23>
+        FunctionDefinition a<testfiles/interface-multiple.zeus:9:8> 'fn(&C):void'
+            FnArg self<testfiles/interface-multiple.zeus:9:10> '&C'
+            BlockNode <testfiles/interface-multiple.zeus:9:28>
+                FnCall println<testfiles/interface-multiple.zeus:10:9> 'void'
+                    FnArg "a"<testfiles/interface-multiple.zeus:10:17>
+                        StringConstant "a"<testfiles/interface-multiple.zeus:10:17> '[u8]'
+        FunctionDefinition b<testfiles/interface-multiple.zeus:12:8> 'fn(&C):void'
+            FnArg self<testfiles/interface-multiple.zeus:12:10> '&C'
+            BlockNode <testfiles/interface-multiple.zeus:12:28>
+                FnCall println<testfiles/interface-multiple.zeus:13:9> 'void'
+                    FnArg "b"<testfiles/interface-multiple.zeus:13:17>
+                        StringConstant "b"<testfiles/interface-multiple.zeus:13:17> '[u8]'
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition test_a<testfiles/interface-multiple.zeus:17:4> 'fn(&A):void'
+        FnArg a<testfiles/interface-multiple.zeus:17:11> '&A'
+        BlockNode <testfiles/interface-multiple.zeus:17:26>
+            MethodCall a<testfiles/interface-multiple.zeus:18:7> 'void'
+                instance a<testfiles/interface-multiple.zeus:18:5>
+                    ReferneceAccess a<testfiles/interface-multiple.zeus:18:5> '&A'
+                        VariableAccess a<testfiles/interface-multiple.zeus:18:5> '&A'
+    FunctionDefinition test_b<testfiles/interface-multiple.zeus:21:4> 'fn(&B):void'
+        FnArg b<testfiles/interface-multiple.zeus:21:11> '&B'
+        BlockNode <testfiles/interface-multiple.zeus:21:25>
+            MethodCall b<testfiles/interface-multiple.zeus:22:7> 'void'
+                instance b<testfiles/interface-multiple.zeus:22:5>
+                    ReferneceAccess b<testfiles/interface-multiple.zeus:22:5> '&B'
+                        VariableAccess b<testfiles/interface-multiple.zeus:22:5> '&B'
+    FunctionDefinition main<testfiles/interface-multiple.zeus:24:4> 'fn():i32'
+        BlockNode <testfiles/interface-multiple.zeus:24:15>
+            VariableDeclaration x<testfiles/interface-multiple.zeus:25:9> 'C'
+                StructInitialization C<testfiles/interface-multiple.zeus:25:14> 'C'
+            FnCall test_a<testfiles/interface-multiple.zeus:26:5> 'void'
+                FnArg x<testfiles/interface-multiple.zeus:26:13>
+                    ReferneceAccess x<testfiles/interface-multiple.zeus:26:13> '&C'
+                        VariableAccess x<testfiles/interface-multiple.zeus:26:13> 'C'
+            FnCall test_b<testfiles/interface-multiple.zeus:27:5> 'void'
+                FnArg x<testfiles/interface-multiple.zeus:27:13>
+                    ReferneceAccess x<testfiles/interface-multiple.zeus:27:13> '&C'
+                        VariableAccess x<testfiles/interface-multiple.zeus:27:13> 'C'
+            ReturnStatement return<testfiles/interface-multiple.zeus:28:5> 'i32'
+                NumberConstant 0<testfiles/interface-multiple.zeus:28:12> 'i32'

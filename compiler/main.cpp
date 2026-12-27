@@ -32,6 +32,7 @@ static void printHelp(const std::string &program) {
     std::cout << "  --stdlib\t\t\tsets the path for the standard library\n";
     std::cout << "  --ggdb\t\t\tgenerates gdb compatible debug symbols\n";
     std::cout << "  --output\t\tsets the output / build directory\n";
+    std::cout << "  --dump-ast\t\tDumps the AST to the standard output\n";
     std::cout << "  --llvm-ir\t\tOutputs the LLVM-IR to the standard error output\n";
     std::cout << "  -I<path>\t\tAdds an include directory\n";
     std::cout << "  -L<path>\t\tAdds a library directory\n";

@@ -1,0 +1,158 @@
+Module mixedtypes.zeus::
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition main<testfiles/mixedtypes.zeus:2:4> 'fn():i32'
+        BlockNode <testfiles/mixedtypes.zeus:2:17>
+            VariableDeclaration a<testfiles/mixedtypes.zeus:3:9> 'i32'
+                NumberConstant 10<testfiles/mixedtypes.zeus:3:18> 'i32'
+            VariableDeclaration b<testfiles/mixedtypes.zeus:4:9> 'i32'
+                NumberConstant 20<testfiles/mixedtypes.zeus:4:18> 'i32'
+            VariableDeclaration c<testfiles/mixedtypes.zeus:5:9> 'float'
+                NumberConstant 5.5f<testfiles/mixedtypes.zeus:5:20> 'float'
+            VariableDeclaration d<testfiles/mixedtypes.zeus:6:9> 'float'
+                NumberConstant 2.2f<testfiles/mixedtypes.zeus:6:20> 'float'
+            VariableDeclaration sum_int<testfiles/mixedtypes.zeus:9:9> 'i32'
+                BinaryExpression +<testfiles/mixedtypes.zeus:9:26> 'i32'
+                    VariableAccess a<testfiles/mixedtypes.zeus:9:24> 'i32'
+                    VariableAccess b<testfiles/mixedtypes.zeus:9:28> 'i32'
+            VariableDeclaration diff_int<testfiles/mixedtypes.zeus:10:9> 'i32'
+                BinaryExpression -<testfiles/mixedtypes.zeus:10:27> 'i32'
+                    VariableAccess b<testfiles/mixedtypes.zeus:10:25> 'i32'
+                    VariableAccess a<testfiles/mixedtypes.zeus:10:29> 'i32'
+            VariableDeclaration prod_int<testfiles/mixedtypes.zeus:11:9> 'i32'
+                BinaryExpression *<testfiles/mixedtypes.zeus:11:27> 'i32'
+                    VariableAccess a<testfiles/mixedtypes.zeus:11:25> 'i32'
+                    VariableAccess b<testfiles/mixedtypes.zeus:11:29> 'i32'
+            VariableDeclaration quot_int<testfiles/mixedtypes.zeus:12:9> 'i32'
+                BinaryExpression /<testfiles/mixedtypes.zeus:12:27> 'i32'
+                    VariableAccess b<testfiles/mixedtypes.zeus:12:25> 'i32'
+                    VariableAccess a<testfiles/mixedtypes.zeus:12:29> 'i32'
+            VariableDeclaration rem_int<testfiles/mixedtypes.zeus:13:9> 'i32'
+                BinaryExpression %<testfiles/mixedtypes.zeus:13:26> 'i32'
+                    VariableAccess b<testfiles/mixedtypes.zeus:13:24> 'i32'
+                    VariableAccess a<testfiles/mixedtypes.zeus:13:28> 'i32'
+            FnCall println<testfiles/mixedtypes.zeus:15:5> 'void'
+                FnArg "Integer Arithmetic:"<testfiles/mixedtypes.zeus:15:13>
+                    StringConstant "Integer Arithmetic:"<testfiles/mixedtypes.zeus:15:13> '[u8]'
+            FnCall println<testfiles/mixedtypes.zeus:16:5> 'void'
+                FnArg "Sum:"<testfiles/mixedtypes.zeus:16:13>
+                    StringConstant "Sum:"<testfiles/mixedtypes.zeus:16:13> '[u8]'
+            FnCall println<testfiles/mixedtypes.zeus:17:5> 'void'
+                FnArg sum_int<testfiles/mixedtypes.zeus:17:13>
+                    VariableAccess sum_int<testfiles/mixedtypes.zeus:17:13> 'i32'
+            FnCall println<testfiles/mixedtypes.zeus:18:5> 'void'
+                FnArg "Difference:"<testfiles/mixedtypes.zeus:18:13>
+                    StringConstant "Difference:"<testfiles/mixedtypes.zeus:18:13> '[u8]'
+            FnCall println<testfiles/mixedtypes.zeus:19:5> 'void'
+                FnArg diff_int<testfiles/mixedtypes.zeus:19:13>
+                    VariableAccess diff_int<testfiles/mixedtypes.zeus:19:13> 'i32'
+            FnCall println<testfiles/mixedtypes.zeus:20:5> 'void'
+                FnArg "Product:"<testfiles/mixedtypes.zeus:20:13>
+                    StringConstant "Product:"<testfiles/mixedtypes.zeus:20:13> '[u8]'
+            FnCall println<testfiles/mixedtypes.zeus:21:5> 'void'
+                FnArg prod_int<testfiles/mixedtypes.zeus:21:13>
+                    VariableAccess prod_int<testfiles/mixedtypes.zeus:21:13> 'i32'
+            FnCall println<testfiles/mixedtypes.zeus:22:5> 'void'
+                FnArg "Quotient:"<testfiles/mixedtypes.zeus:22:13>
+                    StringConstant "Quotient:"<testfiles/mixedtypes.zeus:22:13> '[u8]'
+            FnCall println<testfiles/mixedtypes.zeus:23:5> 'void'
+                FnArg quot_int<testfiles/mixedtypes.zeus:23:13>
+                    VariableAccess quot_int<testfiles/mixedtypes.zeus:23:13> 'i32'
+            FnCall println<testfiles/mixedtypes.zeus:24:5> 'void'
+                FnArg "Remainder:"<testfiles/mixedtypes.zeus:24:13>
+                    StringConstant "Remainder:"<testfiles/mixedtypes.zeus:24:13> '[u8]'
+            FnCall println<testfiles/mixedtypes.zeus:25:5> 'void'
+                FnArg rem_int<testfiles/mixedtypes.zeus:25:13>
+                    VariableAccess rem_int<testfiles/mixedtypes.zeus:25:13> 'i32'
+            VariableDeclaration sum_float<testfiles/mixedtypes.zeus:28:9> 'float'
+                BinaryExpression +<testfiles/mixedtypes.zeus:28:30> 'float'
+                    VariableAccess c<testfiles/mixedtypes.zeus:28:28> 'float'
+                    VariableAccess d<testfiles/mixedtypes.zeus:28:32> 'float'
+            VariableDeclaration diff_float<testfiles/mixedtypes.zeus:29:9> 'float'
+                BinaryExpression -<testfiles/mixedtypes.zeus:29:31> 'float'
+                    VariableAccess c<testfiles/mixedtypes.zeus:29:29> 'float'
+                    VariableAccess d<testfiles/mixedtypes.zeus:29:33> 'float'
+            VariableDeclaration prod_float<testfiles/mixedtypes.zeus:30:9> 'float'
+                BinaryExpression *<testfiles/mixedtypes.zeus:30:31> 'float'
+                    VariableAccess c<testfiles/mixedtypes.zeus:30:29> 'float'
+                    VariableAccess d<testfiles/mixedtypes.zeus:30:33> 'float'
+            VariableDeclaration quot_float<testfiles/mixedtypes.zeus:31:9> 'float'
+                BinaryExpression /<testfiles/mixedtypes.zeus:31:31> 'float'
+                    VariableAccess c<testfiles/mixedtypes.zeus:31:29> 'float'
+                    VariableAccess d<testfiles/mixedtypes.zeus:31:33> 'float'
+            FnCall println<testfiles/mixedtypes.zeus:33:5> 'void'
+                FnArg "Floating-point Arithmetic:"<testfiles/mixedtypes.zeus:33:13>
+                    StringConstant "Floating-point Arithmetic:"<testfiles/mixedtypes.zeus:33:13> '[u8]'
+            FnCall println<testfiles/mixedtypes.zeus:34:5> 'void'
+                FnArg "Sum:"<testfiles/mixedtypes.zeus:34:13>
+                    StringConstant "Sum:"<testfiles/mixedtypes.zeus:34:13> '[u8]'
+            FnCall println<testfiles/mixedtypes.zeus:35:5> 'void'
+                FnArg sum_float<testfiles/mixedtypes.zeus:35:13>
+                    VariableAccess sum_float<testfiles/mixedtypes.zeus:35:13> 'float'
+            FnCall println<testfiles/mixedtypes.zeus:36:5> 'void'
+                FnArg "Difference:"<testfiles/mixedtypes.zeus:36:13>
+                    StringConstant "Difference:"<testfiles/mixedtypes.zeus:36:13> '[u8]'
+            FnCall println<testfiles/mixedtypes.zeus:37:5> 'void'
+                FnArg diff_float<testfiles/mixedtypes.zeus:37:13>
+                    VariableAccess diff_float<testfiles/mixedtypes.zeus:37:13> 'float'
+            FnCall println<testfiles/mixedtypes.zeus:38:5> 'void'
+                FnArg "Product:"<testfiles/mixedtypes.zeus:38:13>
+                    StringConstant "Product:"<testfiles/mixedtypes.zeus:38:13> '[u8]'
+            FnCall println<testfiles/mixedtypes.zeus:39:5> 'void'
+                FnArg prod_float<testfiles/mixedtypes.zeus:39:13>
+                    VariableAccess prod_float<testfiles/mixedtypes.zeus:39:13> 'float'
+            FnCall println<testfiles/mixedtypes.zeus:40:5> 'void'
+                FnArg "Quotient:"<testfiles/mixedtypes.zeus:40:13>
+                    StringConstant "Quotient:"<testfiles/mixedtypes.zeus:40:13> '[u8]'
+            FnCall println<testfiles/mixedtypes.zeus:41:5> 'void'
+                FnArg quot_float<testfiles/mixedtypes.zeus:41:13>
+                    VariableAccess quot_float<testfiles/mixedtypes.zeus:41:13> 'float'
+            VariableDeclaration mixed_sum<testfiles/mixedtypes.zeus:44:9> 'float'
+                BinaryExpression +<testfiles/mixedtypes.zeus:44:40> 'float'
+                    TypeCast as<testfiles/mixedtypes.zeus:44:31> 'float'
+                        VariableAccess a<testfiles/mixedtypes.zeus:44:29> 'i32'
+                    VariableAccess c<testfiles/mixedtypes.zeus:44:42> 'float'
+            VariableDeclaration mixed_diff<testfiles/mixedtypes.zeus:45:9> 'float'
+                BinaryExpression -<testfiles/mixedtypes.zeus:45:40> 'float'
+                    TypeCast as<testfiles/mixedtypes.zeus:45:31> 'float'
+                        VariableAccess b<testfiles/mixedtypes.zeus:45:29> 'i32'
+                    VariableAccess d<testfiles/mixedtypes.zeus:45:42> 'float'
+            VariableDeclaration mixed_prod<testfiles/mixedtypes.zeus:46:9> 'float'
+                BinaryExpression *<testfiles/mixedtypes.zeus:46:40> 'float'
+                    TypeCast as<testfiles/mixedtypes.zeus:46:31> 'float'
+                        VariableAccess a<testfiles/mixedtypes.zeus:46:29> 'i32'
+                    VariableAccess d<testfiles/mixedtypes.zeus:46:42> 'float'
+            VariableDeclaration mixed_quot<testfiles/mixedtypes.zeus:47:9> 'float'
+                BinaryExpression /<testfiles/mixedtypes.zeus:47:40> 'float'
+                    TypeCast as<testfiles/mixedtypes.zeus:47:31> 'float'
+                        VariableAccess b<testfiles/mixedtypes.zeus:47:29> 'i32'
+                    VariableAccess c<testfiles/mixedtypes.zeus:47:42> 'float'
+            FnCall println<testfiles/mixedtypes.zeus:49:5> 'void'
+                FnArg "Mixed-type Arithmetic:"<testfiles/mixedtypes.zeus:49:13>
+                    StringConstant "Mixed-type Arithmetic:"<testfiles/mixedtypes.zeus:49:13> '[u8]'
+            FnCall println<testfiles/mixedtypes.zeus:50:5> 'void'
+                FnArg "Sum (int + float):"<testfiles/mixedtypes.zeus:50:13>
+                    StringConstant "Sum (int + float):"<testfiles/mixedtypes.zeus:50:13> '[u8]'
+            FnCall println<testfiles/mixedtypes.zeus:51:5> 'void'
+                FnArg mixed_sum<testfiles/mixedtypes.zeus:51:13>
+                    VariableAccess mixed_sum<testfiles/mixedtypes.zeus:51:13> 'float'
+            FnCall println<testfiles/mixedtypes.zeus:52:5> 'void'
+                FnArg "Difference (int - float):"<testfiles/mixedtypes.zeus:52:13>
+                    StringConstant "Difference (int - float):"<testfiles/mixedtypes.zeus:52:13> '[u8]'
+            FnCall println<testfiles/mixedtypes.zeus:53:5> 'void'
+                FnArg mixed_diff<testfiles/mixedtypes.zeus:53:13>
+                    VariableAccess mixed_diff<testfiles/mixedtypes.zeus:53:13> 'float'
+            FnCall println<testfiles/mixedtypes.zeus:54:5> 'void'
+                FnArg "Product (int * float):"<testfiles/mixedtypes.zeus:54:13>
+                    StringConstant "Product (int * float):"<testfiles/mixedtypes.zeus:54:13> '[u8]'
+            FnCall println<testfiles/mixedtypes.zeus:55:5> 'void'
+                FnArg mixed_prod<testfiles/mixedtypes.zeus:55:13>
+                    VariableAccess mixed_prod<testfiles/mixedtypes.zeus:55:13> 'float'
+            FnCall println<testfiles/mixedtypes.zeus:56:5> 'void'
+                FnArg "Quotient (int / float):"<testfiles/mixedtypes.zeus:56:13>
+                    StringConstant "Quotient (int / float):"<testfiles/mixedtypes.zeus:56:13> '[u8]'
+            FnCall println<testfiles/mixedtypes.zeus:57:5> 'void'
+                FnArg mixed_quot<testfiles/mixedtypes.zeus:57:13>
+                    VariableAccess mixed_quot<testfiles/mixedtypes.zeus:57:13> 'float'
+            ReturnStatement return<testfiles/mixedtypes.zeus:59:5> 'i32'
+                NumberConstant 0<testfiles/mixedtypes.zeus:59:12> 'i32'

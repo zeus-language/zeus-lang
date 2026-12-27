@@ -78,4 +78,9 @@ namespace ast {
     bool StringConstant::constant() const {
         return true;
     }
+
+    printer::PrintNode StringConstant::printNode(printer::PrintNode &parentNode) {
+        return parentNode.print("StringConstant", expressionToken().lexical(), expressionToken().source_location,
+                                expressionType());
+    }
 } // ast

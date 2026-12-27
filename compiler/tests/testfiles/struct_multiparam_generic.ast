@@ -1,0 +1,85 @@
+Module struct_multiparam_generic.zeus::
+    StructDeclaration Test<testfiles/struct_multiparam_generic.zeus:2:8> 'Test<T, E>'
+        FieldDeclaration v1<testfiles/struct_multiparam_generic.zeus:3:9>
+        FieldDeclaration v2<testfiles/struct_multiparam_generic.zeus:4:9>
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition main<testfiles/struct_multiparam_generic.zeus:8:4> 'fn():i32'
+        BlockNode <testfiles/struct_multiparam_generic.zeus:8:17>
+            VariableDeclaration test<testfiles/struct_multiparam_generic.zeus:9:13> 'Test<i32, string>'
+                StructInitialization Test<testfiles/struct_multiparam_generic.zeus:9:21> 'Test<i32, string>'
+                    FieldInitialization v1<testfiles/struct_multiparam_generic.zeus:10:9>
+                        NumberConstant 123<testfiles/struct_multiparam_generic.zeus:10:14> 'i32'
+                    FieldInitialization v2<testfiles/struct_multiparam_generic.zeus:11:9>
+                        FnCall from_slice<testfiles/struct_multiparam_generic.zeus:11:22> 'string'
+                            FnArg "Hello World"<testfiles/struct_multiparam_generic.zeus:11:33>
+                                StringConstant "Hello World"<testfiles/struct_multiparam_generic.zeus:11:33> '[u8]'
+            VariableDeclaration v1<testfiles/struct_multiparam_generic.zeus:14:9> 'i32'
+                FieldAccess v1<testfiles/struct_multiparam_generic.zeus:14:19> 'i32'
+                    VariableAccess test<testfiles/struct_multiparam_generic.zeus:14:14> 'Test<i32, string>'
+            VariableDeclaration v2<testfiles/struct_multiparam_generic.zeus:15:9> 'string'
+                FieldAccess v2<testfiles/struct_multiparam_generic.zeus:15:19> 'string'
+                    VariableAccess test<testfiles/struct_multiparam_generic.zeus:15:14> 'Test<i32, string>'
+            FnCall println<testfiles/struct_multiparam_generic.zeus:16:5> 'void'
+                FnArg temp0<testfiles/struct_multiparam_generic.zeus:16:13>
+                    InterpolatedString temp0<testfiles/struct_multiparam_generic.zeus:16:13> 'string'
+                        VariableAccess temp0<testfiles/struct_multiparam_generic.zeus:16:13> 'string'
+                        VariableDeclaration temp0<testfiles/struct_multiparam_generic.zeus:16:13> 'string'
+                        MethodCall append<testfiles/struct_multiparam_generic.zeus:16:13> 'void'
+                            instance temp0<testfiles/struct_multiparam_generic.zeus:16:13>
+                                ReferneceAccess temp0<testfiles/struct_multiparam_generic.zeus:16:13> '&string'
+                                    VariableAccess temp0<testfiles/struct_multiparam_generic.zeus:16:13> 'string'
+                            FnArg "V1 = <testfiles/struct_multiparam_generic.zeus:16:13>
+                                StringConstant "V1 = <testfiles/struct_multiparam_generic.zeus:16:13> '[u8]'
+                        DeferStatement "V1 = <testfiles/struct_multiparam_generic.zeus:16:13>
+                            MethodCall destroy<testfiles/struct_multiparam_generic.zeus:16:13> 'void'
+                                instance temp0<testfiles/struct_multiparam_generic.zeus:16:13>
+                                    ReferneceAccess temp0<testfiles/struct_multiparam_generic.zeus:16:13> '&string'
+                                        VariableAccess temp0<testfiles/struct_multiparam_generic.zeus:16:13> 'string'
+                        MethodCall append<testfiles/struct_multiparam_generic.zeus:16:13> 'void'
+                            instance temp0<testfiles/struct_multiparam_generic.zeus:16:13>
+                                ReferneceAccess temp0<testfiles/struct_multiparam_generic.zeus:16:13> '&string'
+                                    VariableAccess temp0<testfiles/struct_multiparam_generic.zeus:16:13> 'string'
+                            FnArg v1<testfiles/struct_multiparam_generic.zeus:16:21>
+                                VariableAccess v1<testfiles/struct_multiparam_generic.zeus:16:21> 'i32'
+                        MethodCall append<testfiles/struct_multiparam_generic.zeus:16:13> 'void'
+                            instance temp0<testfiles/struct_multiparam_generic.zeus:16:13>
+                                ReferneceAccess temp0<testfiles/struct_multiparam_generic.zeus:16:13> '&string'
+                                    VariableAccess temp0<testfiles/struct_multiparam_generic.zeus:16:13> 'string'
+                            FnArg "<testfiles/struct_multiparam_generic.zeus:16:24>
+                                StringConstant "<testfiles/struct_multiparam_generic.zeus:16:24> '[u8]'
+            FnCall println<testfiles/struct_multiparam_generic.zeus:17:5> 'void'
+                FnArg temp1<testfiles/struct_multiparam_generic.zeus:17:13>
+                    InterpolatedString temp1<testfiles/struct_multiparam_generic.zeus:17:13> 'string'
+                        VariableAccess temp1<testfiles/struct_multiparam_generic.zeus:17:13> 'string'
+                        VariableDeclaration temp1<testfiles/struct_multiparam_generic.zeus:17:13> 'string'
+                        MethodCall append<testfiles/struct_multiparam_generic.zeus:17:13> 'void'
+                            instance temp1<testfiles/struct_multiparam_generic.zeus:17:13>
+                                ReferneceAccess temp1<testfiles/struct_multiparam_generic.zeus:17:13> '&string'
+                                    VariableAccess temp1<testfiles/struct_multiparam_generic.zeus:17:13> 'string'
+                            FnArg "V2 = <testfiles/struct_multiparam_generic.zeus:17:13>
+                                StringConstant "V2 = <testfiles/struct_multiparam_generic.zeus:17:13> '[u8]'
+                        DeferStatement "V2 = <testfiles/struct_multiparam_generic.zeus:17:13>
+                            MethodCall destroy<testfiles/struct_multiparam_generic.zeus:17:13> 'void'
+                                instance temp1<testfiles/struct_multiparam_generic.zeus:17:13>
+                                    ReferneceAccess temp1<testfiles/struct_multiparam_generic.zeus:17:13> '&string'
+                                        VariableAccess temp1<testfiles/struct_multiparam_generic.zeus:17:13> 'string'
+                        MethodCall append<testfiles/struct_multiparam_generic.zeus:17:13> 'void'
+                            instance temp1<testfiles/struct_multiparam_generic.zeus:17:13>
+                                ReferneceAccess temp1<testfiles/struct_multiparam_generic.zeus:17:13> '&string'
+                                    VariableAccess temp1<testfiles/struct_multiparam_generic.zeus:17:13> 'string'
+                            FnArg v2<testfiles/struct_multiparam_generic.zeus:17:21>
+                                VariableAccess v2<testfiles/struct_multiparam_generic.zeus:17:21> 'string'
+                        MethodCall append<testfiles/struct_multiparam_generic.zeus:17:13> 'void'
+                            instance temp1<testfiles/struct_multiparam_generic.zeus:17:13>
+                                ReferneceAccess temp1<testfiles/struct_multiparam_generic.zeus:17:13> '&string'
+                                    VariableAccess temp1<testfiles/struct_multiparam_generic.zeus:17:13> 'string'
+                            FnArg "<testfiles/struct_multiparam_generic.zeus:17:24>
+                                StringConstant "<testfiles/struct_multiparam_generic.zeus:17:24> '[u8]'
+            MethodCall destroy<testfiles/struct_multiparam_generic.zeus:18:13> 'void'
+                instance v2<testfiles/struct_multiparam_generic.zeus:18:10>
+                    ReferneceAccess v2<testfiles/struct_multiparam_generic.zeus:18:10> '&string'
+                        FieldAccess v2<testfiles/struct_multiparam_generic.zeus:18:10> 'string'
+                            VariableAccess test<testfiles/struct_multiparam_generic.zeus:18:5> 'Test<i32, string>'
+            ReturnStatement return<testfiles/struct_multiparam_generic.zeus:19:5> 'i32'
+                NumberConstant 0<testfiles/struct_multiparam_generic.zeus:19:12> 'i32'

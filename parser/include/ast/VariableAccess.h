@@ -16,7 +16,7 @@ namespace ast {
 
         ~VariableAccess() override;
 
-        VariableAccess(VariableAccess &&) = default;
+        VariableAccess(VariableAccess &&);
 
         VariableAccess(const VariableAccess &) = delete;
 
@@ -24,21 +24,12 @@ namespace ast {
 
         VariableAccess &operator=(const VariableAccess &) = delete;
 
-        void setConstant(const bool constant) {
-            m_constant = constant;
-        }
+        void setConstant(const bool constant);
 
-        [[nodiscard]] bool constant() const override {
-            return m_constant;
-        }
+        [[nodiscard]] bool constant() const override;
 
-        std::shared_ptr<ASTNode> clone() override {
-            auto name = expressionToken();
-            auto cloneNode = std::make_shared<VariableAccess>(name);
-            cloneNode->setConstant(m_constant);
-            if (expressionType())
-                cloneNode->setExpressionType(expressionType().value());
-            return std::move(cloneNode);
-        }
+        std::shared_ptr<ASTNode> clone() override;
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override;
     };
 } // ast

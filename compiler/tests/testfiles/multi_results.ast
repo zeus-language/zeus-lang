@@ -1,0 +1,214 @@
+Module multi_results.zeus::
+    EnumDeclaration DBError<testfiles/multi_results.zeus:3:6>
+        VariantDeclaration ERR_1<testfiles/multi_results.zeus:4:5>
+        VariantDeclaration ERR_2<testfiles/multi_results.zeus:5:5>
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition get_char<testfiles/multi_results.zeus:8:4> 'fn(i32):Result<u8, DBError>'
+        FnArg i<testfiles/multi_results.zeus:8:13> 'i32'
+        BlockNode <testfiles/multi_results.zeus:8:43>
+            IfExpression if<testfiles/multi_results.zeus:9:5>
+                BlockNode <testfiles/multi_results.zeus:9:15>
+                    ReturnStatement return<testfiles/multi_results.zeus:10:8> 'Result<u8, DBError>'
+                        FnCall Error<testfiles/multi_results.zeus:10:23> 'Result<u8, DBError>'
+                            FnArg DBError<testfiles/multi_results.zeus:10:29>
+                                EnumAccess DBError::ERR_1<testfiles/multi_results.zeus:10:29> 'DBError'
+            ReturnStatement return<testfiles/multi_results.zeus:12:5> 'Result<u8, DBError>'
+                FnCall Result<testfiles/multi_results.zeus:12:20> 'Result<u8, DBError>'
+                    FnArg 'R'<testfiles/multi_results.zeus:12:27>
+                        NumberConstant 'R'<testfiles/multi_results.zeus:12:27> 'u8'
+    FunctionDefinition get_int<testfiles/multi_results.zeus:15:4> 'fn(i32):Result<i32, DBError>'
+        FnArg i<testfiles/multi_results.zeus:15:12> 'i32'
+        BlockNode <testfiles/multi_results.zeus:15:43>
+            IfExpression if<testfiles/multi_results.zeus:16:5>
+                BlockNode <testfiles/multi_results.zeus:16:15>
+                    ReturnStatement return<testfiles/multi_results.zeus:17:8> 'Result<i32, DBError>'
+                        FnCall Error<testfiles/multi_results.zeus:17:23> 'Result<i32, DBError>'
+                            FnArg DBError<testfiles/multi_results.zeus:17:29>
+                                EnumAccess DBError::ERR_2<testfiles/multi_results.zeus:17:29> 'DBError'
+            ReturnStatement return<testfiles/multi_results.zeus:19:5> 'Result<i32, DBError>'
+                FnCall Result<testfiles/multi_results.zeus:19:20> 'Result<i32, DBError>'
+                    FnArg 32<testfiles/multi_results.zeus:19:27>
+                        NumberConstant 32<testfiles/multi_results.zeus:19:27> 'i32'
+    FunctionDefinition error<testfiles/multi_results.zeus:22:4> 'fn(DBError):[u8]'
+        FnArg e<testfiles/multi_results.zeus:22:10> 'DBError'
+        BlockNode <testfiles/multi_results.zeus:22:30>
+            ReturnStatement return<testfiles/multi_results.zeus:23:5> '[u8]'
+                MatchExpression match<testfiles/multi_results.zeus:23:12> '[u8]'
+                    VariableAccess e<testfiles/multi_results.zeus:23:18> 'DBError'
+                    EnumValue DBError::ERR_1<testfiles/multi_results.zeus:24:7> 'DBError'
+                        BlockNode <testfiles/multi_results.zeus:24:22>
+                            StringConstant "Err 1"<testfiles/multi_results.zeus:24:25> '[u8]'
+                    EnumValue DBError::ERR_2<testfiles/multi_results.zeus:25:7> 'DBError'
+                        BlockNode <testfiles/multi_results.zeus:25:22>
+                            StringConstant "Err 2"<testfiles/multi_results.zeus:25:25> '[u8]'
+    FunctionDefinition print_opt<testfiles/multi_results.zeus:29:4> 'fn(Result<u8, DBError>):void'
+        FnArg param<testfiles/multi_results.zeus:29:14> 'Result<u8, DBError>'
+        BlockNode <testfiles/multi_results.zeus:29:47>
+            MatchExpression match<testfiles/multi_results.zeus:30:5> 'void'
+                VariableAccess param<testfiles/multi_results.zeus:30:11> 'Result<u8, DBError>'
+                DestructureTuple Result::Result<testfiles/multi_results.zeus:31:17> 'Result<u8, DBError>'
+                    MemberName s<testfiles/multi_results.zeus:31:24>
+                    BlockNode <testfiles/multi_results.zeus:31:27>
+                        FnCall println<testfiles/multi_results.zeus:31:30> 'void'
+                            FnArg temp0<testfiles/multi_results.zeus:31:38>
+                                InterpolatedString temp0<testfiles/multi_results.zeus:31:38> 'string'
+                                    VariableAccess temp0<testfiles/multi_results.zeus:31:38> 'string'
+                                    VariableDeclaration temp0<testfiles/multi_results.zeus:31:38> 'string'
+                                    MethodCall append<testfiles/multi_results.zeus:31:38> 'void'
+                                        instance temp0<testfiles/multi_results.zeus:31:38>
+                                            ReferneceAccess temp0<testfiles/multi_results.zeus:31:38> '&string'
+                                                VariableAccess temp0<testfiles/multi_results.zeus:31:38> 'string'
+                                        FnArg "Result(<testfiles/multi_results.zeus:31:38>
+                                            StringConstant "Result(<testfiles/multi_results.zeus:31:38> '[u8]'
+                                    DeferStatement "Result(<testfiles/multi_results.zeus:31:38>
+                                        MethodCall destroy<testfiles/multi_results.zeus:31:38> 'void'
+                                            instance temp0<testfiles/multi_results.zeus:31:38>
+                                                ReferneceAccess temp0<testfiles/multi_results.zeus:31:38> '&string'
+                                                    VariableAccess temp0<testfiles/multi_results.zeus:31:38> 'string'
+                                    MethodCall append<testfiles/multi_results.zeus:31:38> 'void'
+                                        instance temp0<testfiles/multi_results.zeus:31:38>
+                                            ReferneceAccess temp0<testfiles/multi_results.zeus:31:38> '&string'
+                                                VariableAccess temp0<testfiles/multi_results.zeus:31:38> 'string'
+                                        FnArg s<testfiles/multi_results.zeus:31:48>
+                                            VariableAccess s<testfiles/multi_results.zeus:31:48> 'u8'
+                                    MethodCall append<testfiles/multi_results.zeus:31:38> 'void'
+                                        instance temp0<testfiles/multi_results.zeus:31:38>
+                                            ReferneceAccess temp0<testfiles/multi_results.zeus:31:38> '&string'
+                                                VariableAccess temp0<testfiles/multi_results.zeus:31:38> 'string'
+                                        FnArg )"<testfiles/multi_results.zeus:31:50>
+                                            StringConstant )"<testfiles/multi_results.zeus:31:50> '[u8]'
+                DestructureTuple Error::Result<testfiles/multi_results.zeus:32:17> 'Result<u8, DBError>'
+                    MemberName e<testfiles/multi_results.zeus:32:23>
+                    BlockNode <testfiles/multi_results.zeus:32:29>
+                        VariableDeclaration msg<testfiles/multi_results.zeus:33:17> '[u8]'
+                            FnCall error<testfiles/multi_results.zeus:33:23> '[u8]'
+                                FnArg e<testfiles/multi_results.zeus:33:29>
+                                    VariableAccess e<testfiles/multi_results.zeus:33:29> 'DBError'
+                        FnCall println<testfiles/multi_results.zeus:34:13> 'void'
+                            FnArg temp1<testfiles/multi_results.zeus:34:21>
+                                InterpolatedString temp1<testfiles/multi_results.zeus:34:21> 'string'
+                                    VariableAccess temp1<testfiles/multi_results.zeus:34:21> 'string'
+                                    VariableDeclaration temp1<testfiles/multi_results.zeus:34:21> 'string'
+                                    MethodCall append<testfiles/multi_results.zeus:34:21> 'void'
+                                        instance temp1<testfiles/multi_results.zeus:34:21>
+                                            ReferneceAccess temp1<testfiles/multi_results.zeus:34:21> '&string'
+                                                VariableAccess temp1<testfiles/multi_results.zeus:34:21> 'string'
+                                        FnArg "Error(<testfiles/multi_results.zeus:34:21>
+                                            StringConstant "Error(<testfiles/multi_results.zeus:34:21> '[u8]'
+                                    DeferStatement "Error(<testfiles/multi_results.zeus:34:21>
+                                        MethodCall destroy<testfiles/multi_results.zeus:34:21> 'void'
+                                            instance temp1<testfiles/multi_results.zeus:34:21>
+                                                ReferneceAccess temp1<testfiles/multi_results.zeus:34:21> '&string'
+                                                    VariableAccess temp1<testfiles/multi_results.zeus:34:21> 'string'
+                                    MethodCall append<testfiles/multi_results.zeus:34:21> 'void'
+                                        instance temp1<testfiles/multi_results.zeus:34:21>
+                                            ReferneceAccess temp1<testfiles/multi_results.zeus:34:21> '&string'
+                                                VariableAccess temp1<testfiles/multi_results.zeus:34:21> 'string'
+                                        FnArg msg<testfiles/multi_results.zeus:34:30>
+                                            VariableAccess msg<testfiles/multi_results.zeus:34:30> '[u8]'
+                                    MethodCall append<testfiles/multi_results.zeus:34:21> 'void'
+                                        instance temp1<testfiles/multi_results.zeus:34:21>
+                                            ReferneceAccess temp1<testfiles/multi_results.zeus:34:21> '&string'
+                                                VariableAccess temp1<testfiles/multi_results.zeus:34:21> 'string'
+                                        FnArg )"<testfiles/multi_results.zeus:34:34>
+                                            StringConstant )"<testfiles/multi_results.zeus:34:34> '[u8]'
+    FunctionDefinition print_opt<testfiles/multi_results.zeus:39:4> 'fn(Result<i32, DBError>):void'
+        FnArg param<testfiles/multi_results.zeus:39:14> 'Result<i32, DBError>'
+        BlockNode <testfiles/multi_results.zeus:39:48>
+            MatchExpression match<testfiles/multi_results.zeus:40:5> 'void'
+                VariableAccess param<testfiles/multi_results.zeus:40:11> 'Result<i32, DBError>'
+                DestructureTuple Result::Result<testfiles/multi_results.zeus:41:17> 'Result<i32, DBError>'
+                    MemberName s<testfiles/multi_results.zeus:41:24>
+                    BlockNode <testfiles/multi_results.zeus:41:27>
+                        FnCall println<testfiles/multi_results.zeus:41:30> 'void'
+                            FnArg temp2<testfiles/multi_results.zeus:41:38>
+                                InterpolatedString temp2<testfiles/multi_results.zeus:41:38> 'string'
+                                    VariableAccess temp2<testfiles/multi_results.zeus:41:38> 'string'
+                                    VariableDeclaration temp2<testfiles/multi_results.zeus:41:38> 'string'
+                                    MethodCall append<testfiles/multi_results.zeus:41:38> 'void'
+                                        instance temp2<testfiles/multi_results.zeus:41:38>
+                                            ReferneceAccess temp2<testfiles/multi_results.zeus:41:38> '&string'
+                                                VariableAccess temp2<testfiles/multi_results.zeus:41:38> 'string'
+                                        FnArg "Result(<testfiles/multi_results.zeus:41:38>
+                                            StringConstant "Result(<testfiles/multi_results.zeus:41:38> '[u8]'
+                                    DeferStatement "Result(<testfiles/multi_results.zeus:41:38>
+                                        MethodCall destroy<testfiles/multi_results.zeus:41:38> 'void'
+                                            instance temp2<testfiles/multi_results.zeus:41:38>
+                                                ReferneceAccess temp2<testfiles/multi_results.zeus:41:38> '&string'
+                                                    VariableAccess temp2<testfiles/multi_results.zeus:41:38> 'string'
+                                    MethodCall append<testfiles/multi_results.zeus:41:38> 'void'
+                                        instance temp2<testfiles/multi_results.zeus:41:38>
+                                            ReferneceAccess temp2<testfiles/multi_results.zeus:41:38> '&string'
+                                                VariableAccess temp2<testfiles/multi_results.zeus:41:38> 'string'
+                                        FnArg s<testfiles/multi_results.zeus:41:48>
+                                            VariableAccess s<testfiles/multi_results.zeus:41:48> 'i32'
+                                    MethodCall append<testfiles/multi_results.zeus:41:38> 'void'
+                                        instance temp2<testfiles/multi_results.zeus:41:38>
+                                            ReferneceAccess temp2<testfiles/multi_results.zeus:41:38> '&string'
+                                                VariableAccess temp2<testfiles/multi_results.zeus:41:38> 'string'
+                                        FnArg )"<testfiles/multi_results.zeus:41:50>
+                                            StringConstant )"<testfiles/multi_results.zeus:41:50> '[u8]'
+                DestructureTuple Error::Result<testfiles/multi_results.zeus:42:17> 'Result<i32, DBError>'
+                    MemberName e<testfiles/multi_results.zeus:42:23>
+                    BlockNode <testfiles/multi_results.zeus:42:29>
+                        VariableDeclaration msg<testfiles/multi_results.zeus:43:17> '[u8]'
+                            FnCall error<testfiles/multi_results.zeus:43:23> '[u8]'
+                                FnArg e<testfiles/multi_results.zeus:43:29>
+                                    VariableAccess e<testfiles/multi_results.zeus:43:29> 'DBError'
+                        FnCall println<testfiles/multi_results.zeus:44:13> 'void'
+                            FnArg temp3<testfiles/multi_results.zeus:44:21>
+                                InterpolatedString temp3<testfiles/multi_results.zeus:44:21> 'string'
+                                    VariableAccess temp3<testfiles/multi_results.zeus:44:21> 'string'
+                                    VariableDeclaration temp3<testfiles/multi_results.zeus:44:21> 'string'
+                                    MethodCall append<testfiles/multi_results.zeus:44:21> 'void'
+                                        instance temp3<testfiles/multi_results.zeus:44:21>
+                                            ReferneceAccess temp3<testfiles/multi_results.zeus:44:21> '&string'
+                                                VariableAccess temp3<testfiles/multi_results.zeus:44:21> 'string'
+                                        FnArg "Error(<testfiles/multi_results.zeus:44:21>
+                                            StringConstant "Error(<testfiles/multi_results.zeus:44:21> '[u8]'
+                                    DeferStatement "Error(<testfiles/multi_results.zeus:44:21>
+                                        MethodCall destroy<testfiles/multi_results.zeus:44:21> 'void'
+                                            instance temp3<testfiles/multi_results.zeus:44:21>
+                                                ReferneceAccess temp3<testfiles/multi_results.zeus:44:21> '&string'
+                                                    VariableAccess temp3<testfiles/multi_results.zeus:44:21> 'string'
+                                    MethodCall append<testfiles/multi_results.zeus:44:21> 'void'
+                                        instance temp3<testfiles/multi_results.zeus:44:21>
+                                            ReferneceAccess temp3<testfiles/multi_results.zeus:44:21> '&string'
+                                                VariableAccess temp3<testfiles/multi_results.zeus:44:21> 'string'
+                                        FnArg msg<testfiles/multi_results.zeus:44:30>
+                                            VariableAccess msg<testfiles/multi_results.zeus:44:30> '[u8]'
+                                    MethodCall append<testfiles/multi_results.zeus:44:21> 'void'
+                                        instance temp3<testfiles/multi_results.zeus:44:21>
+                                            ReferneceAccess temp3<testfiles/multi_results.zeus:44:21> '&string'
+                                                VariableAccess temp3<testfiles/multi_results.zeus:44:21> 'string'
+                                        FnArg )"<testfiles/multi_results.zeus:44:34>
+                                            StringConstant )"<testfiles/multi_results.zeus:44:34> '[u8]'
+    FunctionDefinition main<testfiles/multi_results.zeus:50:4> 'fn():i32'
+        BlockNode <testfiles/multi_results.zeus:50:16>
+            VariableDeclaration no<testfiles/multi_results.zeus:51:9> 'Result<u8, DBError>'
+                FnCall get_char<testfiles/multi_results.zeus:51:14> 'Result<u8, DBError>'
+                    FnArg 12<testfiles/multi_results.zeus:51:23>
+                        NumberConstant 12<testfiles/multi_results.zeus:51:23> 'i32'
+            VariableDeclaration yes<testfiles/multi_results.zeus:52:9> 'Result<u8, DBError>'
+                FnCall get_char<testfiles/multi_results.zeus:52:15> 'Result<u8, DBError>'
+                    FnArg 9<testfiles/multi_results.zeus:52:24>
+                        NumberConstant 9<testfiles/multi_results.zeus:52:24> 'i32'
+            FnCall print_opt<testfiles/multi_results.zeus:54:5> 'void'
+                FnArg no<testfiles/multi_results.zeus:54:15>
+                    VariableAccess no<testfiles/multi_results.zeus:54:15> 'Result<u8, DBError>'
+            FnCall print_opt<testfiles/multi_results.zeus:55:5> 'void'
+                FnArg yes<testfiles/multi_results.zeus:55:15>
+                    VariableAccess yes<testfiles/multi_results.zeus:55:15> 'Result<u8, DBError>'
+            FnCall print_opt<testfiles/multi_results.zeus:57:5> 'void'
+                FnArg get_int<testfiles/multi_results.zeus:57:15>
+                    FnCall get_int<testfiles/multi_results.zeus:57:15> 'Result<i32, DBError>'
+                        FnArg 99<testfiles/multi_results.zeus:57:23>
+                            NumberConstant 99<testfiles/multi_results.zeus:57:23> 'i32'
+            FnCall print_opt<testfiles/multi_results.zeus:58:5> 'void'
+                FnArg get_int<testfiles/multi_results.zeus:58:15>
+                    FnCall get_int<testfiles/multi_results.zeus:58:15> 'Result<i32, DBError>'
+                        FnArg 7<testfiles/multi_results.zeus:58:23>
+                            NumberConstant 7<testfiles/multi_results.zeus:58:23> 'i32'
+            ReturnStatement return<testfiles/multi_results.zeus:59:5> 'i32'
+                NumberConstant 0<testfiles/multi_results.zeus:59:12> 'i32'

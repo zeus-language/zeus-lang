@@ -19,4 +19,12 @@ namespace ast {
             cloneNode->setExpressionType(expressionType().value());
         return std::move(cloneNode);
     }
+
+    printer::PrintNode VariableAssignment::printNode(printer::PrintNode &parentNode) {
+        auto assignNode = parentNode.print("VariableAssignment", expressionToken().lexical(),
+                                           expressionToken().source_location, expressionType());
+
+        m_expression->printNode(assignNode);
+        return assignNode;
+    }
 } // ast

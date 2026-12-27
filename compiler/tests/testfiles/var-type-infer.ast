@@ -1,0 +1,156 @@
+Module var-type-infer.zeus::
+    StructDeclaration Test<testfiles/var-type-infer.zeus:2:8> 'Test'
+        FieldDeclaration a<testfiles/var-type-infer.zeus:3:5>
+        FieldDeclaration b<testfiles/var-type-infer.zeus:4:5>
+    VariableDeclaration global_var<testfiles/var-type-infer.zeus:6:5> 'i32'
+        NumberConstant 42<testfiles/var-type-infer.zeus:6:18> 'i32'
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition create_test<testfiles/var-type-infer.zeus:8:4> 'fn():Test'
+        BlockNode <testfiles/var-type-infer.zeus:8:25>
+            VariableDeclaration x<testfiles/var-type-infer.zeus:9:9> 'i32'
+                NumberConstant 5<testfiles/var-type-infer.zeus:9:13> 'i32'
+            VariableDeclaration y<testfiles/var-type-infer.zeus:10:9> 'float'
+                NumberConstant 3.14f<testfiles/var-type-infer.zeus:10:13> 'float'
+            ReturnStatement return<testfiles/var-type-infer.zeus:11:5> 'Test'
+                StructInitialization Test<testfiles/var-type-infer.zeus:11:12> 'Test'
+                    FieldInitialization a<testfiles/var-type-infer.zeus:11:19>
+                        VariableAccess x<testfiles/var-type-infer.zeus:11:22> 'i32'
+                    FieldInitialization b<testfiles/var-type-infer.zeus:11:25>
+                        VariableAccess y<testfiles/var-type-infer.zeus:11:28> 'float'
+    FunctionDefinition main<testfiles/var-type-infer.zeus:14:4> 'fn():i32'
+        BlockNode <testfiles/var-type-infer.zeus:14:16>
+            VariableDeclaration x<testfiles/var-type-infer.zeus:15:9> 'i32'
+                NumberConstant 5<testfiles/var-type-infer.zeus:15:13> 'i32'
+            VariableDeclaration y<testfiles/var-type-infer.zeus:16:9> 'float'
+                NumberConstant 3.14f<testfiles/var-type-infer.zeus:16:13> 'float'
+            VariableDeclaration z<testfiles/var-type-infer.zeus:17:9> '[u8]'
+                StringConstant "hello"<testfiles/var-type-infer.zeus:17:13> '[u8]'
+            VariableDeclaration t<testfiles/var-type-infer.zeus:19:9> 'Test'
+                StructInitialization Test<testfiles/var-type-infer.zeus:19:13> 'Test'
+                    FieldInitialization a<testfiles/var-type-infer.zeus:19:20>
+                        VariableAccess x<testfiles/var-type-infer.zeus:19:23> 'i32'
+                    FieldInitialization b<testfiles/var-type-infer.zeus:19:26>
+                        VariableAccess y<testfiles/var-type-infer.zeus:19:29> 'float'
+            VariableDeclaration t2<testfiles/var-type-infer.zeus:20:9> 'Test'
+                FnCall create_test<testfiles/var-type-infer.zeus:20:14> 'Test'
+            FnCall println<testfiles/var-type-infer.zeus:22:5> 'void'
+                FnArg temp0<testfiles/var-type-infer.zeus:22:13>
+                    InterpolatedString temp0<testfiles/var-type-infer.zeus:22:13> 'string'
+                        VariableAccess temp0<testfiles/var-type-infer.zeus:22:13> 'string'
+                        VariableDeclaration temp0<testfiles/var-type-infer.zeus:22:13> 'string'
+                        MethodCall append<testfiles/var-type-infer.zeus:22:13> 'void'
+                            instance temp0<testfiles/var-type-infer.zeus:22:13>
+                                ReferneceAccess temp0<testfiles/var-type-infer.zeus:22:13> '&string'
+                                    VariableAccess temp0<testfiles/var-type-infer.zeus:22:13> 'string'
+                            FnArg "x: <testfiles/var-type-infer.zeus:22:13>
+                                StringConstant "x: <testfiles/var-type-infer.zeus:22:13> '[u8]'
+                        DeferStatement "x: <testfiles/var-type-infer.zeus:22:13>
+                            MethodCall destroy<testfiles/var-type-infer.zeus:22:13> 'void'
+                                instance temp0<testfiles/var-type-infer.zeus:22:13>
+                                    ReferneceAccess temp0<testfiles/var-type-infer.zeus:22:13> '&string'
+                                        VariableAccess temp0<testfiles/var-type-infer.zeus:22:13> 'string'
+                        MethodCall append<testfiles/var-type-infer.zeus:22:13> 'void'
+                            instance temp0<testfiles/var-type-infer.zeus:22:13>
+                                ReferneceAccess temp0<testfiles/var-type-infer.zeus:22:13> '&string'
+                                    VariableAccess temp0<testfiles/var-type-infer.zeus:22:13> 'string'
+                            FnArg x<testfiles/var-type-infer.zeus:22:19>
+                                VariableAccess x<testfiles/var-type-infer.zeus:22:19> 'i32'
+                        MethodCall append<testfiles/var-type-infer.zeus:22:13> 'void'
+                            instance temp0<testfiles/var-type-infer.zeus:22:13>
+                                ReferneceAccess temp0<testfiles/var-type-infer.zeus:22:13> '&string'
+                                    VariableAccess temp0<testfiles/var-type-infer.zeus:22:13> 'string'
+                            FnArg "<testfiles/var-type-infer.zeus:22:21>
+                                StringConstant "<testfiles/var-type-infer.zeus:22:21> '[u8]'
+            FnCall println<testfiles/var-type-infer.zeus:23:5> 'void'
+                FnArg temp1<testfiles/var-type-infer.zeus:23:13>
+                    InterpolatedString temp1<testfiles/var-type-infer.zeus:23:13> 'string'
+                        VariableAccess temp1<testfiles/var-type-infer.zeus:23:13> 'string'
+                        VariableDeclaration temp1<testfiles/var-type-infer.zeus:23:13> 'string'
+                        MethodCall append<testfiles/var-type-infer.zeus:23:13> 'void'
+                            instance temp1<testfiles/var-type-infer.zeus:23:13>
+                                ReferneceAccess temp1<testfiles/var-type-infer.zeus:23:13> '&string'
+                                    VariableAccess temp1<testfiles/var-type-infer.zeus:23:13> 'string'
+                            FnArg "y: <testfiles/var-type-infer.zeus:23:13>
+                                StringConstant "y: <testfiles/var-type-infer.zeus:23:13> '[u8]'
+                        DeferStatement "y: <testfiles/var-type-infer.zeus:23:13>
+                            MethodCall destroy<testfiles/var-type-infer.zeus:23:13> 'void'
+                                instance temp1<testfiles/var-type-infer.zeus:23:13>
+                                    ReferneceAccess temp1<testfiles/var-type-infer.zeus:23:13> '&string'
+                                        VariableAccess temp1<testfiles/var-type-infer.zeus:23:13> 'string'
+                        MethodCall append<testfiles/var-type-infer.zeus:23:13> 'void'
+                            instance temp1<testfiles/var-type-infer.zeus:23:13>
+                                ReferneceAccess temp1<testfiles/var-type-infer.zeus:23:13> '&string'
+                                    VariableAccess temp1<testfiles/var-type-infer.zeus:23:13> 'string'
+                            FnArg y<testfiles/var-type-infer.zeus:23:19>
+                                VariableAccess y<testfiles/var-type-infer.zeus:23:19> 'float'
+                        MethodCall append<testfiles/var-type-infer.zeus:23:13> 'void'
+                            instance temp1<testfiles/var-type-infer.zeus:23:13>
+                                ReferneceAccess temp1<testfiles/var-type-infer.zeus:23:13> '&string'
+                                    VariableAccess temp1<testfiles/var-type-infer.zeus:23:13> 'string'
+                            FnArg "<testfiles/var-type-infer.zeus:23:21>
+                                StringConstant "<testfiles/var-type-infer.zeus:23:21> '[u8]'
+            FnCall println<testfiles/var-type-infer.zeus:24:5> 'void'
+                FnArg temp2<testfiles/var-type-infer.zeus:24:13>
+                    InterpolatedString temp2<testfiles/var-type-infer.zeus:24:13> 'string'
+                        VariableAccess temp2<testfiles/var-type-infer.zeus:24:13> 'string'
+                        VariableDeclaration temp2<testfiles/var-type-infer.zeus:24:13> 'string'
+                        MethodCall append<testfiles/var-type-infer.zeus:24:13> 'void'
+                            instance temp2<testfiles/var-type-infer.zeus:24:13>
+                                ReferneceAccess temp2<testfiles/var-type-infer.zeus:24:13> '&string'
+                                    VariableAccess temp2<testfiles/var-type-infer.zeus:24:13> 'string'
+                            FnArg "z: <testfiles/var-type-infer.zeus:24:13>
+                                StringConstant "z: <testfiles/var-type-infer.zeus:24:13> '[u8]'
+                        DeferStatement "z: <testfiles/var-type-infer.zeus:24:13>
+                            MethodCall destroy<testfiles/var-type-infer.zeus:24:13> 'void'
+                                instance temp2<testfiles/var-type-infer.zeus:24:13>
+                                    ReferneceAccess temp2<testfiles/var-type-infer.zeus:24:13> '&string'
+                                        VariableAccess temp2<testfiles/var-type-infer.zeus:24:13> 'string'
+                        MethodCall append<testfiles/var-type-infer.zeus:24:13> 'void'
+                            instance temp2<testfiles/var-type-infer.zeus:24:13>
+                                ReferneceAccess temp2<testfiles/var-type-infer.zeus:24:13> '&string'
+                                    VariableAccess temp2<testfiles/var-type-infer.zeus:24:13> 'string'
+                            FnArg z<testfiles/var-type-infer.zeus:24:19>
+                                VariableAccess z<testfiles/var-type-infer.zeus:24:19> '[u8]'
+                        MethodCall append<testfiles/var-type-infer.zeus:24:13> 'void'
+                            instance temp2<testfiles/var-type-infer.zeus:24:13>
+                                ReferneceAccess temp2<testfiles/var-type-infer.zeus:24:13> '&string'
+                                    VariableAccess temp2<testfiles/var-type-infer.zeus:24:13> 'string'
+                            FnArg "<testfiles/var-type-infer.zeus:24:21>
+                                StringConstant "<testfiles/var-type-infer.zeus:24:21> '[u8]'
+            VariableDeclaration sum<testfiles/var-type-infer.zeus:25:9> 'i32'
+                BinaryExpression +<testfiles/var-type-infer.zeus:25:17> 'i32'
+                    VariableAccess x<testfiles/var-type-infer.zeus:25:15> 'i32'
+                    NumberConstant 10<testfiles/var-type-infer.zeus:25:19> 'i32'
+            VariableDeclaration printmsg<testfiles/var-type-infer.zeus:26:9> 'string'
+                InterpolatedString temp3<testfiles/var-type-infer.zeus:26:20> 'string'
+                    VariableAccess temp3<testfiles/var-type-infer.zeus:26:20> 'string'
+                    VariableDeclaration temp3<testfiles/var-type-infer.zeus:26:20> 'string'
+                    MethodCall append<testfiles/var-type-infer.zeus:26:20> 'void'
+                        instance temp3<testfiles/var-type-infer.zeus:26:20>
+                            ReferneceAccess temp3<testfiles/var-type-infer.zeus:26:20> '&string'
+                                VariableAccess temp3<testfiles/var-type-infer.zeus:26:20> 'string'
+                        FnArg "x + 10: <testfiles/var-type-infer.zeus:26:20>
+                            StringConstant "x + 10: <testfiles/var-type-infer.zeus:26:20> '[u8]'
+                    DeferStatement "x + 10: <testfiles/var-type-infer.zeus:26:20>
+                        MethodCall destroy<testfiles/var-type-infer.zeus:26:20> 'void'
+                            instance temp3<testfiles/var-type-infer.zeus:26:20>
+                                ReferneceAccess temp3<testfiles/var-type-infer.zeus:26:20> '&string'
+                                    VariableAccess temp3<testfiles/var-type-infer.zeus:26:20> 'string'
+                    MethodCall append<testfiles/var-type-infer.zeus:26:20> 'void'
+                        instance temp3<testfiles/var-type-infer.zeus:26:20>
+                            ReferneceAccess temp3<testfiles/var-type-infer.zeus:26:20> '&string'
+                                VariableAccess temp3<testfiles/var-type-infer.zeus:26:20> 'string'
+                        FnArg sum<testfiles/var-type-infer.zeus:26:31>
+                            VariableAccess sum<testfiles/var-type-infer.zeus:26:31> 'i32'
+                    MethodCall append<testfiles/var-type-infer.zeus:26:20> 'void'
+                        instance temp3<testfiles/var-type-infer.zeus:26:20>
+                            ReferneceAccess temp3<testfiles/var-type-infer.zeus:26:20> '&string'
+                                VariableAccess temp3<testfiles/var-type-infer.zeus:26:20> 'string'
+                        FnArg "<testfiles/var-type-infer.zeus:26:35>
+                            StringConstant "<testfiles/var-type-infer.zeus:26:35> '[u8]'
+            FnCall println<testfiles/var-type-infer.zeus:27:5> 'void'
+                FnArg printmsg<testfiles/var-type-infer.zeus:27:13>
+                    VariableAccess printmsg<testfiles/var-type-infer.zeus:27:13> 'string'
+            ReturnStatement return<testfiles/var-type-infer.zeus:28:5> 'i32'
+                NumberConstant 0<testfiles/var-type-infer.zeus:28:12> 'i32'

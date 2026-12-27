@@ -166,7 +166,7 @@ namespace ast {
         explicit VariableDeclaration(Token name, std::optional<std::shared_ptr<RawType> > type, bool constant,
                                      std::optional<std::shared_ptr<ASTNode> > initialValue);
 
-        ~VariableDeclaration() override = default;
+        ~VariableDeclaration() override;
 
         [[nodiscard]] std::optional<ASTNode *> initialValue() const;
 
@@ -175,7 +175,7 @@ namespace ast {
         [[nodiscard]] bool constant() const override;
 
 
-        VariableDeclaration(VariableDeclaration &&) = default;
+        VariableDeclaration(VariableDeclaration &&) noexcept;
 
         VariableDeclaration(const VariableDeclaration &) = delete;
 
@@ -183,12 +183,7 @@ namespace ast {
 
         VariableDeclaration &operator=(const VariableDeclaration &) = delete;
 
-        [[nodiscard]] std::optional<ASTNode *> getNodeByToken(const Token &token) const override {
-            if (m_initialValue.has_value()) {
-                return m_initialValue.value()->getNodeByToken(token);
-            }
-            return std::nullopt;
-        }
+        [[nodiscard]] std::optional<ASTNode *> getNodeByToken(const Token &token) const override;
 
         std::shared_ptr<ASTNode> clone() override;
 
@@ -196,11 +191,8 @@ namespace ast {
 
         void makeNonGeneric(std::shared_ptr<types::Scope> &scope,
                             const std::shared_ptr<types::VariableType> &sourceParam,
-                            const std::shared_ptr<types::VariableType> &genericParam) override {
-            ASTNode::makeNonGeneric(scope, sourceParam, genericParam);
-            if (m_initialValue.has_value()) {
-                m_initialValue.value()->makeNonGeneric(scope, sourceParam, genericParam);
-            }
-        }
+                            const std::shared_ptr<types::VariableType> &genericParam) override;
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override;
     };
 } // ast

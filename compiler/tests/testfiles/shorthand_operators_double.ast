@@ -1,0 +1,133 @@
+Module shorthand_operators_double.zeus::
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition main<testfiles/shorthand_operators_double.zeus:1:4> 'fn():i32'
+        BlockNode <testfiles/shorthand_operators_double.zeus:1:17>
+            VariableDeclaration i<testfiles/shorthand_operators_double.zeus:2:13> 'double'
+                NumberConstant 1.0<testfiles/shorthand_operators_double.zeus:2:17> 'double'
+            BinaryAssignment i<testfiles/shorthand_operators_double.zeus:3:5> 'double'
+                VariableAccess i<testfiles/shorthand_operators_double.zeus:3:5> 'double'
+                NumberConstant 4.0<testfiles/shorthand_operators_double.zeus:3:8> 'double'
+            FnCall println<testfiles/shorthand_operators_double.zeus:4:5> 'void'
+                FnArg temp0<testfiles/shorthand_operators_double.zeus:4:13>
+                    InterpolatedString temp0<testfiles/shorthand_operators_double.zeus:4:13> 'string'
+                        VariableAccess temp0<testfiles/shorthand_operators_double.zeus:4:13> 'string'
+                        VariableDeclaration temp0<testfiles/shorthand_operators_double.zeus:4:13> 'string'
+                        MethodCall append<testfiles/shorthand_operators_double.zeus:4:13> 'void'
+                            instance temp0<testfiles/shorthand_operators_double.zeus:4:13>
+                                ReferneceAccess temp0<testfiles/shorthand_operators_double.zeus:4:13> '&string'
+                                    VariableAccess temp0<testfiles/shorthand_operators_double.zeus:4:13> 'string'
+                            FnArg "i+= <testfiles/shorthand_operators_double.zeus:4:13>
+                                StringConstant "i+= <testfiles/shorthand_operators_double.zeus:4:13> '[u8]'
+                        DeferStatement "i+= <testfiles/shorthand_operators_double.zeus:4:13>
+                            MethodCall destroy<testfiles/shorthand_operators_double.zeus:4:13> 'void'
+                                instance temp0<testfiles/shorthand_operators_double.zeus:4:13>
+                                    ReferneceAccess temp0<testfiles/shorthand_operators_double.zeus:4:13> '&string'
+                                        VariableAccess temp0<testfiles/shorthand_operators_double.zeus:4:13> 'string'
+                        MethodCall append<testfiles/shorthand_operators_double.zeus:4:13> 'void'
+                            instance temp0<testfiles/shorthand_operators_double.zeus:4:13>
+                                ReferneceAccess temp0<testfiles/shorthand_operators_double.zeus:4:13> '&string'
+                                    VariableAccess temp0<testfiles/shorthand_operators_double.zeus:4:13> 'string'
+                            FnArg i<testfiles/shorthand_operators_double.zeus:4:20>
+                                VariableAccess i<testfiles/shorthand_operators_double.zeus:4:20> 'double'
+                        MethodCall append<testfiles/shorthand_operators_double.zeus:4:13> 'void'
+                            instance temp0<testfiles/shorthand_operators_double.zeus:4:13>
+                                ReferneceAccess temp0<testfiles/shorthand_operators_double.zeus:4:13> '&string'
+                                    VariableAccess temp0<testfiles/shorthand_operators_double.zeus:4:13> 'string'
+                            FnArg "<testfiles/shorthand_operators_double.zeus:4:22>
+                                StringConstant "<testfiles/shorthand_operators_double.zeus:4:22> '[u8]'
+            BinaryAssignment i<testfiles/shorthand_operators_double.zeus:5:5> 'double'
+                VariableAccess i<testfiles/shorthand_operators_double.zeus:5:5> 'double'
+                NumberConstant 2.0<testfiles/shorthand_operators_double.zeus:5:8> 'double'
+            FnCall println<testfiles/shorthand_operators_double.zeus:6:5> 'void'
+                FnArg temp1<testfiles/shorthand_operators_double.zeus:6:13>
+                    InterpolatedString temp1<testfiles/shorthand_operators_double.zeus:6:13> 'string'
+                        VariableAccess temp1<testfiles/shorthand_operators_double.zeus:6:13> 'string'
+                        VariableDeclaration temp1<testfiles/shorthand_operators_double.zeus:6:13> 'string'
+                        MethodCall append<testfiles/shorthand_operators_double.zeus:6:13> 'void'
+                            instance temp1<testfiles/shorthand_operators_double.zeus:6:13>
+                                ReferneceAccess temp1<testfiles/shorthand_operators_double.zeus:6:13> '&string'
+                                    VariableAccess temp1<testfiles/shorthand_operators_double.zeus:6:13> 'string'
+                            FnArg "i-= <testfiles/shorthand_operators_double.zeus:6:13>
+                                StringConstant "i-= <testfiles/shorthand_operators_double.zeus:6:13> '[u8]'
+                        DeferStatement "i-= <testfiles/shorthand_operators_double.zeus:6:13>
+                            MethodCall destroy<testfiles/shorthand_operators_double.zeus:6:13> 'void'
+                                instance temp1<testfiles/shorthand_operators_double.zeus:6:13>
+                                    ReferneceAccess temp1<testfiles/shorthand_operators_double.zeus:6:13> '&string'
+                                        VariableAccess temp1<testfiles/shorthand_operators_double.zeus:6:13> 'string'
+                        MethodCall append<testfiles/shorthand_operators_double.zeus:6:13> 'void'
+                            instance temp1<testfiles/shorthand_operators_double.zeus:6:13>
+                                ReferneceAccess temp1<testfiles/shorthand_operators_double.zeus:6:13> '&string'
+                                    VariableAccess temp1<testfiles/shorthand_operators_double.zeus:6:13> 'string'
+                            FnArg i<testfiles/shorthand_operators_double.zeus:6:20>
+                                VariableAccess i<testfiles/shorthand_operators_double.zeus:6:20> 'double'
+                        MethodCall append<testfiles/shorthand_operators_double.zeus:6:13> 'void'
+                            instance temp1<testfiles/shorthand_operators_double.zeus:6:13>
+                                ReferneceAccess temp1<testfiles/shorthand_operators_double.zeus:6:13> '&string'
+                                    VariableAccess temp1<testfiles/shorthand_operators_double.zeus:6:13> 'string'
+                            FnArg "<testfiles/shorthand_operators_double.zeus:6:22>
+                                StringConstant "<testfiles/shorthand_operators_double.zeus:6:22> '[u8]'
+            BinaryAssignment i<testfiles/shorthand_operators_double.zeus:7:5> 'double'
+                VariableAccess i<testfiles/shorthand_operators_double.zeus:7:5> 'double'
+                NumberConstant 4.0<testfiles/shorthand_operators_double.zeus:7:8> 'double'
+            FnCall println<testfiles/shorthand_operators_double.zeus:8:5> 'void'
+                FnArg temp2<testfiles/shorthand_operators_double.zeus:8:13>
+                    InterpolatedString temp2<testfiles/shorthand_operators_double.zeus:8:13> 'string'
+                        VariableAccess temp2<testfiles/shorthand_operators_double.zeus:8:13> 'string'
+                        VariableDeclaration temp2<testfiles/shorthand_operators_double.zeus:8:13> 'string'
+                        MethodCall append<testfiles/shorthand_operators_double.zeus:8:13> 'void'
+                            instance temp2<testfiles/shorthand_operators_double.zeus:8:13>
+                                ReferneceAccess temp2<testfiles/shorthand_operators_double.zeus:8:13> '&string'
+                                    VariableAccess temp2<testfiles/shorthand_operators_double.zeus:8:13> 'string'
+                            FnArg "i*= <testfiles/shorthand_operators_double.zeus:8:13>
+                                StringConstant "i*= <testfiles/shorthand_operators_double.zeus:8:13> '[u8]'
+                        DeferStatement "i*= <testfiles/shorthand_operators_double.zeus:8:13>
+                            MethodCall destroy<testfiles/shorthand_operators_double.zeus:8:13> 'void'
+                                instance temp2<testfiles/shorthand_operators_double.zeus:8:13>
+                                    ReferneceAccess temp2<testfiles/shorthand_operators_double.zeus:8:13> '&string'
+                                        VariableAccess temp2<testfiles/shorthand_operators_double.zeus:8:13> 'string'
+                        MethodCall append<testfiles/shorthand_operators_double.zeus:8:13> 'void'
+                            instance temp2<testfiles/shorthand_operators_double.zeus:8:13>
+                                ReferneceAccess temp2<testfiles/shorthand_operators_double.zeus:8:13> '&string'
+                                    VariableAccess temp2<testfiles/shorthand_operators_double.zeus:8:13> 'string'
+                            FnArg i<testfiles/shorthand_operators_double.zeus:8:20>
+                                VariableAccess i<testfiles/shorthand_operators_double.zeus:8:20> 'double'
+                        MethodCall append<testfiles/shorthand_operators_double.zeus:8:13> 'void'
+                            instance temp2<testfiles/shorthand_operators_double.zeus:8:13>
+                                ReferneceAccess temp2<testfiles/shorthand_operators_double.zeus:8:13> '&string'
+                                    VariableAccess temp2<testfiles/shorthand_operators_double.zeus:8:13> 'string'
+                            FnArg "<testfiles/shorthand_operators_double.zeus:8:22>
+                                StringConstant "<testfiles/shorthand_operators_double.zeus:8:22> '[u8]'
+            BinaryAssignment i<testfiles/shorthand_operators_double.zeus:9:5> 'double'
+                VariableAccess i<testfiles/shorthand_operators_double.zeus:9:5> 'double'
+                NumberConstant 2.0<testfiles/shorthand_operators_double.zeus:9:8> 'double'
+            FnCall println<testfiles/shorthand_operators_double.zeus:10:5> 'void'
+                FnArg temp3<testfiles/shorthand_operators_double.zeus:10:13>
+                    InterpolatedString temp3<testfiles/shorthand_operators_double.zeus:10:13> 'string'
+                        VariableAccess temp3<testfiles/shorthand_operators_double.zeus:10:13> 'string'
+                        VariableDeclaration temp3<testfiles/shorthand_operators_double.zeus:10:13> 'string'
+                        MethodCall append<testfiles/shorthand_operators_double.zeus:10:13> 'void'
+                            instance temp3<testfiles/shorthand_operators_double.zeus:10:13>
+                                ReferneceAccess temp3<testfiles/shorthand_operators_double.zeus:10:13> '&string'
+                                    VariableAccess temp3<testfiles/shorthand_operators_double.zeus:10:13> 'string'
+                            FnArg "i/= <testfiles/shorthand_operators_double.zeus:10:13>
+                                StringConstant "i/= <testfiles/shorthand_operators_double.zeus:10:13> '[u8]'
+                        DeferStatement "i/= <testfiles/shorthand_operators_double.zeus:10:13>
+                            MethodCall destroy<testfiles/shorthand_operators_double.zeus:10:13> 'void'
+                                instance temp3<testfiles/shorthand_operators_double.zeus:10:13>
+                                    ReferneceAccess temp3<testfiles/shorthand_operators_double.zeus:10:13> '&string'
+                                        VariableAccess temp3<testfiles/shorthand_operators_double.zeus:10:13> 'string'
+                        MethodCall append<testfiles/shorthand_operators_double.zeus:10:13> 'void'
+                            instance temp3<testfiles/shorthand_operators_double.zeus:10:13>
+                                ReferneceAccess temp3<testfiles/shorthand_operators_double.zeus:10:13> '&string'
+                                    VariableAccess temp3<testfiles/shorthand_operators_double.zeus:10:13> 'string'
+                            FnArg i<testfiles/shorthand_operators_double.zeus:10:20>
+                                VariableAccess i<testfiles/shorthand_operators_double.zeus:10:20> 'double'
+                        MethodCall append<testfiles/shorthand_operators_double.zeus:10:13> 'void'
+                            instance temp3<testfiles/shorthand_operators_double.zeus:10:13>
+                                ReferneceAccess temp3<testfiles/shorthand_operators_double.zeus:10:13> '&string'
+                                    VariableAccess temp3<testfiles/shorthand_operators_double.zeus:10:13> 'string'
+                            FnArg "<testfiles/shorthand_operators_double.zeus:10:22>
+                                StringConstant "<testfiles/shorthand_operators_double.zeus:10:22> '[u8]'
+            ReturnStatement return<testfiles/shorthand_operators_double.zeus:11:5> 'i32'
+                NumberConstant 0<testfiles/shorthand_operators_double.zeus:11:12> 'i32'

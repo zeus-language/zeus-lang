@@ -1,0 +1,18 @@
+Module externannotation.zeus::
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    ExternFunctionDefinition sqrtx<testfiles/externannotation.zeus:4:11> 'fn(float):float'
+        FnArg x<testfiles/externannotation.zeus:4:17> 'float'
+    FunctionDefinition main<testfiles/externannotation.zeus:6:4> 'fn():i32'
+        BlockNode <testfiles/externannotation.zeus:6:17>
+            VariableDeclaration x<testfiles/externannotation.zeus:7:9> 'float'
+                NumberConstant 16.0f<testfiles/externannotation.zeus:7:20> 'float'
+            VariableDeclaration y<testfiles/externannotation.zeus:8:9> 'float'
+                FnCall sqrtx<testfiles/externannotation.zeus:8:20> 'float'
+                    FnArg x<testfiles/externannotation.zeus:8:26>
+                        VariableAccess x<testfiles/externannotation.zeus:8:26> 'float'
+            FnCall println<testfiles/externannotation.zeus:9:5> 'void'
+                FnArg y<testfiles/externannotation.zeus:9:13>
+                    VariableAccess y<testfiles/externannotation.zeus:9:13> 'float'
+            ReturnStatement return<testfiles/externannotation.zeus:10:5> 'i32'
+                NumberConstant 0<testfiles/externannotation.zeus:10:12> 'i32'

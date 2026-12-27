@@ -1,0 +1,115 @@
+Module structtest.zeus::
+    StructDeclaration Vec2<testfiles/structtest.zeus:2:8> 'Vec2'
+        FieldDeclaration x<testfiles/structtest.zeus:3:9>
+        FieldDeclaration y<testfiles/structtest.zeus:4:9>
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition add<testfiles/structtest.zeus:7:4> 'fn(Vec2,Vec2):Vec2'
+        FnArg a<testfiles/structtest.zeus:7:8> 'Vec2'
+        FnArg b<testfiles/structtest.zeus:7:17> 'Vec2'
+        BlockNode <testfiles/structtest.zeus:7:33>
+            FnCall println<testfiles/structtest.zeus:8:5> 'void'
+                FnArg x<testfiles/structtest.zeus:8:15>
+                    FieldAccess x<testfiles/structtest.zeus:8:15> 'float'
+                        VariableAccess a<testfiles/structtest.zeus:8:13> 'Vec2'
+            FnCall println<testfiles/structtest.zeus:9:5> 'void'
+                FnArg y<testfiles/structtest.zeus:9:15>
+                    FieldAccess y<testfiles/structtest.zeus:9:15> 'float'
+                        VariableAccess a<testfiles/structtest.zeus:9:13> 'Vec2'
+            ReturnStatement return<testfiles/structtest.zeus:10:5> 'Vec2'
+                StructInitialization Vec2<testfiles/structtest.zeus:10:12> 'Vec2'
+                    FieldInitialization x<testfiles/structtest.zeus:10:19>
+                        BinaryExpression +<testfiles/structtest.zeus:10:26> 'float'
+                            FieldAccess x<testfiles/structtest.zeus:10:24> 'float'
+                                VariableAccess a<testfiles/structtest.zeus:10:22> 'Vec2'
+                            FieldAccess x<testfiles/structtest.zeus:10:30> 'float'
+                                VariableAccess b<testfiles/structtest.zeus:10:28> 'Vec2'
+                    FieldInitialization y<testfiles/structtest.zeus:10:33>
+                        BinaryExpression +<testfiles/structtest.zeus:10:40> 'float'
+                            FieldAccess y<testfiles/structtest.zeus:10:38> 'float'
+                                VariableAccess a<testfiles/structtest.zeus:10:36> 'Vec2'
+                            FieldAccess y<testfiles/structtest.zeus:10:44> 'float'
+                                VariableAccess b<testfiles/structtest.zeus:10:42> 'Vec2'
+    FunctionDefinition main<testfiles/structtest.zeus:12:4> 'fn():i32'
+        BlockNode <testfiles/structtest.zeus:12:17>
+            VariableDeclaration v1<testfiles/structtest.zeus:13:9> 'Vec2'
+                StructInitialization Vec2<testfiles/structtest.zeus:13:20> 'Vec2'
+                    FieldInitialization x<testfiles/structtest.zeus:13:27>
+                        NumberConstant 1.0f<testfiles/structtest.zeus:13:30> 'float'
+                    FieldInitialization y<testfiles/structtest.zeus:13:36>
+                        NumberConstant 2.0f<testfiles/structtest.zeus:13:39> 'float'
+            FnCall println<testfiles/structtest.zeus:14:5> 'void'
+                FnArg "----V1----"<testfiles/structtest.zeus:14:13>
+                    StringConstant "----V1----"<testfiles/structtest.zeus:14:13> '[u8]'
+            FnCall println<testfiles/structtest.zeus:15:5> 'void'
+                FnArg x<testfiles/structtest.zeus:15:16>
+                    FieldAccess x<testfiles/structtest.zeus:15:16> 'float'
+                        VariableAccess v1<testfiles/structtest.zeus:15:13> 'Vec2'
+            FnCall println<testfiles/structtest.zeus:16:5> 'void'
+                FnArg y<testfiles/structtest.zeus:16:16>
+                    FieldAccess y<testfiles/structtest.zeus:16:16> 'float'
+                        VariableAccess v1<testfiles/structtest.zeus:16:13> 'Vec2'
+            VariableDeclaration v2<testfiles/structtest.zeus:17:9> 'Vec2'
+                StructInitialization Vec2<testfiles/structtest.zeus:17:20> 'Vec2'
+                    FieldInitialization x<testfiles/structtest.zeus:17:27>
+                        NumberConstant 3.0f<testfiles/structtest.zeus:17:30> 'float'
+                    FieldInitialization y<testfiles/structtest.zeus:17:36>
+                        NumberConstant 4.0f<testfiles/structtest.zeus:17:39> 'float'
+            FnCall println<testfiles/structtest.zeus:18:5> 'void'
+                FnArg "----V2----"<testfiles/structtest.zeus:18:13>
+                    StringConstant "----V2----"<testfiles/structtest.zeus:18:13> '[u8]'
+            FnCall println<testfiles/structtest.zeus:19:5> 'void'
+                FnArg x<testfiles/structtest.zeus:19:16>
+                    FieldAccess x<testfiles/structtest.zeus:19:16> 'float'
+                        VariableAccess v2<testfiles/structtest.zeus:19:13> 'Vec2'
+            FnCall println<testfiles/structtest.zeus:20:5> 'void'
+                FnArg y<testfiles/structtest.zeus:20:16>
+                    FieldAccess y<testfiles/structtest.zeus:20:16> 'float'
+                        VariableAccess v2<testfiles/structtest.zeus:20:13> 'Vec2'
+            VariableDeclaration v3<testfiles/structtest.zeus:21:9> 'Vec2'
+                FnCall add<testfiles/structtest.zeus:21:20> 'Vec2'
+                    FnArg v1<testfiles/structtest.zeus:21:24>
+                        VariableAccess v1<testfiles/structtest.zeus:21:24> 'Vec2'
+                    FnArg v2<testfiles/structtest.zeus:21:28>
+                        VariableAccess v2<testfiles/structtest.zeus:21:28> 'Vec2'
+            FnCall println<testfiles/structtest.zeus:22:5> 'void'
+                FnArg "Result:"<testfiles/structtest.zeus:22:13>
+                    StringConstant "Result:"<testfiles/structtest.zeus:22:13> '[u8]'
+            FnCall println<testfiles/structtest.zeus:23:5> 'void'
+                FnArg x<testfiles/structtest.zeus:23:16>
+                    FieldAccess x<testfiles/structtest.zeus:23:16> 'float'
+                        VariableAccess v3<testfiles/structtest.zeus:23:13> 'Vec2'
+            FnCall println<testfiles/structtest.zeus:24:5> 'void'
+                FnArg y<testfiles/structtest.zeus:24:16>
+                    FieldAccess y<testfiles/structtest.zeus:24:16> 'float'
+                        VariableAccess v3<testfiles/structtest.zeus:24:13> 'Vec2'
+            FnCall println<testfiles/structtest.zeus:25:5> 'void'
+                FnArg "----Multiply Manually----"<testfiles/structtest.zeus:25:13>
+                    StringConstant "----Multiply Manually----"<testfiles/structtest.zeus:25:13> '[u8]'
+            VariableDeclaration mul<testfiles/structtest.zeus:26:13> 'Vec2'
+            FieldAssignment x<testfiles/structtest.zeus:27:9> 'float'
+                FieldAccess x<testfiles/structtest.zeus:27:9> 'float'
+                    VariableAccess mul<testfiles/structtest.zeus:27:5> 'Vec2'
+                BinaryExpression *<testfiles/structtest.zeus:27:18> 'float'
+                    FieldAccess x<testfiles/structtest.zeus:27:16> 'float'
+                        VariableAccess v1<testfiles/structtest.zeus:27:13> 'Vec2'
+                    FieldAccess x<testfiles/structtest.zeus:27:23> 'float'
+                        VariableAccess v2<testfiles/structtest.zeus:27:20> 'Vec2'
+            FieldAssignment y<testfiles/structtest.zeus:28:9> 'float'
+                FieldAccess y<testfiles/structtest.zeus:28:9> 'float'
+                    VariableAccess mul<testfiles/structtest.zeus:28:5> 'Vec2'
+                BinaryExpression *<testfiles/structtest.zeus:28:18> 'float'
+                    FieldAccess y<testfiles/structtest.zeus:28:16> 'float'
+                        VariableAccess v1<testfiles/structtest.zeus:28:13> 'Vec2'
+                    FieldAccess y<testfiles/structtest.zeus:28:23> 'float'
+                        VariableAccess v2<testfiles/structtest.zeus:28:20> 'Vec2'
+            FnCall println<testfiles/structtest.zeus:29:5> 'void'
+                FnArg x<testfiles/structtest.zeus:29:17>
+                    FieldAccess x<testfiles/structtest.zeus:29:17> 'float'
+                        VariableAccess mul<testfiles/structtest.zeus:29:13> 'Vec2'
+            FnCall println<testfiles/structtest.zeus:30:5> 'void'
+                FnArg y<testfiles/structtest.zeus:30:17>
+                    FieldAccess y<testfiles/structtest.zeus:30:17> 'float'
+                        VariableAccess mul<testfiles/structtest.zeus:30:13> 'Vec2'
+            ReturnStatement return<testfiles/structtest.zeus:31:5> 'i32'
+                NumberConstant 0<testfiles/structtest.zeus:31:12> 'i32'

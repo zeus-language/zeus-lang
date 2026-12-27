@@ -1,4 +1,3 @@
-
 #include "ast/DerefNode.h"
 
 ast::DerefNode::DerefNode(const Token &token,
@@ -19,4 +18,10 @@ ast::ASTNode *ast::DerefNode::accessNode() const {
 
 std::shared_ptr<ast::ASTNode> ast::DerefNode::clone() {
     return std::make_shared<DerefNode>(*this);
+}
+
+printer::PrintNode ast::DerefNode::printNode(printer::PrintNode &parentNode) {
+    auto derefNode = parentNode.print("DerefNode", expressionToken().lexical(), expressionToken().source_location);
+    m_accessNode->printNode(derefNode);
+    return derefNode;
 }

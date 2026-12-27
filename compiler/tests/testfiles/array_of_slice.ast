@@ -1,0 +1,48 @@
+Module array_of_slice.zeus::
+    VariableDeclaration hallo<testfiles/array_of_slice.zeus:2:5> '[u8]'
+        StringConstant "hallo"<testfiles/array_of_slice.zeus:2:13> '[u8]'
+    VariableDeclaration welt<testfiles/array_of_slice.zeus:3:5> '[u8]'
+        StringConstant "welt"<testfiles/array_of_slice.zeus:3:12> '[u8]'
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition main<testfiles/array_of_slice.zeus:4:4> 'fn():i32'
+        BlockNode <testfiles/array_of_slice.zeus:4:11>
+            VariableDeclaration arr<testfiles/array_of_slice.zeus:5:13> 'array<[u8]>'
+                FnCall new_array<testfiles/array_of_slice.zeus:5:19> 'array<[u8]>'
+            MethodCall push<testfiles/array_of_slice.zeus:6:9> 'void'
+                instance arr<testfiles/array_of_slice.zeus:6:5>
+                    ReferneceAccess arr<testfiles/array_of_slice.zeus:6:5> '&array<[u8]>'
+                        VariableAccess arr<testfiles/array_of_slice.zeus:6:5> 'array<[u8]>'
+                FnArg hallo<testfiles/array_of_slice.zeus:6:14>
+                    VariableAccess hallo<testfiles/array_of_slice.zeus:6:14> '[u8]'
+            MethodCall push<testfiles/array_of_slice.zeus:7:9> 'void'
+                instance arr<testfiles/array_of_slice.zeus:7:5>
+                    ReferneceAccess arr<testfiles/array_of_slice.zeus:7:5> '&array<[u8]>'
+                        VariableAccess arr<testfiles/array_of_slice.zeus:7:5> 'array<[u8]>'
+                FnArg welt<testfiles/array_of_slice.zeus:7:14>
+                    VariableAccess welt<testfiles/array_of_slice.zeus:7:14> '[u8]'
+            ForNode for<testfiles/array_of_slice.zeus:9:5> 'i64'
+                iterator i<testfiles/array_of_slice.zeus:9:9>
+                    RangeExpression 0i64<testfiles/array_of_slice.zeus:9:14> 'i64'
+                        NumberConstant 0i64<testfiles/array_of_slice.zeus:9:14> 'i64'
+                        MethodCall length<testfiles/array_of_slice.zeus:9:26> 'i64'
+                            instance arr<testfiles/array_of_slice.zeus:9:22>
+                                ReferneceAccess arr<testfiles/array_of_slice.zeus:9:22> '&array<[u8]>'
+                                    VariableAccess arr<testfiles/array_of_slice.zeus:9:22> 'array<[u8]>'
+                BlockNode <testfiles/array_of_slice.zeus:9:35>
+                    VariableDeclaration value<testfiles/array_of_slice.zeus:10:13> '[u8]'
+                        MethodCall unsafe_get<testfiles/array_of_slice.zeus:10:25> '[u8]'
+                            instance arr<testfiles/array_of_slice.zeus:10:21>
+                                ReferneceAccess arr<testfiles/array_of_slice.zeus:10:21> '&array<[u8]>'
+                                    VariableAccess arr<testfiles/array_of_slice.zeus:10:21> 'array<[u8]>'
+                            FnArg i<testfiles/array_of_slice.zeus:10:36>
+                                VariableAccess i<testfiles/array_of_slice.zeus:10:36> 'i64'
+                    FnCall println<testfiles/array_of_slice.zeus:11:9> 'void'
+                        FnArg value<testfiles/array_of_slice.zeus:11:17>
+                            VariableAccess value<testfiles/array_of_slice.zeus:11:17> '[u8]'
+            MethodCall destroy<testfiles/array_of_slice.zeus:13:9> 'void'
+                instance arr<testfiles/array_of_slice.zeus:13:5>
+                    ReferneceAccess arr<testfiles/array_of_slice.zeus:13:5> '&array<[u8]>'
+                        VariableAccess arr<testfiles/array_of_slice.zeus:13:5> 'array<[u8]>'
+            ReturnStatement return<testfiles/array_of_slice.zeus:14:5> 'i32'
+                NumberConstant 0<testfiles/array_of_slice.zeus:14:12> 'i32'
