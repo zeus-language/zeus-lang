@@ -3362,7 +3362,6 @@ namespace types {
         for (const auto &method: structDecl->methods()) {
             methods.push_back(method);
         }
-        //structDecl->methods().clear();
         std::vector<std::shared_ptr<InterfaceType> > interfaces;
         for (const auto &interfaceName: structDecl->interfaceNames()) {
             const auto interfaceType = context.currentScope->getTypeByName(interfaceName.lexical());
@@ -3389,16 +3388,24 @@ namespace types {
                 for (const auto &structMethod: methods) {
                     if (method->functionName() == structMethod->functionName()) {
                         methodImplemented = true;
+                        if (structMethod->visibilityModifier() != ast::VisibilityModifier::PUBLIC) {
+                            context.messages.insert({
+                                .outputType = parser::OutputType::ERROR,
+                                .token = structDecl->expressionToken(),
+                                .message = "The method '" + method->functionSignature() +
+                                           "' required by interface '" + interfaceName.lexical() + "' is not public."
+                            });
+                        }
                         break;
                     }
                 }
                 if (!methodImplemented) {
                     context.messages.insert({
-                        parser::OutputType::ERROR,
-                        structDecl->expressionToken(),
-                        "Struct '" + structDecl->expressionToken().lexical() +
-                        "' does not implement method '" + method->functionSignature() +
-                        "' required by interface '" + interfaceName.lexical() + "'."
+                        .outputType = parser::OutputType::ERROR,
+                        .token = structDecl->expressionToken(),
+                        .message = "Struct '" + structDecl->expressionToken().lexical() +
+                                   "' does not implement method '" + method->functionSignature() +
+                                   "' required by interface '" + interfaceName.lexical() + "'."
                     });
                 }
             }

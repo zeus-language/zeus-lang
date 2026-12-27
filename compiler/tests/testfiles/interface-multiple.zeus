@@ -6,10 +6,10 @@ interface B {
 }
 
 struct C implements A,B {
-    fn a(self : &C) : void {
+    pub fn a(self : &C) : void {
         println("a");
     }
-    fn b(self : &C) : void {
+    pub fn b(self : &C) : void {
         println("b");
     }
 }
