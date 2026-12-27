@@ -3,7 +3,7 @@ interface A {
 }
 
 struct C implements A {
-    fn a(self : &C) : void {
+    pub fn a(self : &C) : void {
         println("a");
     }
 }

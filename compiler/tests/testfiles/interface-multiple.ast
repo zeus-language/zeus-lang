@@ -8,15 +8,15 @@ Module interface-multiple.zeus::
     StructDeclaration C<FILENAME:8:8> 'C'
         Interface A<FILENAME:8:21>
         Interface B<FILENAME:8:23>
-        FunctionDefinition a<FILENAME:9:8> 'fn(&C):void'
-            FnArg self<FILENAME:9:10> '&C'
-            BlockNode <FILENAME:9:28>
+        FunctionDefinition a<FILENAME:9:12> 'fn(&C):void'
+            FnArg self<FILENAME:9:14> '&C'
+            BlockNode <FILENAME:9:32>
                 FnCall println<FILENAME:10:9> 'void'
                     FnArg "a"<FILENAME:10:17>
                         StringConstant "a"<FILENAME:10:17> '[u8]'
-        FunctionDefinition b<FILENAME:12:8> 'fn(&C):void'
-            FnArg self<FILENAME:12:10> '&C'
-            BlockNode <FILENAME:12:28>
+        FunctionDefinition b<FILENAME:12:12> 'fn(&C):void'
+            FnArg self<FILENAME:12:14> '&C'
+            BlockNode <FILENAME:12:32>
                 FnCall println<FILENAME:13:9> 'void'
                     FnArg "b"<FILENAME:13:17>
                         StringConstant "b"<FILENAME:13:17> '[u8]'

@@ -1811,10 +1811,19 @@ namespace types {
             // filter by parameter types
 
             if (operatorMethodIt != methods.end()) {
-                type_check_base(operatorMethodIt->get(), context);
+                type_check_funcdef(operatorMethodIt->get(), context);
+                if (operatorMethodIt->get()->visibilityModifier() != ast::VisibilityModifier::PUBLIC) {
+                    context.messages.insert({
+                        .outputType = parser::OutputType::ERROR,
+                        .token = operatorMethodIt->get()->expressionToken(),
+                        .message = "The method '" + operatorMethodIt->get()->functionSignature() +
+                                   "' must be public to be used as an operator."
+                    });
+                }
                 if (operatorMethodIt->get()->expressionType()) {
                     node->setOperatorFunction(operatorMethodIt->get());
                     node->setExpressionType(operatorMethodIt->get()->expressionType().value());
+                    context.currentScope->increaseFunctionUsage((*operatorMethodIt)->functionSignature());
                     return true;
                 }
             } else {
@@ -1834,6 +1843,8 @@ namespace types {
                     if ((*operatorFunctionIt)->expressionType()) {
                         node->setOperatorFunction(*operatorFunctionIt);
                         node->setExpressionType((*operatorFunctionIt)->expressionType().value());
+                        context.currentScope->increaseFunctionUsage((*operatorFunctionIt)->functionSignature());
+
                         return true;
                     }
                 } else {
@@ -2098,6 +2109,7 @@ namespace types {
                     type_check_base(func, context);
                 }
                 node->setExpressionType(functions[0]->asFunctionType());
+                context.currentScope->increaseFunctionUsage(functions[0]->functionSignature());
                 return;
             }
         }
@@ -2431,7 +2443,7 @@ namespace types {
             const auto modulePath = funcDef->modulePath();
             node->setNamespacePrefix(modulePath);
             node->setFunctionDefinition(funcDef);
-            context.currentScope->increaseFunctionUsage(node->functionSignature());
+            context.currentScope->increaseFunctionUsage(funcDef->functionSignature());
             return;
         }
         // look for variable with function name
@@ -3362,7 +3374,6 @@ namespace types {
         for (const auto &method: structDecl->methods()) {
             methods.push_back(method);
         }
-        //structDecl->methods().clear();
         std::vector<std::shared_ptr<InterfaceType> > interfaces;
         for (const auto &interfaceName: structDecl->interfaceNames()) {
             const auto interfaceType = context.currentScope->getTypeByName(interfaceName.lexical());
@@ -3389,16 +3400,24 @@ namespace types {
                 for (const auto &structMethod: methods) {
                     if (method->functionName() == structMethod->functionName()) {
                         methodImplemented = true;
+                        if (structMethod->visibilityModifier() != ast::VisibilityModifier::PUBLIC) {
+                            context.messages.insert({
+                                .outputType = parser::OutputType::ERROR,
+                                .token = structDecl->expressionToken(),
+                                .message = "The method '" + method->functionSignature() +
+                                           "' required by interface '" + interfaceName.lexical() + "' is not public."
+                            });
+                        }
                         break;
                     }
                 }
                 if (!methodImplemented) {
                     context.messages.insert({
-                        parser::OutputType::ERROR,
-                        structDecl->expressionToken(),
-                        "Struct '" + structDecl->expressionToken().lexical() +
-                        "' does not implement method '" + method->functionSignature() +
-                        "' required by interface '" + interfaceName.lexical() + "'."
+                        .outputType = parser::OutputType::ERROR,
+                        .token = structDecl->expressionToken(),
+                        .message = "Struct '" + structDecl->expressionToken().lexical() +
+                                   "' does not implement method '" + method->functionSignature() +
+                                   "' required by interface '" + interfaceName.lexical() + "'."
                     });
                 }
             }

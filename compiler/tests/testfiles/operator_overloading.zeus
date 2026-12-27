@@ -4,7 +4,7 @@ struct Point  {
     pub y: i32,
     pub z: i32,
 
-    fn __add__(self: &Point, other: i32) : Point {
+    pub fn __add__(self: &Point, other: i32) : Point {
         let mut p : Point;
         p.x = self.x + other;
         p.y = self.y + other;
@@ -12,7 +12,7 @@ struct Point  {
         return p;
     }
 
-    fn __sub__(self: &Point, other: i32) : Point {
+    pub fn __sub__(self: &Point, other: i32) : Point {
         return Point{ x: self.x - other, y: self.y - other , z: self.z - other };
     }
 

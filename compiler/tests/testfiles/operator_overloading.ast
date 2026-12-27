@@ -3,10 +3,10 @@ Module operator_overloading.zeus::
         FieldDeclaration x<FILENAME:3:9>
         FieldDeclaration y<FILENAME:4:9>
         FieldDeclaration z<FILENAME:5:9>
-        FunctionDefinition __add__<FILENAME:7:8> 'fn(&Point,i32):Point'
-            FnArg self<FILENAME:7:16> '&Point'
-            FnArg other<FILENAME:7:30> 'i32'
-            BlockNode <FILENAME:7:50>
+        FunctionDefinition __add__<FILENAME:7:12> 'fn(&Point,i32):Point'
+            FnArg self<FILENAME:7:20> '&Point'
+            FnArg other<FILENAME:7:34> 'i32'
+            BlockNode <FILENAME:7:54>
                 VariableDeclaration p<FILENAME:8:17> 'Point'
                 FieldAssignment x<FILENAME:9:11> 'i32'
                     FieldAccess x<FILENAME:9:11> 'i32'
@@ -31,10 +31,10 @@ Module operator_overloading.zeus::
                         VariableAccess other<FILENAME:11:24> 'i32'
                 ReturnStatement return<FILENAME:12:9> 'Point'
                     VariableAccess p<FILENAME:12:16> 'Point'
-        FunctionDefinition __sub__<FILENAME:15:8> 'fn(&Point,i32):Point'
-            FnArg self<FILENAME:15:16> '&Point'
-            FnArg other<FILENAME:15:30> 'i32'
-            BlockNode <FILENAME:15:50>
+        FunctionDefinition __sub__<FILENAME:15:12> 'fn(&Point,i32):Point'
+            FnArg self<FILENAME:15:20> '&Point'
+            FnArg other<FILENAME:15:34> 'i32'
+            BlockNode <FILENAME:15:54>
                 ReturnStatement return<FILENAME:16:9> 'Point'
                     StructInitialization Point<FILENAME:16:16> 'Point'
                         FieldInitialization x<FILENAME:16:23>
