@@ -36,8 +36,8 @@ Module interface-single.zeus::
                 FnCall println<FILENAME:29:9> 'void'
                     FnArg "closing postgres connection"<FILENAME:29:17>
                         StringConstant "closing postgres connection"<FILENAME:29:17> '[u8]'
-        FunctionDefinition new<FILENAME:32:9> 'fn():PgSqlConnection'
-            BlockNode <FILENAME:32:33>
+        FunctionDefinition new<FILENAME:32:13> 'fn():PgSqlConnection'
+            BlockNode <FILENAME:32:37>
                 ReturnStatement return<FILENAME:33:9> 'PgSqlConnection'
                     StructInitialization PgSqlConnection<FILENAME:33:16> 'PgSqlConnection'
     VariableDeclaration target_os 'ostype'
