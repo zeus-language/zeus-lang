@@ -1,60 +1,60 @@
 Module forloop.zeus::
     VariableDeclaration target_os 'ostype'
         EnumAccess ostype::LINUX 'ostype'
-    FunctionDefinition main<testfiles/forloop.zeus:2:4> 'fn():i32'
-        BlockNode <testfiles/forloop.zeus:2:17>
-            VariableDeclaration sum<testfiles/forloop.zeus:3:13> 'i32'
-                NumberConstant 0<testfiles/forloop.zeus:3:25> 'i32'
-            VariableDeclaration count<testfiles/forloop.zeus:4:13> 'i32'
-            ForNode for<testfiles/forloop.zeus:5:5> 'i32'
-                iterator count<testfiles/forloop.zeus:5:9>
-                    RangeExpression 1<testfiles/forloop.zeus:5:18> 'i32'
-                        NumberConstant 1<testfiles/forloop.zeus:5:18> 'i32'
-                        NumberConstant 100<testfiles/forloop.zeus:5:23> 'i32'
-                BlockNode <testfiles/forloop.zeus:5:27>
-                    VariableAssignment sum<testfiles/forloop.zeus:6:9>
-                        BinaryExpression +<testfiles/forloop.zeus:6:19> 'i32'
-                            VariableAccess sum<testfiles/forloop.zeus:6:15> 'i32'
-                            VariableAccess count<testfiles/forloop.zeus:6:21> 'i32'
-                    IfExpression if<testfiles/forloop.zeus:7:9>
-                        BlockNode <testfiles/forloop.zeus:7:24>
-                            Break break<testfiles/forloop.zeus:8:13>
-            FnCall println<testfiles/forloop.zeus:11:5> 'void'
-                FnArg "Count: "<testfiles/forloop.zeus:11:13>
-                    StringConstant "Count: "<testfiles/forloop.zeus:11:13> '[u8]'
-            FnCall println<testfiles/forloop.zeus:12:5> 'void'
-                FnArg count<testfiles/forloop.zeus:12:13>
-                    VariableAccess count<testfiles/forloop.zeus:12:13> 'i32'
-            FnCall println<testfiles/forloop.zeus:13:5> 'void'
-                FnArg "Sum: "<testfiles/forloop.zeus:13:13>
-                    StringConstant "Sum: "<testfiles/forloop.zeus:13:13> '[u8]'
-            FnCall println<testfiles/forloop.zeus:14:5> 'void'
-                FnArg sum<testfiles/forloop.zeus:14:13>
-                    VariableAccess sum<testfiles/forloop.zeus:14:13> 'i32'
-            FnCall println<testfiles/forloop.zeus:15:5> 'void'
-                FnArg "Printing numbers from 1 to 9:"<testfiles/forloop.zeus:15:13>
-                    StringConstant "Printing numbers from 1 to 9:"<testfiles/forloop.zeus:15:13> '[u8]'
-            ForNode for<testfiles/forloop.zeus:16:5> 'i32'
-                iterator i<testfiles/forloop.zeus:16:13>
-                    RangeExpression 1<testfiles/forloop.zeus:16:18> 'i32'
-                        NumberConstant 1<testfiles/forloop.zeus:16:18> 'i32'
-                        NumberConstant 10<testfiles/forloop.zeus:16:23> 'i32'
-                BlockNode <testfiles/forloop.zeus:16:26>
-                    FnCall println<testfiles/forloop.zeus:17:9> 'void'
-                        FnArg i<testfiles/forloop.zeus:17:17>
-                            VariableAccess i<testfiles/forloop.zeus:17:17> 'i32'
-            VariableDeclaration start<testfiles/forloop.zeus:20:9> 'i32'
-                NumberConstant 1<testfiles/forloop.zeus:20:17> 'i32'
-            VariableDeclaration end<testfiles/forloop.zeus:21:9> 'i32'
-                NumberConstant 1<testfiles/forloop.zeus:21:15> 'i32'
-            ForNode for<testfiles/forloop.zeus:23:5> 'i32'
-                iterator i<testfiles/forloop.zeus:23:13>
-                    RangeExpression start<testfiles/forloop.zeus:23:18> 'i32'
-                        VariableAccess start<testfiles/forloop.zeus:23:18> 'i32'
-                        VariableAccess end<testfiles/forloop.zeus:23:27> 'i32'
-                BlockNode <testfiles/forloop.zeus:23:31>
-                    FnCall println<testfiles/forloop.zeus:24:9> 'void'
-                        FnArg i<testfiles/forloop.zeus:24:17>
-                            VariableAccess i<testfiles/forloop.zeus:24:17> 'i32'
-            ReturnStatement return<testfiles/forloop.zeus:28:5> 'i32'
-                NumberConstant 0<testfiles/forloop.zeus:28:12> 'i32'
+    FunctionDefinition main<FILENAME:2:4> 'fn():i32'
+        BlockNode <FILENAME:2:17>
+            VariableDeclaration sum<FILENAME:3:13> 'i32'
+                NumberConstant 0<FILENAME:3:25> 'i32'
+            VariableDeclaration count<FILENAME:4:13> 'i32'
+            ForNode for<FILENAME:5:5> 'i32'
+                iterator count<FILENAME:5:9>
+                    RangeExpression 1<FILENAME:5:18> 'i32'
+                        NumberConstant 1<FILENAME:5:18> 'i32'
+                        NumberConstant 100<FILENAME:5:23> 'i32'
+                BlockNode <FILENAME:5:27>
+                    VariableAssignment sum<FILENAME:6:9>
+                        BinaryExpression +<FILENAME:6:19> 'i32'
+                            VariableAccess sum<FILENAME:6:15> 'i32'
+                            VariableAccess count<FILENAME:6:21> 'i32'
+                    IfExpression if<FILENAME:7:9>
+                        BlockNode <FILENAME:7:24>
+                            Break break<FILENAME:8:13>
+            FnCall println<FILENAME:11:5> 'void'
+                FnArg "Count: "<FILENAME:11:13>
+                    StringConstant "Count: "<FILENAME:11:13> '[u8]'
+            FnCall println<FILENAME:12:5> 'void'
+                FnArg count<FILENAME:12:13>
+                    VariableAccess count<FILENAME:12:13> 'i32'
+            FnCall println<FILENAME:13:5> 'void'
+                FnArg "Sum: "<FILENAME:13:13>
+                    StringConstant "Sum: "<FILENAME:13:13> '[u8]'
+            FnCall println<FILENAME:14:5> 'void'
+                FnArg sum<FILENAME:14:13>
+                    VariableAccess sum<FILENAME:14:13> 'i32'
+            FnCall println<FILENAME:15:5> 'void'
+                FnArg "Printing numbers from 1 to 9:"<FILENAME:15:13>
+                    StringConstant "Printing numbers from 1 to 9:"<FILENAME:15:13> '[u8]'
+            ForNode for<FILENAME:16:5> 'i32'
+                iterator i<FILENAME:16:13>
+                    RangeExpression 1<FILENAME:16:18> 'i32'
+                        NumberConstant 1<FILENAME:16:18> 'i32'
+                        NumberConstant 10<FILENAME:16:23> 'i32'
+                BlockNode <FILENAME:16:26>
+                    FnCall println<FILENAME:17:9> 'void'
+                        FnArg i<FILENAME:17:17>
+                            VariableAccess i<FILENAME:17:17> 'i32'
+            VariableDeclaration start<FILENAME:20:9> 'i32'
+                NumberConstant 1<FILENAME:20:17> 'i32'
+            VariableDeclaration end<FILENAME:21:9> 'i32'
+                NumberConstant 1<FILENAME:21:15> 'i32'
+            ForNode for<FILENAME:23:5> 'i32'
+                iterator i<FILENAME:23:13>
+                    RangeExpression start<FILENAME:23:18> 'i32'
+                        VariableAccess start<FILENAME:23:18> 'i32'
+                        VariableAccess end<FILENAME:23:27> 'i32'
+                BlockNode <FILENAME:23:31>
+                    FnCall println<FILENAME:24:9> 'void'
+                        FnArg i<FILENAME:24:17>
+                            VariableAccess i<FILENAME:24:17> 'i32'
+            ReturnStatement return<FILENAME:28:5> 'i32'
+                NumberConstant 0<FILENAME:28:12> 'i32'

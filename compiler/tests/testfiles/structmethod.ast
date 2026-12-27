@@ -1,65 +1,65 @@
 Module structmethod.zeus::
-    StructDeclaration Vec2<testfiles/structmethod.zeus:2:8> 'Vec2'
-        FieldDeclaration x<testfiles/structmethod.zeus:3:5>
-        FieldDeclaration y<testfiles/structmethod.zeus:4:5>
-        FunctionDefinition multiply<testfiles/structmethod.zeus:6:13> 'fn(&Vec2,Vec2):Vec2'
-            FnArg self<testfiles/structmethod.zeus:6:22> '&Vec2'
-            FnArg other<testfiles/structmethod.zeus:6:35> 'Vec2'
-            BlockNode <testfiles/structmethod.zeus:6:55>
-                ReturnStatement return<testfiles/structmethod.zeus:7:9> 'Vec2'
-                    StructInitialization Vec2<testfiles/structmethod.zeus:7:16> 'Vec2'
-                        FieldInitialization x<testfiles/structmethod.zeus:7:23>
-                            BinaryExpression *<testfiles/structmethod.zeus:7:33> 'float'
-                                FieldAccess x<testfiles/structmethod.zeus:7:31> 'float'
-                                    VariableAccess self<testfiles/structmethod.zeus:7:26> '&Vec2'
-                                FieldAccess x<testfiles/structmethod.zeus:7:41> 'float'
-                                    VariableAccess other<testfiles/structmethod.zeus:7:35> 'Vec2'
-                        FieldInitialization y<testfiles/structmethod.zeus:7:44>
-                            BinaryExpression *<testfiles/structmethod.zeus:7:54> 'float'
-                                FieldAccess y<testfiles/structmethod.zeus:7:52> 'float'
-                                    VariableAccess self<testfiles/structmethod.zeus:7:47> '&Vec2'
-                                FieldAccess y<testfiles/structmethod.zeus:7:62> 'float'
-                                    VariableAccess other<testfiles/structmethod.zeus:7:56> 'Vec2'
-        FunctionDefinition print<testfiles/structmethod.zeus:10:13> 'fn(&Vec2):void'
-            FnArg self<testfiles/structmethod.zeus:10:19> '&Vec2'
-            BlockNode <testfiles/structmethod.zeus:10:38>
-                FnCall println<testfiles/structmethod.zeus:11:9> 'void'
-                    FnArg x<testfiles/structmethod.zeus:11:22>
-                        FieldAccess x<testfiles/structmethod.zeus:11:22> 'float'
-                            VariableAccess self<testfiles/structmethod.zeus:11:17> '&Vec2'
-                FnCall println<testfiles/structmethod.zeus:12:9> 'void'
-                    FnArg y<testfiles/structmethod.zeus:12:22>
-                        FieldAccess y<testfiles/structmethod.zeus:12:22> 'float'
-                            VariableAccess self<testfiles/structmethod.zeus:12:17> '&Vec2'
+    StructDeclaration Vec2<FILENAME:2:8> 'Vec2'
+        FieldDeclaration x<FILENAME:3:5>
+        FieldDeclaration y<FILENAME:4:5>
+        FunctionDefinition multiply<FILENAME:6:13> 'fn(&Vec2,Vec2):Vec2'
+            FnArg self<FILENAME:6:22> '&Vec2'
+            FnArg other<FILENAME:6:35> 'Vec2'
+            BlockNode <FILENAME:6:55>
+                ReturnStatement return<FILENAME:7:9> 'Vec2'
+                    StructInitialization Vec2<FILENAME:7:16> 'Vec2'
+                        FieldInitialization x<FILENAME:7:23>
+                            BinaryExpression *<FILENAME:7:33> 'float'
+                                FieldAccess x<FILENAME:7:31> 'float'
+                                    VariableAccess self<FILENAME:7:26> '&Vec2'
+                                FieldAccess x<FILENAME:7:41> 'float'
+                                    VariableAccess other<FILENAME:7:35> 'Vec2'
+                        FieldInitialization y<FILENAME:7:44>
+                            BinaryExpression *<FILENAME:7:54> 'float'
+                                FieldAccess y<FILENAME:7:52> 'float'
+                                    VariableAccess self<FILENAME:7:47> '&Vec2'
+                                FieldAccess y<FILENAME:7:62> 'float'
+                                    VariableAccess other<FILENAME:7:56> 'Vec2'
+        FunctionDefinition print<FILENAME:10:13> 'fn(&Vec2):void'
+            FnArg self<FILENAME:10:19> '&Vec2'
+            BlockNode <FILENAME:10:38>
+                FnCall println<FILENAME:11:9> 'void'
+                    FnArg x<FILENAME:11:22>
+                        FieldAccess x<FILENAME:11:22> 'float'
+                            VariableAccess self<FILENAME:11:17> '&Vec2'
+                FnCall println<FILENAME:12:9> 'void'
+                    FnArg y<FILENAME:12:22>
+                        FieldAccess y<FILENAME:12:22> 'float'
+                            VariableAccess self<FILENAME:12:17> '&Vec2'
     VariableDeclaration target_os 'ostype'
         EnumAccess ostype::LINUX 'ostype'
-    FunctionDefinition main<testfiles/structmethod.zeus:16:4> 'fn():i32'
-        BlockNode <testfiles/structmethod.zeus:16:17>
-            VariableDeclaration v1<testfiles/structmethod.zeus:17:9> 'Vec2'
-                StructInitialization Vec2<testfiles/structmethod.zeus:17:20> 'Vec2'
-                    FieldInitialization x<testfiles/structmethod.zeus:17:27>
-                        NumberConstant 2.0f<testfiles/structmethod.zeus:17:30> 'float'
-                    FieldInitialization y<testfiles/structmethod.zeus:17:36>
-                        NumberConstant 3.0f<testfiles/structmethod.zeus:17:39> 'float'
-            VariableDeclaration v2<testfiles/structmethod.zeus:18:9> 'Vec2'
-                StructInitialization Vec2<testfiles/structmethod.zeus:18:20> 'Vec2'
-                    FieldInitialization x<testfiles/structmethod.zeus:18:27>
-                        NumberConstant 4.0f<testfiles/structmethod.zeus:18:30> 'float'
-                    FieldInitialization y<testfiles/structmethod.zeus:18:36>
-                        NumberConstant 5.0f<testfiles/structmethod.zeus:18:39> 'float'
-            VariableDeclaration v3<testfiles/structmethod.zeus:20:9> 'Vec2'
-                MethodCall multiply<testfiles/structmethod.zeus:20:23> 'Vec2'
-                    instance v1<testfiles/structmethod.zeus:20:20>
-                        ReferneceAccess v1<testfiles/structmethod.zeus:20:20> '&Vec2'
-                            VariableAccess v1<testfiles/structmethod.zeus:20:20> 'Vec2'
-                    FnArg v2<testfiles/structmethod.zeus:20:32>
-                        VariableAccess v2<testfiles/structmethod.zeus:20:32> 'Vec2'
-            FnCall println<testfiles/structmethod.zeus:22:5> 'void'
-                FnArg "Result of multiplication:"<testfiles/structmethod.zeus:22:13>
-                    StringConstant "Result of multiplication:"<testfiles/structmethod.zeus:22:13> '[u8]'
-            MethodCall print<testfiles/structmethod.zeus:23:8> 'void'
-                instance v3<testfiles/structmethod.zeus:23:5>
-                    ReferneceAccess v3<testfiles/structmethod.zeus:23:5> '&Vec2'
-                        VariableAccess v3<testfiles/structmethod.zeus:23:5> 'Vec2'
-            ReturnStatement return<testfiles/structmethod.zeus:25:5> 'i32'
-                NumberConstant 0<testfiles/structmethod.zeus:25:12> 'i32'
+    FunctionDefinition main<FILENAME:16:4> 'fn():i32'
+        BlockNode <FILENAME:16:17>
+            VariableDeclaration v1<FILENAME:17:9> 'Vec2'
+                StructInitialization Vec2<FILENAME:17:20> 'Vec2'
+                    FieldInitialization x<FILENAME:17:27>
+                        NumberConstant 2.0f<FILENAME:17:30> 'float'
+                    FieldInitialization y<FILENAME:17:36>
+                        NumberConstant 3.0f<FILENAME:17:39> 'float'
+            VariableDeclaration v2<FILENAME:18:9> 'Vec2'
+                StructInitialization Vec2<FILENAME:18:20> 'Vec2'
+                    FieldInitialization x<FILENAME:18:27>
+                        NumberConstant 4.0f<FILENAME:18:30> 'float'
+                    FieldInitialization y<FILENAME:18:36>
+                        NumberConstant 5.0f<FILENAME:18:39> 'float'
+            VariableDeclaration v3<FILENAME:20:9> 'Vec2'
+                MethodCall multiply<FILENAME:20:23> 'Vec2'
+                    instance v1<FILENAME:20:20>
+                        ReferneceAccess v1<FILENAME:20:20> '&Vec2'
+                            VariableAccess v1<FILENAME:20:20> 'Vec2'
+                    FnArg v2<FILENAME:20:32>
+                        VariableAccess v2<FILENAME:20:32> 'Vec2'
+            FnCall println<FILENAME:22:5> 'void'
+                FnArg "Result of multiplication:"<FILENAME:22:13>
+                    StringConstant "Result of multiplication:"<FILENAME:22:13> '[u8]'
+            MethodCall print<FILENAME:23:8> 'void'
+                instance v3<FILENAME:23:5>
+                    ReferneceAccess v3<FILENAME:23:5> '&Vec2'
+                        VariableAccess v3<FILENAME:23:5> 'Vec2'
+            ReturnStatement return<FILENAME:25:5> 'i32'
+                NumberConstant 0<FILENAME:25:12> 'i32'

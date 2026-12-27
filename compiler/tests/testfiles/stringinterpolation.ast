@@ -1,56 +1,56 @@
 Module stringinterpolation.zeus::
     VariableDeclaration target_os 'ostype'
         EnumAccess ostype::LINUX 'ostype'
-    FunctionDefinition main<testfiles/stringinterpolation.zeus:4:4> 'fn():i32'
-        BlockNode <testfiles/stringinterpolation.zeus:4:16>
-            VariableDeclaration name<testfiles/stringinterpolation.zeus:5:9> '[u8]'
-                StringConstant "World"<testfiles/stringinterpolation.zeus:5:23> '[u8]'
-            VariableDeclaration age<testfiles/stringinterpolation.zeus:6:9> 'i32'
-                NumberConstant 30<testfiles/stringinterpolation.zeus:6:22> 'i32'
-            VariableDeclaration greeting<testfiles/stringinterpolation.zeus:7:13> 'string'
-                InterpolatedString temp0<testfiles/stringinterpolation.zeus:7:33> 'string'
-                    VariableAccess temp0<testfiles/stringinterpolation.zeus:7:33> 'string'
-                    VariableDeclaration temp0<testfiles/stringinterpolation.zeus:7:33> 'string'
-                    MethodCall append<testfiles/stringinterpolation.zeus:7:33> 'void'
-                        instance temp0<testfiles/stringinterpolation.zeus:7:33>
-                            ReferneceAccess temp0<testfiles/stringinterpolation.zeus:7:33> '&string'
-                                VariableAccess temp0<testfiles/stringinterpolation.zeus:7:33> 'string'
-                        FnArg "Hello, <testfiles/stringinterpolation.zeus:7:33>
-                            StringConstant "Hello, <testfiles/stringinterpolation.zeus:7:33> '[u8]'
-                    DeferStatement "Hello, <testfiles/stringinterpolation.zeus:7:33>
-                        MethodCall destroy<testfiles/stringinterpolation.zeus:7:33> 'void'
-                            instance temp0<testfiles/stringinterpolation.zeus:7:33>
-                                ReferneceAccess temp0<testfiles/stringinterpolation.zeus:7:33> '&string'
-                                    VariableAccess temp0<testfiles/stringinterpolation.zeus:7:33> 'string'
-                    MethodCall append<testfiles/stringinterpolation.zeus:7:33> 'void'
-                        instance temp0<testfiles/stringinterpolation.zeus:7:33>
-                            ReferneceAccess temp0<testfiles/stringinterpolation.zeus:7:33> '&string'
-                                VariableAccess temp0<testfiles/stringinterpolation.zeus:7:33> 'string'
-                        FnArg name<testfiles/stringinterpolation.zeus:7:43>
-                            VariableAccess name<testfiles/stringinterpolation.zeus:7:43> '[u8]'
-                    MethodCall append<testfiles/stringinterpolation.zeus:7:33> 'void'
-                        instance temp0<testfiles/stringinterpolation.zeus:7:33>
-                            ReferneceAccess temp0<testfiles/stringinterpolation.zeus:7:33> '&string'
-                                VariableAccess temp0<testfiles/stringinterpolation.zeus:7:33> 'string'
-                        FnArg ! You are <testfiles/stringinterpolation.zeus:7:48>
-                            StringConstant ! You are <testfiles/stringinterpolation.zeus:7:48> '[u8]'
-                    MethodCall append<testfiles/stringinterpolation.zeus:7:33> 'void'
-                        instance temp0<testfiles/stringinterpolation.zeus:7:33>
-                            ReferneceAccess temp0<testfiles/stringinterpolation.zeus:7:33> '&string'
-                                VariableAccess temp0<testfiles/stringinterpolation.zeus:7:33> 'string'
-                        FnArg age<testfiles/stringinterpolation.zeus:7:60>
-                            VariableAccess age<testfiles/stringinterpolation.zeus:7:60> 'i32'
-                    MethodCall append<testfiles/stringinterpolation.zeus:7:33> 'void'
-                        instance temp0<testfiles/stringinterpolation.zeus:7:33>
-                            ReferneceAccess temp0<testfiles/stringinterpolation.zeus:7:33> '&string'
-                                VariableAccess temp0<testfiles/stringinterpolation.zeus:7:33> 'string'
-                        FnArg  years old."<testfiles/stringinterpolation.zeus:7:64>
-                            StringConstant  years old."<testfiles/stringinterpolation.zeus:7:64> '[u8]'
-            FnCall println<testfiles/stringinterpolation.zeus:8:5> 'void'
-                FnArg as_c_str<testfiles/stringinterpolation.zeus:8:22>
-                    MethodCall as_c_str<testfiles/stringinterpolation.zeus:8:22> '*u8'
-                        instance greeting<testfiles/stringinterpolation.zeus:8:13>
-                            ReferneceAccess greeting<testfiles/stringinterpolation.zeus:8:13> '&string'
-                                VariableAccess greeting<testfiles/stringinterpolation.zeus:8:13> 'string'
-            ReturnStatement return<testfiles/stringinterpolation.zeus:10:5> 'i32'
-                NumberConstant 0<testfiles/stringinterpolation.zeus:10:12> 'i32'
+    FunctionDefinition main<FILENAME:4:4> 'fn():i32'
+        BlockNode <FILENAME:4:16>
+            VariableDeclaration name<FILENAME:5:9> '[u8]'
+                StringConstant "World"<FILENAME:5:23> '[u8]'
+            VariableDeclaration age<FILENAME:6:9> 'i32'
+                NumberConstant 30<FILENAME:6:22> 'i32'
+            VariableDeclaration greeting<FILENAME:7:13> 'string'
+                InterpolatedString temp0<FILENAME:7:33> 'string'
+                    VariableAccess temp0<FILENAME:7:33> 'string'
+                    VariableDeclaration temp0<FILENAME:7:33> 'string'
+                    MethodCall append<FILENAME:7:33> 'void'
+                        instance temp0<FILENAME:7:33>
+                            ReferneceAccess temp0<FILENAME:7:33> '&string'
+                                VariableAccess temp0<FILENAME:7:33> 'string'
+                        FnArg "Hello, <FILENAME:7:33>
+                            StringConstant "Hello, <FILENAME:7:33> '[u8]'
+                    DeferStatement "Hello, <FILENAME:7:33>
+                        MethodCall destroy<FILENAME:7:33> 'void'
+                            instance temp0<FILENAME:7:33>
+                                ReferneceAccess temp0<FILENAME:7:33> '&string'
+                                    VariableAccess temp0<FILENAME:7:33> 'string'
+                    MethodCall append<FILENAME:7:33> 'void'
+                        instance temp0<FILENAME:7:33>
+                            ReferneceAccess temp0<FILENAME:7:33> '&string'
+                                VariableAccess temp0<FILENAME:7:33> 'string'
+                        FnArg name<FILENAME:7:43>
+                            VariableAccess name<FILENAME:7:43> '[u8]'
+                    MethodCall append<FILENAME:7:33> 'void'
+                        instance temp0<FILENAME:7:33>
+                            ReferneceAccess temp0<FILENAME:7:33> '&string'
+                                VariableAccess temp0<FILENAME:7:33> 'string'
+                        FnArg ! You are <FILENAME:7:48>
+                            StringConstant ! You are <FILENAME:7:48> '[u8]'
+                    MethodCall append<FILENAME:7:33> 'void'
+                        instance temp0<FILENAME:7:33>
+                            ReferneceAccess temp0<FILENAME:7:33> '&string'
+                                VariableAccess temp0<FILENAME:7:33> 'string'
+                        FnArg age<FILENAME:7:60>
+                            VariableAccess age<FILENAME:7:60> 'i32'
+                    MethodCall append<FILENAME:7:33> 'void'
+                        instance temp0<FILENAME:7:33>
+                            ReferneceAccess temp0<FILENAME:7:33> '&string'
+                                VariableAccess temp0<FILENAME:7:33> 'string'
+                        FnArg  years old."<FILENAME:7:64>
+                            StringConstant  years old."<FILENAME:7:64> '[u8]'
+            FnCall println<FILENAME:8:5> 'void'
+                FnArg as_c_str<FILENAME:8:22>
+                    MethodCall as_c_str<FILENAME:8:22> '*u8'
+                        instance greeting<FILENAME:8:13>
+                            ReferneceAccess greeting<FILENAME:8:13> '&string'
+                                VariableAccess greeting<FILENAME:8:13> 'string'
+            ReturnStatement return<FILENAME:10:5> 'i32'
+                NumberConstant 0<FILENAME:10:12> 'i32'

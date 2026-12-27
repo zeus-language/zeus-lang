@@ -1,58 +1,58 @@
 Module conditions.zeus::
     VariableDeclaration target_os 'ostype'
         EnumAccess ostype::LINUX 'ostype'
-    FunctionDefinition main<testfiles/conditions.zeus:3:4> 'fn():i32'
-        BlockNode <testfiles/conditions.zeus:3:17>
-            VariableDeclaration a<testfiles/conditions.zeus:4:9> 'i32'
-                NumberConstant 10<testfiles/conditions.zeus:4:19> 'i32'
-            VariableDeclaration b<testfiles/conditions.zeus:5:9> 'i32'
-                NumberConstant 20<testfiles/conditions.zeus:5:19> 'i32'
-            IfExpression if<testfiles/conditions.zeus:7:5>
-                BlockNode <testfiles/conditions.zeus:7:14>
-                    FnCall println<testfiles/conditions.zeus:8:9> 'void'
-                        FnArg "a is less than b"<testfiles/conditions.zeus:8:17>
-                            StringConstant "a is less than b"<testfiles/conditions.zeus:8:17> '[u8]'
-            ElseExpression if<testfiles/conditions.zeus:7:5>
-                BlockNode <testfiles/conditions.zeus:9:12>
-                    IfExpression if<testfiles/conditions.zeus:9:12>
-                        BlockNode <testfiles/conditions.zeus:9:21>
-                            FnCall println<testfiles/conditions.zeus:10:9> 'void'
-                                FnArg "a is greater than b"<testfiles/conditions.zeus:10:17>
-                                    StringConstant "a is greater than b"<testfiles/conditions.zeus:10:17> '[u8]'
-                    ElseExpression if<testfiles/conditions.zeus:9:12>
-                        BlockNode <testfiles/conditions.zeus:11:12>
-                            FnCall println<testfiles/conditions.zeus:12:9> 'void'
-                                FnArg "a is equal to b"<testfiles/conditions.zeus:12:17>
-                                    StringConstant "a is equal to b"<testfiles/conditions.zeus:12:17> '[u8]'
-            VariableDeclaration max_value<testfiles/conditions.zeus:15:13> 'i32'
-            IfExpression if<testfiles/conditions.zeus:16:5>
-                BlockNode <testfiles/conditions.zeus:16:14>
-                    VariableAssignment max_value<testfiles/conditions.zeus:17:9>
-                        VariableAccess a<testfiles/conditions.zeus:17:21> 'i32'
-            ElseExpression if<testfiles/conditions.zeus:16:5>
-                BlockNode <testfiles/conditions.zeus:18:12>
-                    VariableAssignment max_value<testfiles/conditions.zeus:19:9>
-                        VariableAccess b<testfiles/conditions.zeus:19:21> 'i32'
-            FnCall println<testfiles/conditions.zeus:21:5> 'void'
-                FnArg "The maximum value is:"<testfiles/conditions.zeus:21:13>
-                    StringConstant "The maximum value is:"<testfiles/conditions.zeus:21:13> '[u8]'
-            FnCall println<testfiles/conditions.zeus:22:5> 'void'
-                FnArg max_value<testfiles/conditions.zeus:22:13>
-                    VariableAccess max_value<testfiles/conditions.zeus:22:13> 'i32'
-            VariableDeclaration min_value<testfiles/conditions.zeus:24:13> 'i32'
-            IfExpression if<testfiles/conditions.zeus:25:5>
-                BlockNode <testfiles/conditions.zeus:25:14>
-                    VariableAssignment min_value<testfiles/conditions.zeus:26:9>
-                        VariableAccess a<testfiles/conditions.zeus:26:21> 'i32'
-            ElseExpression if<testfiles/conditions.zeus:25:5>
-                BlockNode <testfiles/conditions.zeus:27:12>
-                    VariableAssignment min_value<testfiles/conditions.zeus:28:9>
-                        VariableAccess b<testfiles/conditions.zeus:28:21> 'i32'
-            FnCall println<testfiles/conditions.zeus:30:5> 'void'
-                FnArg "The minimum value is:"<testfiles/conditions.zeus:30:13>
-                    StringConstant "The minimum value is:"<testfiles/conditions.zeus:30:13> '[u8]'
-            FnCall println<testfiles/conditions.zeus:31:5> 'void'
-                FnArg min_value<testfiles/conditions.zeus:31:13>
-                    VariableAccess min_value<testfiles/conditions.zeus:31:13> 'i32'
-            ReturnStatement return<testfiles/conditions.zeus:33:5> 'i32'
-                NumberConstant 0<testfiles/conditions.zeus:33:12> 'i32'
+    FunctionDefinition main<FILENAME:3:4> 'fn():i32'
+        BlockNode <FILENAME:3:17>
+            VariableDeclaration a<FILENAME:4:9> 'i32'
+                NumberConstant 10<FILENAME:4:19> 'i32'
+            VariableDeclaration b<FILENAME:5:9> 'i32'
+                NumberConstant 20<FILENAME:5:19> 'i32'
+            IfExpression if<FILENAME:7:5>
+                BlockNode <FILENAME:7:14>
+                    FnCall println<FILENAME:8:9> 'void'
+                        FnArg "a is less than b"<FILENAME:8:17>
+                            StringConstant "a is less than b"<FILENAME:8:17> '[u8]'
+            ElseExpression if<FILENAME:7:5>
+                BlockNode <FILENAME:9:12>
+                    IfExpression if<FILENAME:9:12>
+                        BlockNode <FILENAME:9:21>
+                            FnCall println<FILENAME:10:9> 'void'
+                                FnArg "a is greater than b"<FILENAME:10:17>
+                                    StringConstant "a is greater than b"<FILENAME:10:17> '[u8]'
+                    ElseExpression if<FILENAME:9:12>
+                        BlockNode <FILENAME:11:12>
+                            FnCall println<FILENAME:12:9> 'void'
+                                FnArg "a is equal to b"<FILENAME:12:17>
+                                    StringConstant "a is equal to b"<FILENAME:12:17> '[u8]'
+            VariableDeclaration max_value<FILENAME:15:13> 'i32'
+            IfExpression if<FILENAME:16:5>
+                BlockNode <FILENAME:16:14>
+                    VariableAssignment max_value<FILENAME:17:9>
+                        VariableAccess a<FILENAME:17:21> 'i32'
+            ElseExpression if<FILENAME:16:5>
+                BlockNode <FILENAME:18:12>
+                    VariableAssignment max_value<FILENAME:19:9>
+                        VariableAccess b<FILENAME:19:21> 'i32'
+            FnCall println<FILENAME:21:5> 'void'
+                FnArg "The maximum value is:"<FILENAME:21:13>
+                    StringConstant "The maximum value is:"<FILENAME:21:13> '[u8]'
+            FnCall println<FILENAME:22:5> 'void'
+                FnArg max_value<FILENAME:22:13>
+                    VariableAccess max_value<FILENAME:22:13> 'i32'
+            VariableDeclaration min_value<FILENAME:24:13> 'i32'
+            IfExpression if<FILENAME:25:5>
+                BlockNode <FILENAME:25:14>
+                    VariableAssignment min_value<FILENAME:26:9>
+                        VariableAccess a<FILENAME:26:21> 'i32'
+            ElseExpression if<FILENAME:25:5>
+                BlockNode <FILENAME:27:12>
+                    VariableAssignment min_value<FILENAME:28:9>
+                        VariableAccess b<FILENAME:28:21> 'i32'
+            FnCall println<FILENAME:30:5> 'void'
+                FnArg "The minimum value is:"<FILENAME:30:13>
+                    StringConstant "The minimum value is:"<FILENAME:30:13> '[u8]'
+            FnCall println<FILENAME:31:5> 'void'
+                FnArg min_value<FILENAME:31:13>
+                    VariableAccess min_value<FILENAME:31:13> 'i32'
+            ReturnStatement return<FILENAME:33:5> 'i32'
+                NumberConstant 0<FILENAME:33:12> 'i32'

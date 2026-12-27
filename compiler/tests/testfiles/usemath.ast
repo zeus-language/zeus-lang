@@ -1,47 +1,47 @@
 Module usemath.zeus::
     VariableDeclaration target_os 'ostype'
         EnumAccess ostype::LINUX 'ostype'
-    FunctionDefinition main<testfiles/usemath.zeus:3:4> 'fn():i32'
-        BlockNode <testfiles/usemath.zeus:3:16>
-            VariableDeclaration x<testfiles/usemath.zeus:4:9> 'i32'
-                NumberConstant 12<testfiles/usemath.zeus:4:19> 'i32'
-            VariableDeclaration y<testfiles/usemath.zeus:5:9> 'i32'
-                NumberConstant 34<testfiles/usemath.zeus:5:19> 'i32'
-            VariableDeclaration a<testfiles/usemath.zeus:6:9> 'i32'
-                FnCall abs<testfiles/usemath.zeus:6:19> 'i32'
-                    FnArg x<testfiles/usemath.zeus:6:23>
-                        VariableAccess x<testfiles/usemath.zeus:6:23> 'i32'
-                    FnArg y<testfiles/usemath.zeus:6:26>
-                        VariableAccess y<testfiles/usemath.zeus:6:26> 'i32'
-            VariableDeclaration b<testfiles/usemath.zeus:7:9> 'i32'
-                FnCall max<testfiles/usemath.zeus:7:19> 'i32'
-                    FnArg x<testfiles/usemath.zeus:7:23>
-                        VariableAccess x<testfiles/usemath.zeus:7:23> 'i32'
-                    FnArg y<testfiles/usemath.zeus:7:26>
-                        VariableAccess y<testfiles/usemath.zeus:7:26> 'i32'
-            VariableDeclaration c<testfiles/usemath.zeus:8:9> 'i32'
-                FnCall min<testfiles/usemath.zeus:8:19> 'i32'
-                    FnArg x<testfiles/usemath.zeus:8:23>
-                        VariableAccess x<testfiles/usemath.zeus:8:23> 'i32'
-                    FnArg y<testfiles/usemath.zeus:8:26>
-                        VariableAccess y<testfiles/usemath.zeus:8:26> 'i32'
-            FnCall println<testfiles/usemath.zeus:10:5> 'void'
-                FnArg "abs($x, $y) ="<testfiles/usemath.zeus:10:13>
-                    StringConstant "abs($x, $y) ="<testfiles/usemath.zeus:10:13> '[u8]'
-            FnCall println<testfiles/usemath.zeus:11:5> 'void'
-                FnArg a<testfiles/usemath.zeus:11:13>
-                    VariableAccess a<testfiles/usemath.zeus:11:13> 'i32'
-            FnCall println<testfiles/usemath.zeus:12:5> 'void'
-                FnArg "max($x, $y) ="<testfiles/usemath.zeus:12:13>
-                    StringConstant "max($x, $y) ="<testfiles/usemath.zeus:12:13> '[u8]'
-            FnCall println<testfiles/usemath.zeus:13:5> 'void'
-                FnArg b<testfiles/usemath.zeus:13:13>
-                    VariableAccess b<testfiles/usemath.zeus:13:13> 'i32'
-            FnCall println<testfiles/usemath.zeus:14:5> 'void'
-                FnArg "min($x, $y) ="<testfiles/usemath.zeus:14:13>
-                    StringConstant "min($x, $y) ="<testfiles/usemath.zeus:14:13> '[u8]'
-            FnCall println<testfiles/usemath.zeus:15:5> 'void'
-                FnArg c<testfiles/usemath.zeus:15:13>
-                    VariableAccess c<testfiles/usemath.zeus:15:13> 'i32'
-            ReturnStatement return<testfiles/usemath.zeus:17:5> 'i32'
-                NumberConstant 0<testfiles/usemath.zeus:17:12> 'i32'
+    FunctionDefinition main<FILENAME:3:4> 'fn():i32'
+        BlockNode <FILENAME:3:16>
+            VariableDeclaration x<FILENAME:4:9> 'i32'
+                NumberConstant 12<FILENAME:4:19> 'i32'
+            VariableDeclaration y<FILENAME:5:9> 'i32'
+                NumberConstant 34<FILENAME:5:19> 'i32'
+            VariableDeclaration a<FILENAME:6:9> 'i32'
+                FnCall abs<FILENAME:6:19> 'i32'
+                    FnArg x<FILENAME:6:23>
+                        VariableAccess x<FILENAME:6:23> 'i32'
+                    FnArg y<FILENAME:6:26>
+                        VariableAccess y<FILENAME:6:26> 'i32'
+            VariableDeclaration b<FILENAME:7:9> 'i32'
+                FnCall max<FILENAME:7:19> 'i32'
+                    FnArg x<FILENAME:7:23>
+                        VariableAccess x<FILENAME:7:23> 'i32'
+                    FnArg y<FILENAME:7:26>
+                        VariableAccess y<FILENAME:7:26> 'i32'
+            VariableDeclaration c<FILENAME:8:9> 'i32'
+                FnCall min<FILENAME:8:19> 'i32'
+                    FnArg x<FILENAME:8:23>
+                        VariableAccess x<FILENAME:8:23> 'i32'
+                    FnArg y<FILENAME:8:26>
+                        VariableAccess y<FILENAME:8:26> 'i32'
+            FnCall println<FILENAME:10:5> 'void'
+                FnArg "abs($x, $y) ="<FILENAME:10:13>
+                    StringConstant "abs($x, $y) ="<FILENAME:10:13> '[u8]'
+            FnCall println<FILENAME:11:5> 'void'
+                FnArg a<FILENAME:11:13>
+                    VariableAccess a<FILENAME:11:13> 'i32'
+            FnCall println<FILENAME:12:5> 'void'
+                FnArg "max($x, $y) ="<FILENAME:12:13>
+                    StringConstant "max($x, $y) ="<FILENAME:12:13> '[u8]'
+            FnCall println<FILENAME:13:5> 'void'
+                FnArg b<FILENAME:13:13>
+                    VariableAccess b<FILENAME:13:13> 'i32'
+            FnCall println<FILENAME:14:5> 'void'
+                FnArg "min($x, $y) ="<FILENAME:14:13>
+                    StringConstant "min($x, $y) ="<FILENAME:14:13> '[u8]'
+            FnCall println<FILENAME:15:5> 'void'
+                FnArg c<FILENAME:15:13>
+                    VariableAccess c<FILENAME:15:13> 'i32'
+            ReturnStatement return<FILENAME:17:5> 'i32'
+                NumberConstant 0<FILENAME:17:12> 'i32'

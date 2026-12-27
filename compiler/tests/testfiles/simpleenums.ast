@@ -1,71 +1,71 @@
 Module simpleenums.zeus::
-    EnumDeclaration Color<testfiles/simpleenums.zeus:1:6>
-        VariantDeclaration Red<testfiles/simpleenums.zeus:2:5>
-        VariantDeclaration Green<testfiles/simpleenums.zeus:3:5>
-        VariantDeclaration Blue<testfiles/simpleenums.zeus:4:5>
-    EnumDeclaration Direction<testfiles/simpleenums.zeus:7:6>
-        VariantDeclaration North<testfiles/simpleenums.zeus:8:5>
-        VariantDeclaration East<testfiles/simpleenums.zeus:9:5>
-        VariantDeclaration South<testfiles/simpleenums.zeus:10:5>
-        VariantDeclaration West<testfiles/simpleenums.zeus:11:5>
+    EnumDeclaration Color<FILENAME:1:6>
+        VariantDeclaration Red<FILENAME:2:5>
+        VariantDeclaration Green<FILENAME:3:5>
+        VariantDeclaration Blue<FILENAME:4:5>
+    EnumDeclaration Direction<FILENAME:7:6>
+        VariantDeclaration North<FILENAME:8:5>
+        VariantDeclaration East<FILENAME:9:5>
+        VariantDeclaration South<FILENAME:10:5>
+        VariantDeclaration West<FILENAME:11:5>
     VariableDeclaration target_os 'ostype'
         EnumAccess ostype::LINUX 'ostype'
-    FunctionDefinition print_color<testfiles/simpleenums.zeus:13:4> 'fn(Color):void'
-        FnArg color<testfiles/simpleenums.zeus:13:16> 'Color'
-        BlockNode <testfiles/simpleenums.zeus:13:38>
-            MatchExpression match<testfiles/simpleenums.zeus:14:5> 'void'
-                VariableAccess color<testfiles/simpleenums.zeus:14:11> 'Color'
-                EnumValue Color::Red<testfiles/simpleenums.zeus:15:9> 'Color'
-                    BlockNode <testfiles/simpleenums.zeus:15:20>
-                        FnCall println<testfiles/simpleenums.zeus:15:23> 'void'
-                            FnArg "Color is Red"<testfiles/simpleenums.zeus:15:31>
-                                StringConstant "Color is Red"<testfiles/simpleenums.zeus:15:31> '[u8]'
-                EnumValue Color::Green<testfiles/simpleenums.zeus:16:9> 'Color'
-                    BlockNode <testfiles/simpleenums.zeus:16:22>
-                        FnCall println<testfiles/simpleenums.zeus:16:25> 'void'
-                            FnArg "Color is Green"<testfiles/simpleenums.zeus:16:33>
-                                StringConstant "Color is Green"<testfiles/simpleenums.zeus:16:33> '[u8]'
-                EnumValue Color::Blue<testfiles/simpleenums.zeus:17:9> 'Color'
-                    BlockNode <testfiles/simpleenums.zeus:17:21>
-                        FnCall println<testfiles/simpleenums.zeus:17:24> 'void'
-                            FnArg "Color is Blue"<testfiles/simpleenums.zeus:17:32>
-                                StringConstant "Color is Blue"<testfiles/simpleenums.zeus:17:32> '[u8]'
-    FunctionDefinition print_direction<testfiles/simpleenums.zeus:20:4> 'fn(Direction):void'
-        FnArg direction<testfiles/simpleenums.zeus:20:20> 'Direction'
-        BlockNode <testfiles/simpleenums.zeus:20:50>
-            MatchExpression match<testfiles/simpleenums.zeus:21:5> 'void'
-                VariableAccess direction<testfiles/simpleenums.zeus:21:11> 'Direction'
-                EnumValue Direction::North<testfiles/simpleenums.zeus:22:9> 'Direction'
-                    BlockNode <testfiles/simpleenums.zeus:22:26>
-                        FnCall println<testfiles/simpleenums.zeus:22:29> 'void'
-                            FnArg "Direction is North"<testfiles/simpleenums.zeus:22:37>
-                                StringConstant "Direction is North"<testfiles/simpleenums.zeus:22:37> '[u8]'
-                EnumValue Direction::East<testfiles/simpleenums.zeus:23:9> 'Direction'
-                    BlockNode <testfiles/simpleenums.zeus:23:25>
-                        FnCall println<testfiles/simpleenums.zeus:23:28> 'void'
-                            FnArg "Direction is East"<testfiles/simpleenums.zeus:23:36>
-                                StringConstant "Direction is East"<testfiles/simpleenums.zeus:23:36> '[u8]'
-                EnumValue Direction::South<testfiles/simpleenums.zeus:24:9> 'Direction'
-                    BlockNode <testfiles/simpleenums.zeus:24:26>
-                        FnCall println<testfiles/simpleenums.zeus:24:29> 'void'
-                            FnArg "Direction is South"<testfiles/simpleenums.zeus:24:37>
-                                StringConstant "Direction is South"<testfiles/simpleenums.zeus:24:37> '[u8]'
-                EnumValue Direction::West<testfiles/simpleenums.zeus:25:9> 'Direction'
-                    BlockNode <testfiles/simpleenums.zeus:25:25>
-                        FnCall println<testfiles/simpleenums.zeus:25:28> 'void'
-                            FnArg "Direction is West"<testfiles/simpleenums.zeus:25:36>
-                                StringConstant "Direction is West"<testfiles/simpleenums.zeus:25:36> '[u8]'
-    FunctionDefinition main<testfiles/simpleenums.zeus:28:4> 'fn():i32'
-        BlockNode <testfiles/simpleenums.zeus:28:17>
-            VariableDeclaration my_color<testfiles/simpleenums.zeus:29:9> 'Color'
-                EnumAccess Color::Green<testfiles/simpleenums.zeus:29:28> 'Color'
-            FnCall print_color<testfiles/simpleenums.zeus:30:5> 'void'
-                FnArg my_color<testfiles/simpleenums.zeus:30:17>
-                    VariableAccess my_color<testfiles/simpleenums.zeus:30:17> 'Color'
-            VariableDeclaration my_direction<testfiles/simpleenums.zeus:31:9> 'Direction'
-                EnumAccess Direction::South<testfiles/simpleenums.zeus:31:36> 'Direction'
-            FnCall print_direction<testfiles/simpleenums.zeus:32:5> 'void'
-                FnArg my_direction<testfiles/simpleenums.zeus:32:21>
-                    VariableAccess my_direction<testfiles/simpleenums.zeus:32:21> 'Direction'
-            ReturnStatement return<testfiles/simpleenums.zeus:33:5> 'i32'
-                NumberConstant 0<testfiles/simpleenums.zeus:33:12> 'i32'
+    FunctionDefinition print_color<FILENAME:13:4> 'fn(Color):void'
+        FnArg color<FILENAME:13:16> 'Color'
+        BlockNode <FILENAME:13:38>
+            MatchExpression match<FILENAME:14:5> 'void'
+                VariableAccess color<FILENAME:14:11> 'Color'
+                EnumValue Color::Red<FILENAME:15:9> 'Color'
+                    BlockNode <FILENAME:15:20>
+                        FnCall println<FILENAME:15:23> 'void'
+                            FnArg "Color is Red"<FILENAME:15:31>
+                                StringConstant "Color is Red"<FILENAME:15:31> '[u8]'
+                EnumValue Color::Green<FILENAME:16:9> 'Color'
+                    BlockNode <FILENAME:16:22>
+                        FnCall println<FILENAME:16:25> 'void'
+                            FnArg "Color is Green"<FILENAME:16:33>
+                                StringConstant "Color is Green"<FILENAME:16:33> '[u8]'
+                EnumValue Color::Blue<FILENAME:17:9> 'Color'
+                    BlockNode <FILENAME:17:21>
+                        FnCall println<FILENAME:17:24> 'void'
+                            FnArg "Color is Blue"<FILENAME:17:32>
+                                StringConstant "Color is Blue"<FILENAME:17:32> '[u8]'
+    FunctionDefinition print_direction<FILENAME:20:4> 'fn(Direction):void'
+        FnArg direction<FILENAME:20:20> 'Direction'
+        BlockNode <FILENAME:20:50>
+            MatchExpression match<FILENAME:21:5> 'void'
+                VariableAccess direction<FILENAME:21:11> 'Direction'
+                EnumValue Direction::North<FILENAME:22:9> 'Direction'
+                    BlockNode <FILENAME:22:26>
+                        FnCall println<FILENAME:22:29> 'void'
+                            FnArg "Direction is North"<FILENAME:22:37>
+                                StringConstant "Direction is North"<FILENAME:22:37> '[u8]'
+                EnumValue Direction::East<FILENAME:23:9> 'Direction'
+                    BlockNode <FILENAME:23:25>
+                        FnCall println<FILENAME:23:28> 'void'
+                            FnArg "Direction is East"<FILENAME:23:36>
+                                StringConstant "Direction is East"<FILENAME:23:36> '[u8]'
+                EnumValue Direction::South<FILENAME:24:9> 'Direction'
+                    BlockNode <FILENAME:24:26>
+                        FnCall println<FILENAME:24:29> 'void'
+                            FnArg "Direction is South"<FILENAME:24:37>
+                                StringConstant "Direction is South"<FILENAME:24:37> '[u8]'
+                EnumValue Direction::West<FILENAME:25:9> 'Direction'
+                    BlockNode <FILENAME:25:25>
+                        FnCall println<FILENAME:25:28> 'void'
+                            FnArg "Direction is West"<FILENAME:25:36>
+                                StringConstant "Direction is West"<FILENAME:25:36> '[u8]'
+    FunctionDefinition main<FILENAME:28:4> 'fn():i32'
+        BlockNode <FILENAME:28:17>
+            VariableDeclaration my_color<FILENAME:29:9> 'Color'
+                EnumAccess Color::Green<FILENAME:29:28> 'Color'
+            FnCall print_color<FILENAME:30:5> 'void'
+                FnArg my_color<FILENAME:30:17>
+                    VariableAccess my_color<FILENAME:30:17> 'Color'
+            VariableDeclaration my_direction<FILENAME:31:9> 'Direction'
+                EnumAccess Direction::South<FILENAME:31:36> 'Direction'
+            FnCall print_direction<FILENAME:32:5> 'void'
+                FnArg my_direction<FILENAME:32:21>
+                    VariableAccess my_direction<FILENAME:32:21> 'Direction'
+            ReturnStatement return<FILENAME:33:5> 'i32'
+                NumberConstant 0<FILENAME:33:12> 'i32'

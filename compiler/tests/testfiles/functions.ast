@@ -1,39 +1,39 @@
 Module functions.zeus::
     VariableDeclaration target_os 'ostype'
         EnumAccess ostype::LINUX 'ostype'
-    FunctionDefinition get_constant<testfiles/functions.zeus:1:4> 'fn():i32'
-        BlockNode <testfiles/functions.zeus:1:25>
-            ReturnStatement return<testfiles/functions.zeus:2:5> 'i32'
-                NumberConstant 42<testfiles/functions.zeus:2:12> 'i32'
-    FunctionDefinition add<testfiles/functions.zeus:4:4> 'fn(i32,i32):i32'
-        FnArg a<testfiles/functions.zeus:4:8> 'i32'
-        FnArg b<testfiles/functions.zeus:4:17> 'i32'
-        BlockNode <testfiles/functions.zeus:4:32>
-            ReturnStatement return<testfiles/functions.zeus:5:5> 'i32'
-                BinaryExpression +<testfiles/functions.zeus:5:14> 'i32'
-                    VariableAccess a<testfiles/functions.zeus:5:12> 'i32'
-                    VariableAccess b<testfiles/functions.zeus:5:16> 'i32'
-    FunctionDefinition main<testfiles/functions.zeus:7:4> 'fn():i32'
-        BlockNode <testfiles/functions.zeus:7:17>
-            VariableDeclaration const_value<testfiles/functions.zeus:8:9> 'i32'
-                FnCall get_constant<testfiles/functions.zeus:8:29> 'i32'
-            FnCall println<testfiles/functions.zeus:9:5> 'void'
-                FnArg "The constant value is:"<testfiles/functions.zeus:9:13>
-                    StringConstant "The constant value is:"<testfiles/functions.zeus:9:13> '[u8]'
-            FnCall println<testfiles/functions.zeus:10:5> 'void'
-                FnArg const_value<testfiles/functions.zeus:10:13>
-                    VariableAccess const_value<testfiles/functions.zeus:10:13> 'i32'
-            FnCall println<testfiles/functions.zeus:11:5> 'void'
-                FnArg "Adding 10 and 20 gives:"<testfiles/functions.zeus:11:13>
-                    StringConstant "Adding 10 and 20 gives:"<testfiles/functions.zeus:11:13> '[u8]'
-            VariableDeclaration sum<testfiles/functions.zeus:12:9> 'i32'
-                FnCall add<testfiles/functions.zeus:12:21> 'i32'
-                    FnArg 10<testfiles/functions.zeus:12:25>
-                        NumberConstant 10<testfiles/functions.zeus:12:25> 'i32'
-                    FnArg 20<testfiles/functions.zeus:12:29>
-                        NumberConstant 20<testfiles/functions.zeus:12:29> 'i32'
-            FnCall println<testfiles/functions.zeus:13:5> 'void'
-                FnArg sum<testfiles/functions.zeus:13:13>
-                    VariableAccess sum<testfiles/functions.zeus:13:13> 'i32'
-            ReturnStatement return<testfiles/functions.zeus:14:5> 'i32'
-                NumberConstant 0<testfiles/functions.zeus:14:12> 'i32'
+    FunctionDefinition get_constant<FILENAME:1:4> 'fn():i32'
+        BlockNode <FILENAME:1:25>
+            ReturnStatement return<FILENAME:2:5> 'i32'
+                NumberConstant 42<FILENAME:2:12> 'i32'
+    FunctionDefinition add<FILENAME:4:4> 'fn(i32,i32):i32'
+        FnArg a<FILENAME:4:8> 'i32'
+        FnArg b<FILENAME:4:17> 'i32'
+        BlockNode <FILENAME:4:32>
+            ReturnStatement return<FILENAME:5:5> 'i32'
+                BinaryExpression +<FILENAME:5:14> 'i32'
+                    VariableAccess a<FILENAME:5:12> 'i32'
+                    VariableAccess b<FILENAME:5:16> 'i32'
+    FunctionDefinition main<FILENAME:7:4> 'fn():i32'
+        BlockNode <FILENAME:7:17>
+            VariableDeclaration const_value<FILENAME:8:9> 'i32'
+                FnCall get_constant<FILENAME:8:29> 'i32'
+            FnCall println<FILENAME:9:5> 'void'
+                FnArg "The constant value is:"<FILENAME:9:13>
+                    StringConstant "The constant value is:"<FILENAME:9:13> '[u8]'
+            FnCall println<FILENAME:10:5> 'void'
+                FnArg const_value<FILENAME:10:13>
+                    VariableAccess const_value<FILENAME:10:13> 'i32'
+            FnCall println<FILENAME:11:5> 'void'
+                FnArg "Adding 10 and 20 gives:"<FILENAME:11:13>
+                    StringConstant "Adding 10 and 20 gives:"<FILENAME:11:13> '[u8]'
+            VariableDeclaration sum<FILENAME:12:9> 'i32'
+                FnCall add<FILENAME:12:21> 'i32'
+                    FnArg 10<FILENAME:12:25>
+                        NumberConstant 10<FILENAME:12:25> 'i32'
+                    FnArg 20<FILENAME:12:29>
+                        NumberConstant 20<FILENAME:12:29> 'i32'
+            FnCall println<FILENAME:13:5> 'void'
+                FnArg sum<FILENAME:13:13>
+                    VariableAccess sum<FILENAME:13:13> 'i32'
+            ReturnStatement return<FILENAME:14:5> 'i32'
+                NumberConstant 0<FILENAME:14:12> 'i32'

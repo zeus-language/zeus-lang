@@ -1,39 +1,39 @@
 Module pointer_array.zeus::
     VariableDeclaration target_os 'ostype'
         EnumAccess ostype::LINUX 'ostype'
-    FunctionDefinition print_args<testfiles/pointer_array.zeus:1:4> 'fn([*u8]):void'
-        FnArg args<testfiles/pointer_array.zeus:1:15> '[*u8]'
-        BlockNode <testfiles/pointer_array.zeus:1:35>
-            ForNode for<testfiles/pointer_array.zeus:2:5> '*u8'
-                iterator arg<testfiles/pointer_array.zeus:2:13>
-                    VariableAccess args<testfiles/pointer_array.zeus:2:20> '[*u8]'
-                BlockNode <testfiles/pointer_array.zeus:2:25>
-                    FnCall println<testfiles/pointer_array.zeus:3:9> 'void'
-                        FnArg arg<testfiles/pointer_array.zeus:3:17>
-                            VariableAccess arg<testfiles/pointer_array.zeus:3:17> '*u8'
-    FunctionDefinition main<testfiles/pointer_array.zeus:6:4> 'fn():i32'
-        BlockNode <testfiles/pointer_array.zeus:6:16>
-            VariableDeclaration args<testfiles/pointer_array.zeus:7:9> 'array[*u8; 2]'
-                ArrayInitializer -<testfiles/pointer_array.zeus:7:25> 'array[*u8; 2]'
-                    TypeCast as<testfiles/pointer_array.zeus:7:34> '*u8'
-                        RawString r"asde"<testfiles/pointer_array.zeus:7:26> 'array[u8; 4]'
-                    TypeCast as<testfiles/pointer_array.zeus:7:48> '*u8'
-                        RawString r"bcd"<testfiles/pointer_array.zeus:7:41> 'array[u8; 3]'
-            FnCall println<testfiles/pointer_array.zeus:8:5> 'void'
-                FnArg "---- Array Loop ----"<testfiles/pointer_array.zeus:8:13>
-                    StringConstant "---- Array Loop ----"<testfiles/pointer_array.zeus:8:13> '[u8]'
-            ForNode for<testfiles/pointer_array.zeus:9:5> '*u8'
-                iterator arg<testfiles/pointer_array.zeus:9:13>
-                    VariableAccess args<testfiles/pointer_array.zeus:9:20> 'array[*u8; 2]'
-                BlockNode <testfiles/pointer_array.zeus:9:25>
-                    FnCall println<testfiles/pointer_array.zeus:10:9> 'void'
-                        FnArg arg<testfiles/pointer_array.zeus:10:17>
-                            VariableAccess arg<testfiles/pointer_array.zeus:10:17> '*u8'
-            FnCall println<testfiles/pointer_array.zeus:12:5> 'void'
-                FnArg "---- Range Loop ----"<testfiles/pointer_array.zeus:12:13>
-                    StringConstant "---- Range Loop ----"<testfiles/pointer_array.zeus:12:13> '[u8]'
-            FnCall print_args<testfiles/pointer_array.zeus:13:5> 'void'
-                FnArg args<testfiles/pointer_array.zeus:13:16>
-                    VariableAccess args<testfiles/pointer_array.zeus:13:16> 'array[*u8; 2]'
-            ReturnStatement return<testfiles/pointer_array.zeus:15:5> 'i32'
-                NumberConstant 0<testfiles/pointer_array.zeus:15:12> 'i32'
+    FunctionDefinition print_args<FILENAME:1:4> 'fn([*u8]):void'
+        FnArg args<FILENAME:1:15> '[*u8]'
+        BlockNode <FILENAME:1:35>
+            ForNode for<FILENAME:2:5> '*u8'
+                iterator arg<FILENAME:2:13>
+                    VariableAccess args<FILENAME:2:20> '[*u8]'
+                BlockNode <FILENAME:2:25>
+                    FnCall println<FILENAME:3:9> 'void'
+                        FnArg arg<FILENAME:3:17>
+                            VariableAccess arg<FILENAME:3:17> '*u8'
+    FunctionDefinition main<FILENAME:6:4> 'fn():i32'
+        BlockNode <FILENAME:6:16>
+            VariableDeclaration args<FILENAME:7:9> 'array[*u8; 2]'
+                ArrayInitializer -<FILENAME:7:25> 'array[*u8; 2]'
+                    TypeCast as<FILENAME:7:34> '*u8'
+                        RawString r"asde"<FILENAME:7:26> 'array[u8; 4]'
+                    TypeCast as<FILENAME:7:48> '*u8'
+                        RawString r"bcd"<FILENAME:7:41> 'array[u8; 3]'
+            FnCall println<FILENAME:8:5> 'void'
+                FnArg "---- Array Loop ----"<FILENAME:8:13>
+                    StringConstant "---- Array Loop ----"<FILENAME:8:13> '[u8]'
+            ForNode for<FILENAME:9:5> '*u8'
+                iterator arg<FILENAME:9:13>
+                    VariableAccess args<FILENAME:9:20> 'array[*u8; 2]'
+                BlockNode <FILENAME:9:25>
+                    FnCall println<FILENAME:10:9> 'void'
+                        FnArg arg<FILENAME:10:17>
+                            VariableAccess arg<FILENAME:10:17> '*u8'
+            FnCall println<FILENAME:12:5> 'void'
+                FnArg "---- Range Loop ----"<FILENAME:12:13>
+                    StringConstant "---- Range Loop ----"<FILENAME:12:13> '[u8]'
+            FnCall print_args<FILENAME:13:5> 'void'
+                FnArg args<FILENAME:13:16>
+                    VariableAccess args<FILENAME:13:16> 'array[*u8; 2]'
+            ReturnStatement return<FILENAME:15:5> 'i32'
+                NumberConstant 0<FILENAME:15:12> 'i32'

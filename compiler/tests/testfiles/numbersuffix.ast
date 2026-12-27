@@ -1,99 +1,99 @@
 Module numbersuffix.zeus::
     VariableDeclaration target_os 'ostype'
         EnumAccess ostype::LINUX 'ostype'
-    FunctionDefinition main<testfiles/numbersuffix.zeus:2:4> 'fn():i32'
-        BlockNode <testfiles/numbersuffix.zeus:2:17>
-            VariableDeclaration i16num<testfiles/numbersuffix.zeus:3:9> 'i16'
-                NumberConstant 12i16<testfiles/numbersuffix.zeus:3:18> 'i16'
-            VariableDeclaration i16types<testfiles/numbersuffix.zeus:4:9> 'i16'
-                NumberConstant 12i16<testfiles/numbersuffix.zeus:4:26> 'i16'
-            IfExpression if<testfiles/numbersuffix.zeus:5:5>
-                BlockNode <testfiles/numbersuffix.zeus:5:27>
-                    FnCall println<testfiles/numbersuffix.zeus:6:9> 'void'
-                        FnArg temp0<testfiles/numbersuffix.zeus:6:17>
-                            InterpolatedString temp0<testfiles/numbersuffix.zeus:6:17> 'string'
-                                VariableAccess temp0<testfiles/numbersuffix.zeus:6:17> 'string'
-                                VariableDeclaration temp0<testfiles/numbersuffix.zeus:6:17> 'string'
-                                MethodCall append<testfiles/numbersuffix.zeus:6:17> 'void'
-                                    instance temp0<testfiles/numbersuffix.zeus:6:17>
-                                        ReferneceAccess temp0<testfiles/numbersuffix.zeus:6:17> '&string'
-                                            VariableAccess temp0<testfiles/numbersuffix.zeus:6:17> 'string'
-                                    FnArg "<testfiles/numbersuffix.zeus:6:17>
-                                        StringConstant "<testfiles/numbersuffix.zeus:6:17> '[u8]'
-                                DeferStatement "<testfiles/numbersuffix.zeus:6:17>
-                                    MethodCall destroy<testfiles/numbersuffix.zeus:6:17> 'void'
-                                        instance temp0<testfiles/numbersuffix.zeus:6:17>
-                                            ReferneceAccess temp0<testfiles/numbersuffix.zeus:6:17> '&string'
-                                                VariableAccess temp0<testfiles/numbersuffix.zeus:6:17> 'string'
-                                MethodCall append<testfiles/numbersuffix.zeus:6:17> 'void'
-                                    instance temp0<testfiles/numbersuffix.zeus:6:17>
-                                        ReferneceAccess temp0<testfiles/numbersuffix.zeus:6:17> '&string'
-                                            VariableAccess temp0<testfiles/numbersuffix.zeus:6:17> 'string'
-                                    FnArg i16num<testfiles/numbersuffix.zeus:6:20>
-                                        VariableAccess i16num<testfiles/numbersuffix.zeus:6:20> 'i16'
-                                MethodCall append<testfiles/numbersuffix.zeus:6:17> 'void'
-                                    instance temp0<testfiles/numbersuffix.zeus:6:17>
-                                        ReferneceAccess temp0<testfiles/numbersuffix.zeus:6:17> '&string'
-                                            VariableAccess temp0<testfiles/numbersuffix.zeus:6:17> 'string'
-                                    FnArg  == <testfiles/numbersuffix.zeus:6:27>
-                                        StringConstant  == <testfiles/numbersuffix.zeus:6:27> '[u8]'
-                                MethodCall append<testfiles/numbersuffix.zeus:6:17> 'void'
-                                    instance temp0<testfiles/numbersuffix.zeus:6:17>
-                                        ReferneceAccess temp0<testfiles/numbersuffix.zeus:6:17> '&string'
-                                            VariableAccess temp0<testfiles/numbersuffix.zeus:6:17> 'string'
-                                    FnArg i16types<testfiles/numbersuffix.zeus:6:33>
-                                        VariableAccess i16types<testfiles/numbersuffix.zeus:6:33> 'i16'
-                                MethodCall append<testfiles/numbersuffix.zeus:6:17> 'void'
-                                    instance temp0<testfiles/numbersuffix.zeus:6:17>
-                                        ReferneceAccess temp0<testfiles/numbersuffix.zeus:6:17> '&string'
-                                            VariableAccess temp0<testfiles/numbersuffix.zeus:6:17> 'string'
-                                    FnArg "<testfiles/numbersuffix.zeus:6:42>
-                                        StringConstant "<testfiles/numbersuffix.zeus:6:42> '[u8]'
-            VariableDeclaration i8num<testfiles/numbersuffix.zeus:8:9> 'i8'
-                NumberConstant 12i8<testfiles/numbersuffix.zeus:8:17> 'i8'
-            VariableDeclaration i8types<testfiles/numbersuffix.zeus:9:9> 'i8'
-                NumberConstant 12i8<testfiles/numbersuffix.zeus:9:24> 'i8'
-            IfExpression if<testfiles/numbersuffix.zeus:10:5>
-                BlockNode <testfiles/numbersuffix.zeus:10:25>
-                    FnCall println<testfiles/numbersuffix.zeus:11:9> 'void'
-                        FnArg temp1<testfiles/numbersuffix.zeus:11:17>
-                            InterpolatedString temp1<testfiles/numbersuffix.zeus:11:17> 'string'
-                                VariableAccess temp1<testfiles/numbersuffix.zeus:11:17> 'string'
-                                VariableDeclaration temp1<testfiles/numbersuffix.zeus:11:17> 'string'
-                                MethodCall append<testfiles/numbersuffix.zeus:11:17> 'void'
-                                    instance temp1<testfiles/numbersuffix.zeus:11:17>
-                                        ReferneceAccess temp1<testfiles/numbersuffix.zeus:11:17> '&string'
-                                            VariableAccess temp1<testfiles/numbersuffix.zeus:11:17> 'string'
-                                    FnArg "<testfiles/numbersuffix.zeus:11:17>
-                                        StringConstant "<testfiles/numbersuffix.zeus:11:17> '[u8]'
-                                DeferStatement "<testfiles/numbersuffix.zeus:11:17>
-                                    MethodCall destroy<testfiles/numbersuffix.zeus:11:17> 'void'
-                                        instance temp1<testfiles/numbersuffix.zeus:11:17>
-                                            ReferneceAccess temp1<testfiles/numbersuffix.zeus:11:17> '&string'
-                                                VariableAccess temp1<testfiles/numbersuffix.zeus:11:17> 'string'
-                                MethodCall append<testfiles/numbersuffix.zeus:11:17> 'void'
-                                    instance temp1<testfiles/numbersuffix.zeus:11:17>
-                                        ReferneceAccess temp1<testfiles/numbersuffix.zeus:11:17> '&string'
-                                            VariableAccess temp1<testfiles/numbersuffix.zeus:11:17> 'string'
-                                    FnArg i8num<testfiles/numbersuffix.zeus:11:20>
-                                        VariableAccess i8num<testfiles/numbersuffix.zeus:11:20> 'i8'
-                                MethodCall append<testfiles/numbersuffix.zeus:11:17> 'void'
-                                    instance temp1<testfiles/numbersuffix.zeus:11:17>
-                                        ReferneceAccess temp1<testfiles/numbersuffix.zeus:11:17> '&string'
-                                            VariableAccess temp1<testfiles/numbersuffix.zeus:11:17> 'string'
-                                    FnArg  == <testfiles/numbersuffix.zeus:11:26>
-                                        StringConstant  == <testfiles/numbersuffix.zeus:11:26> '[u8]'
-                                MethodCall append<testfiles/numbersuffix.zeus:11:17> 'void'
-                                    instance temp1<testfiles/numbersuffix.zeus:11:17>
-                                        ReferneceAccess temp1<testfiles/numbersuffix.zeus:11:17> '&string'
-                                            VariableAccess temp1<testfiles/numbersuffix.zeus:11:17> 'string'
-                                    FnArg i8types<testfiles/numbersuffix.zeus:11:32>
-                                        VariableAccess i8types<testfiles/numbersuffix.zeus:11:32> 'i8'
-                                MethodCall append<testfiles/numbersuffix.zeus:11:17> 'void'
-                                    instance temp1<testfiles/numbersuffix.zeus:11:17>
-                                        ReferneceAccess temp1<testfiles/numbersuffix.zeus:11:17> '&string'
-                                            VariableAccess temp1<testfiles/numbersuffix.zeus:11:17> 'string'
-                                    FnArg "<testfiles/numbersuffix.zeus:11:40>
-                                        StringConstant "<testfiles/numbersuffix.zeus:11:40> '[u8]'
-            ReturnStatement return<testfiles/numbersuffix.zeus:13:5> 'i32'
-                NumberConstant 0<testfiles/numbersuffix.zeus:13:12> 'i32'
+    FunctionDefinition main<FILENAME:2:4> 'fn():i32'
+        BlockNode <FILENAME:2:17>
+            VariableDeclaration i16num<FILENAME:3:9> 'i16'
+                NumberConstant 12i16<FILENAME:3:18> 'i16'
+            VariableDeclaration i16types<FILENAME:4:9> 'i16'
+                NumberConstant 12i16<FILENAME:4:26> 'i16'
+            IfExpression if<FILENAME:5:5>
+                BlockNode <FILENAME:5:27>
+                    FnCall println<FILENAME:6:9> 'void'
+                        FnArg temp0<FILENAME:6:17>
+                            InterpolatedString temp0<FILENAME:6:17> 'string'
+                                VariableAccess temp0<FILENAME:6:17> 'string'
+                                VariableDeclaration temp0<FILENAME:6:17> 'string'
+                                MethodCall append<FILENAME:6:17> 'void'
+                                    instance temp0<FILENAME:6:17>
+                                        ReferneceAccess temp0<FILENAME:6:17> '&string'
+                                            VariableAccess temp0<FILENAME:6:17> 'string'
+                                    FnArg "<FILENAME:6:17>
+                                        StringConstant "<FILENAME:6:17> '[u8]'
+                                DeferStatement "<FILENAME:6:17>
+                                    MethodCall destroy<FILENAME:6:17> 'void'
+                                        instance temp0<FILENAME:6:17>
+                                            ReferneceAccess temp0<FILENAME:6:17> '&string'
+                                                VariableAccess temp0<FILENAME:6:17> 'string'
+                                MethodCall append<FILENAME:6:17> 'void'
+                                    instance temp0<FILENAME:6:17>
+                                        ReferneceAccess temp0<FILENAME:6:17> '&string'
+                                            VariableAccess temp0<FILENAME:6:17> 'string'
+                                    FnArg i16num<FILENAME:6:20>
+                                        VariableAccess i16num<FILENAME:6:20> 'i16'
+                                MethodCall append<FILENAME:6:17> 'void'
+                                    instance temp0<FILENAME:6:17>
+                                        ReferneceAccess temp0<FILENAME:6:17> '&string'
+                                            VariableAccess temp0<FILENAME:6:17> 'string'
+                                    FnArg  == <FILENAME:6:27>
+                                        StringConstant  == <FILENAME:6:27> '[u8]'
+                                MethodCall append<FILENAME:6:17> 'void'
+                                    instance temp0<FILENAME:6:17>
+                                        ReferneceAccess temp0<FILENAME:6:17> '&string'
+                                            VariableAccess temp0<FILENAME:6:17> 'string'
+                                    FnArg i16types<FILENAME:6:33>
+                                        VariableAccess i16types<FILENAME:6:33> 'i16'
+                                MethodCall append<FILENAME:6:17> 'void'
+                                    instance temp0<FILENAME:6:17>
+                                        ReferneceAccess temp0<FILENAME:6:17> '&string'
+                                            VariableAccess temp0<FILENAME:6:17> 'string'
+                                    FnArg "<FILENAME:6:42>
+                                        StringConstant "<FILENAME:6:42> '[u8]'
+            VariableDeclaration i8num<FILENAME:8:9> 'i8'
+                NumberConstant 12i8<FILENAME:8:17> 'i8'
+            VariableDeclaration i8types<FILENAME:9:9> 'i8'
+                NumberConstant 12i8<FILENAME:9:24> 'i8'
+            IfExpression if<FILENAME:10:5>
+                BlockNode <FILENAME:10:25>
+                    FnCall println<FILENAME:11:9> 'void'
+                        FnArg temp1<FILENAME:11:17>
+                            InterpolatedString temp1<FILENAME:11:17> 'string'
+                                VariableAccess temp1<FILENAME:11:17> 'string'
+                                VariableDeclaration temp1<FILENAME:11:17> 'string'
+                                MethodCall append<FILENAME:11:17> 'void'
+                                    instance temp1<FILENAME:11:17>
+                                        ReferneceAccess temp1<FILENAME:11:17> '&string'
+                                            VariableAccess temp1<FILENAME:11:17> 'string'
+                                    FnArg "<FILENAME:11:17>
+                                        StringConstant "<FILENAME:11:17> '[u8]'
+                                DeferStatement "<FILENAME:11:17>
+                                    MethodCall destroy<FILENAME:11:17> 'void'
+                                        instance temp1<FILENAME:11:17>
+                                            ReferneceAccess temp1<FILENAME:11:17> '&string'
+                                                VariableAccess temp1<FILENAME:11:17> 'string'
+                                MethodCall append<FILENAME:11:17> 'void'
+                                    instance temp1<FILENAME:11:17>
+                                        ReferneceAccess temp1<FILENAME:11:17> '&string'
+                                            VariableAccess temp1<FILENAME:11:17> 'string'
+                                    FnArg i8num<FILENAME:11:20>
+                                        VariableAccess i8num<FILENAME:11:20> 'i8'
+                                MethodCall append<FILENAME:11:17> 'void'
+                                    instance temp1<FILENAME:11:17>
+                                        ReferneceAccess temp1<FILENAME:11:17> '&string'
+                                            VariableAccess temp1<FILENAME:11:17> 'string'
+                                    FnArg  == <FILENAME:11:26>
+                                        StringConstant  == <FILENAME:11:26> '[u8]'
+                                MethodCall append<FILENAME:11:17> 'void'
+                                    instance temp1<FILENAME:11:17>
+                                        ReferneceAccess temp1<FILENAME:11:17> '&string'
+                                            VariableAccess temp1<FILENAME:11:17> 'string'
+                                    FnArg i8types<FILENAME:11:32>
+                                        VariableAccess i8types<FILENAME:11:32> 'i8'
+                                MethodCall append<FILENAME:11:17> 'void'
+                                    instance temp1<FILENAME:11:17>
+                                        ReferneceAccess temp1<FILENAME:11:17> '&string'
+                                            VariableAccess temp1<FILENAME:11:17> 'string'
+                                    FnArg "<FILENAME:11:40>
+                                        StringConstant "<FILENAME:11:40> '[u8]'
+            ReturnStatement return<FILENAME:13:5> 'i32'
+                NumberConstant 0<FILENAME:13:12> 'i32'

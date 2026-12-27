@@ -1,47 +1,47 @@
 Module arraytest.zeus::
     VariableDeclaration target_os 'ostype'
         EnumAccess ostype::LINUX 'ostype'
-    FunctionDefinition main<testfiles/arraytest.zeus:2:4> 'fn():i32'
-        BlockNode <testfiles/arraytest.zeus:2:17>
-            VariableDeclaration arr<testfiles/arraytest.zeus:3:9> 'array[i32; 5]'
-                ArrayInitializer -<testfiles/arraytest.zeus:3:26> 'array[i32; 5]'
-                    NumberConstant 10<testfiles/arraytest.zeus:3:27> 'i32'
-                    NumberConstant 20<testfiles/arraytest.zeus:3:31> 'i32'
-                    NumberConstant 30<testfiles/arraytest.zeus:3:35> 'i32'
-                    NumberConstant 40<testfiles/arraytest.zeus:3:39> 'i32'
-                    NumberConstant 50<testfiles/arraytest.zeus:3:43> 'i32'
-            VariableDeclaration sum<testfiles/arraytest.zeus:4:13> 'i32'
-                NumberConstant 0<testfiles/arraytest.zeus:4:25> 'i32'
-            ForNode for<testfiles/arraytest.zeus:5:5> 'i32'
-                iterator i<testfiles/arraytest.zeus:5:13>
-                    RangeExpression 0<testfiles/arraytest.zeus:5:18> 'i32'
-                        NumberConstant 0<testfiles/arraytest.zeus:5:18> 'i32'
-                        MethodCall length<testfiles/arraytest.zeus:5:27> 'i32'
-                            instance arr<testfiles/arraytest.zeus:5:23>
-                                ReferneceAccess arr<testfiles/arraytest.zeus:5:23> '&array[i32; 5]'
-                                    VariableAccess arr<testfiles/arraytest.zeus:5:23> 'array[i32; 5]'
-                BlockNode <testfiles/arraytest.zeus:5:36>
-                    VariableAssignment sum<testfiles/arraytest.zeus:6:9>
-                        BinaryExpression +<testfiles/arraytest.zeus:6:19> 'i32'
-                            VariableAccess sum<testfiles/arraytest.zeus:6:15> 'i32'
-                            ArrayAccess arr<testfiles/arraytest.zeus:6:21> 'i32'
-                                IndexNode i<testfiles/arraytest.zeus:6:25>
-                                    VariableAccess i<testfiles/arraytest.zeus:6:25> 'i32'
-            FnCall println<testfiles/arraytest.zeus:8:5> 'void'
-                FnArg "Array elements:"<testfiles/arraytest.zeus:8:13>
-                    StringConstant "Array elements:"<testfiles/arraytest.zeus:8:13> '[u8]'
-            ForNode for<testfiles/arraytest.zeus:9:5> 'i32'
-                iterator val<testfiles/arraytest.zeus:9:13>
-                    VariableAccess arr<testfiles/arraytest.zeus:9:20> 'array[i32; 5]'
-                BlockNode <testfiles/arraytest.zeus:9:24>
-                    FnCall println<testfiles/arraytest.zeus:10:9> 'void'
-                        FnArg val<testfiles/arraytest.zeus:10:17>
-                            VariableAccess val<testfiles/arraytest.zeus:10:17> 'i32'
-            FnCall println<testfiles/arraytest.zeus:12:5> 'void'
-                FnArg "Sum of array elements:"<testfiles/arraytest.zeus:12:13>
-                    StringConstant "Sum of array elements:"<testfiles/arraytest.zeus:12:13> '[u8]'
-            FnCall println<testfiles/arraytest.zeus:13:5> 'void'
-                FnArg sum<testfiles/arraytest.zeus:13:13>
-                    VariableAccess sum<testfiles/arraytest.zeus:13:13> 'i32'
-            ReturnStatement return<testfiles/arraytest.zeus:14:5> 'i32'
-                NumberConstant 0<testfiles/arraytest.zeus:14:12> 'i32'
+    FunctionDefinition main<FILENAME:2:4> 'fn():i32'
+        BlockNode <FILENAME:2:17>
+            VariableDeclaration arr<FILENAME:3:9> 'array[i32; 5]'
+                ArrayInitializer -<FILENAME:3:26> 'array[i32; 5]'
+                    NumberConstant 10<FILENAME:3:27> 'i32'
+                    NumberConstant 20<FILENAME:3:31> 'i32'
+                    NumberConstant 30<FILENAME:3:35> 'i32'
+                    NumberConstant 40<FILENAME:3:39> 'i32'
+                    NumberConstant 50<FILENAME:3:43> 'i32'
+            VariableDeclaration sum<FILENAME:4:13> 'i32'
+                NumberConstant 0<FILENAME:4:25> 'i32'
+            ForNode for<FILENAME:5:5> 'i32'
+                iterator i<FILENAME:5:13>
+                    RangeExpression 0<FILENAME:5:18> 'i32'
+                        NumberConstant 0<FILENAME:5:18> 'i32'
+                        MethodCall length<FILENAME:5:27> 'i32'
+                            instance arr<FILENAME:5:23>
+                                ReferneceAccess arr<FILENAME:5:23> '&array[i32; 5]'
+                                    VariableAccess arr<FILENAME:5:23> 'array[i32; 5]'
+                BlockNode <FILENAME:5:36>
+                    VariableAssignment sum<FILENAME:6:9>
+                        BinaryExpression +<FILENAME:6:19> 'i32'
+                            VariableAccess sum<FILENAME:6:15> 'i32'
+                            ArrayAccess arr<FILENAME:6:21> 'i32'
+                                IndexNode i<FILENAME:6:25>
+                                    VariableAccess i<FILENAME:6:25> 'i32'
+            FnCall println<FILENAME:8:5> 'void'
+                FnArg "Array elements:"<FILENAME:8:13>
+                    StringConstant "Array elements:"<FILENAME:8:13> '[u8]'
+            ForNode for<FILENAME:9:5> 'i32'
+                iterator val<FILENAME:9:13>
+                    VariableAccess arr<FILENAME:9:20> 'array[i32; 5]'
+                BlockNode <FILENAME:9:24>
+                    FnCall println<FILENAME:10:9> 'void'
+                        FnArg val<FILENAME:10:17>
+                            VariableAccess val<FILENAME:10:17> 'i32'
+            FnCall println<FILENAME:12:5> 'void'
+                FnArg "Sum of array elements:"<FILENAME:12:13>
+                    StringConstant "Sum of array elements:"<FILENAME:12:13> '[u8]'
+            FnCall println<FILENAME:13:5> 'void'
+                FnArg sum<FILENAME:13:13>
+                    VariableAccess sum<FILENAME:13:13> 'i32'
+            ReturnStatement return<FILENAME:14:5> 'i32'
+                NumberConstant 0<FILENAME:14:12> 'i32'

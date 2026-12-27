@@ -50,7 +50,12 @@ TEST_P(DumpAstTest, TestNoError) {
     if (!result.contains("UnknownNode")) {
         std::filesystem::path test = "/home/stefan/projects/zeus-lang/compiler/tests" / output_path;
         std::ofstream out(test);
-        out << result;
+        std::string placeholder = "FILENAME";
+        std::string output = result;
+        std::string path = input_path.string();
+        while (output.find(path) != std::string::npos)
+            output = output.replace(output.find(path), path.size(), placeholder);
+        out << output;
         out.close();
     }
 
@@ -65,6 +70,9 @@ TEST_P(DumpAstTest, TestNoError) {
     std::stringstream buffer;
     buffer << file.rdbuf();
     auto expected = buffer.str();
+    std::string placeholder = "FILENAME";
+    while (expected.find(placeholder) != std::string::npos)
+        expected = expected.replace(expected.find(placeholder), placeholder.size(), input_path.string());
 
     std::cout << "current path" << std::filesystem::current_path();
     std::cout << "expected: " << expected;

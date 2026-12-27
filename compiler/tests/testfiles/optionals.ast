@@ -1,73 +1,73 @@
 Module optionals.zeus::
     VariableDeclaration target_os 'ostype'
         EnumAccess ostype::LINUX 'ostype'
-    FunctionDefinition xget<testfiles/optionals.zeus:4:4> 'fn(i32):Option<u8>'
-        FnArg i<testfiles/optionals.zeus:4:9> 'i32'
-        BlockNode <testfiles/optionals.zeus:4:31>
-            IfExpression if<testfiles/optionals.zeus:5:5>
-                BlockNode <testfiles/optionals.zeus:5:15>
-                    ReturnStatement return<testfiles/optionals.zeus:6:8> 'Option<u8>'
-                        EnumAccess Option::None<testfiles/optionals.zeus:6:15> 'Option<u8>'
-            ReturnStatement return<testfiles/optionals.zeus:8:5> 'Option<u8>'
-                FnCall Some<testfiles/optionals.zeus:8:20> 'Option<u8>'
-                    FnArg 'T'<testfiles/optionals.zeus:8:25>
-                        NumberConstant 'T'<testfiles/optionals.zeus:8:25> 'u8'
-    FunctionDefinition print_opt<testfiles/optionals.zeus:10:4> 'fn(Option<u8>):void'
-        FnArg param<testfiles/optionals.zeus:10:14> 'Option<u8>'
-        BlockNode <testfiles/optionals.zeus:10:39>
-            MatchExpression match<testfiles/optionals.zeus:11:5> 'void'
-                VariableAccess param<testfiles/optionals.zeus:11:11> 'Option<u8>'
-                DestructureTuple Some::Option<testfiles/optionals.zeus:12:17> 'Option<u8>'
-                    MemberName s<testfiles/optionals.zeus:12:22>
-                    BlockNode <testfiles/optionals.zeus:12:25>
-                        FnCall println<testfiles/optionals.zeus:12:28> 'void'
-                            FnArg temp0<testfiles/optionals.zeus:12:36>
-                                InterpolatedString temp0<testfiles/optionals.zeus:12:36> 'string'
-                                    VariableAccess temp0<testfiles/optionals.zeus:12:36> 'string'
-                                    VariableDeclaration temp0<testfiles/optionals.zeus:12:36> 'string'
-                                    MethodCall append<testfiles/optionals.zeus:12:36> 'void'
-                                        instance temp0<testfiles/optionals.zeus:12:36>
-                                            ReferneceAccess temp0<testfiles/optionals.zeus:12:36> '&string'
-                                                VariableAccess temp0<testfiles/optionals.zeus:12:36> 'string'
-                                        FnArg "Some(<testfiles/optionals.zeus:12:36>
-                                            StringConstant "Some(<testfiles/optionals.zeus:12:36> '[u8]'
-                                    DeferStatement "Some(<testfiles/optionals.zeus:12:36>
-                                        MethodCall destroy<testfiles/optionals.zeus:12:36> 'void'
-                                            instance temp0<testfiles/optionals.zeus:12:36>
-                                                ReferneceAccess temp0<testfiles/optionals.zeus:12:36> '&string'
-                                                    VariableAccess temp0<testfiles/optionals.zeus:12:36> 'string'
-                                    MethodCall append<testfiles/optionals.zeus:12:36> 'void'
-                                        instance temp0<testfiles/optionals.zeus:12:36>
-                                            ReferneceAccess temp0<testfiles/optionals.zeus:12:36> '&string'
-                                                VariableAccess temp0<testfiles/optionals.zeus:12:36> 'string'
-                                        FnArg s<testfiles/optionals.zeus:12:44>
-                                            VariableAccess s<testfiles/optionals.zeus:12:44> 'u8'
-                                    MethodCall append<testfiles/optionals.zeus:12:36> 'void'
-                                        instance temp0<testfiles/optionals.zeus:12:36>
-                                            ReferneceAccess temp0<testfiles/optionals.zeus:12:36> '&string'
-                                                VariableAccess temp0<testfiles/optionals.zeus:12:36> 'string'
-                                        FnArg )"<testfiles/optionals.zeus:12:46>
-                                            StringConstant )"<testfiles/optionals.zeus:12:46> '[u8]'
-                EnumValue Option::None<testfiles/optionals.zeus:13:9> 'Option<u8>'
-                    BlockNode <testfiles/optionals.zeus:13:22>
-                        FnCall println<testfiles/optionals.zeus:13:25> 'void'
-                            FnArg "None"<testfiles/optionals.zeus:13:33>
-                                StringConstant "None"<testfiles/optionals.zeus:13:33> '[u8]'
-    FunctionDefinition main<testfiles/optionals.zeus:17:4> 'fn():i32'
-        BlockNode <testfiles/optionals.zeus:17:16>
-            VariableDeclaration no<testfiles/optionals.zeus:18:9> 'Option<u8>'
-                FnCall xget<testfiles/optionals.zeus:18:14> 'Option<u8>'
-                    FnArg 12<testfiles/optionals.zeus:18:19>
-                        NumberConstant 12<testfiles/optionals.zeus:18:19> 'i32'
-            VariableDeclaration yes<testfiles/optionals.zeus:19:9> 'Option<u8>'
-                FnCall xget<testfiles/optionals.zeus:19:15> 'Option<u8>'
-                    FnArg 9<testfiles/optionals.zeus:19:20>
-                        NumberConstant 9<testfiles/optionals.zeus:19:20> 'i32'
-            FnCall print_opt<testfiles/optionals.zeus:21:5> 'void'
-                FnArg no<testfiles/optionals.zeus:21:15>
-                    VariableAccess no<testfiles/optionals.zeus:21:15> 'Option<u8>'
-            FnCall print_opt<testfiles/optionals.zeus:22:5> 'void'
-                FnArg yes<testfiles/optionals.zeus:22:15>
-                    VariableAccess yes<testfiles/optionals.zeus:22:15> 'Option<u8>'
-            ReturnStatement return<testfiles/optionals.zeus:23:5> 'i32'
-                NumberConstant 0<testfiles/optionals.zeus:23:12> 'i32'
+    FunctionDefinition xget<FILENAME:4:4> 'fn(i32):Option<u8>'
+        FnArg i<FILENAME:4:9> 'i32'
+        BlockNode <FILENAME:4:31>
+            IfExpression if<FILENAME:5:5>
+                BlockNode <FILENAME:5:15>
+                    ReturnStatement return<FILENAME:6:8> 'Option<u8>'
+                        EnumAccess Option::None<FILENAME:6:15> 'Option<u8>'
+            ReturnStatement return<FILENAME:8:5> 'Option<u8>'
+                FnCall Some<FILENAME:8:20> 'Option<u8>'
+                    FnArg 'T'<FILENAME:8:25>
+                        NumberConstant 'T'<FILENAME:8:25> 'u8'
+    FunctionDefinition print_opt<FILENAME:10:4> 'fn(Option<u8>):void'
+        FnArg param<FILENAME:10:14> 'Option<u8>'
+        BlockNode <FILENAME:10:39>
+            MatchExpression match<FILENAME:11:5> 'void'
+                VariableAccess param<FILENAME:11:11> 'Option<u8>'
+                DestructureTuple Some::Option<FILENAME:12:17> 'Option<u8>'
+                    MemberName s<FILENAME:12:22>
+                    BlockNode <FILENAME:12:25>
+                        FnCall println<FILENAME:12:28> 'void'
+                            FnArg temp0<FILENAME:12:36>
+                                InterpolatedString temp0<FILENAME:12:36> 'string'
+                                    VariableAccess temp0<FILENAME:12:36> 'string'
+                                    VariableDeclaration temp0<FILENAME:12:36> 'string'
+                                    MethodCall append<FILENAME:12:36> 'void'
+                                        instance temp0<FILENAME:12:36>
+                                            ReferneceAccess temp0<FILENAME:12:36> '&string'
+                                                VariableAccess temp0<FILENAME:12:36> 'string'
+                                        FnArg "Some(<FILENAME:12:36>
+                                            StringConstant "Some(<FILENAME:12:36> '[u8]'
+                                    DeferStatement "Some(<FILENAME:12:36>
+                                        MethodCall destroy<FILENAME:12:36> 'void'
+                                            instance temp0<FILENAME:12:36>
+                                                ReferneceAccess temp0<FILENAME:12:36> '&string'
+                                                    VariableAccess temp0<FILENAME:12:36> 'string'
+                                    MethodCall append<FILENAME:12:36> 'void'
+                                        instance temp0<FILENAME:12:36>
+                                            ReferneceAccess temp0<FILENAME:12:36> '&string'
+                                                VariableAccess temp0<FILENAME:12:36> 'string'
+                                        FnArg s<FILENAME:12:44>
+                                            VariableAccess s<FILENAME:12:44> 'u8'
+                                    MethodCall append<FILENAME:12:36> 'void'
+                                        instance temp0<FILENAME:12:36>
+                                            ReferneceAccess temp0<FILENAME:12:36> '&string'
+                                                VariableAccess temp0<FILENAME:12:36> 'string'
+                                        FnArg )"<FILENAME:12:46>
+                                            StringConstant )"<FILENAME:12:46> '[u8]'
+                EnumValue Option::None<FILENAME:13:9> 'Option<u8>'
+                    BlockNode <FILENAME:13:22>
+                        FnCall println<FILENAME:13:25> 'void'
+                            FnArg "None"<FILENAME:13:33>
+                                StringConstant "None"<FILENAME:13:33> '[u8]'
+    FunctionDefinition main<FILENAME:17:4> 'fn():i32'
+        BlockNode <FILENAME:17:16>
+            VariableDeclaration no<FILENAME:18:9> 'Option<u8>'
+                FnCall xget<FILENAME:18:14> 'Option<u8>'
+                    FnArg 12<FILENAME:18:19>
+                        NumberConstant 12<FILENAME:18:19> 'i32'
+            VariableDeclaration yes<FILENAME:19:9> 'Option<u8>'
+                FnCall xget<FILENAME:19:15> 'Option<u8>'
+                    FnArg 9<FILENAME:19:20>
+                        NumberConstant 9<FILENAME:19:20> 'i32'
+            FnCall print_opt<FILENAME:21:5> 'void'
+                FnArg no<FILENAME:21:15>
+                    VariableAccess no<FILENAME:21:15> 'Option<u8>'
+            FnCall print_opt<FILENAME:22:5> 'void'
+                FnArg yes<FILENAME:22:15>
+                    VariableAccess yes<FILENAME:22:15> 'Option<u8>'
+            ReturnStatement return<FILENAME:23:5> 'i32'
+                NumberConstant 0<FILENAME:23:12> 'i32'

@@ -1,36 +1,36 @@
 Module whileloop.zeus::
     VariableDeclaration target_os 'ostype'
         EnumAccess ostype::LINUX 'ostype'
-    FunctionDefinition main<testfiles/whileloop.zeus:2:4> 'fn():i32'
-        BlockNode <testfiles/whileloop.zeus:2:17>
-            VariableDeclaration i<testfiles/whileloop.zeus:3:13> 'i32'
-                NumberConstant 0<testfiles/whileloop.zeus:3:23> 'i32'
-            WhileNode while<testfiles/whileloop.zeus:4:5>
-            Compare <<testfiles/whileloop.zeus:4:13> 'bool'
-                VariableAccess i<testfiles/whileloop.zeus:4:11> 'i32'
-                NumberConstant 5<testfiles/whileloop.zeus:4:15> 'i32'
-            BlockNode <testfiles/whileloop.zeus:4:17>
-                FnCall println<testfiles/whileloop.zeus:5:9> 'void'
-                    FnArg "i is:"<testfiles/whileloop.zeus:5:17>
-                        StringConstant "i is:"<testfiles/whileloop.zeus:5:17> '[u8]'
-                FnCall println<testfiles/whileloop.zeus:6:9> 'void'
-                    FnArg i<testfiles/whileloop.zeus:6:17>
-                        VariableAccess i<testfiles/whileloop.zeus:6:17> 'i32'
-                VariableAssignment i<testfiles/whileloop.zeus:7:9>
-                    BinaryExpression +<testfiles/whileloop.zeus:7:15> 'i32'
-                        VariableAccess i<testfiles/whileloop.zeus:7:13> 'i32'
-                        NumberConstant 1<testfiles/whileloop.zeus:7:17> 'i32'
-            WhileNode while<testfiles/whileloop.zeus:9:5>
-            Compare <<testfiles/whileloop.zeus:9:13> 'bool'
-                VariableAccess i<testfiles/whileloop.zeus:9:12> 'i32'
-                NumberConstant 5<testfiles/whileloop.zeus:9:15> 'i32'
-            BlockNode <testfiles/whileloop.zeus:9:18>
-                FnCall println<testfiles/whileloop.zeus:10:9> 'void'
-                    FnArg "This will not print because i is now 5 or greater."<testfiles/whileloop.zeus:10:17>
-                        StringConstant "This will not print because i is now 5 or greater."<testfiles/whileloop.zeus:10:17> '[u8]'
-                VariableAssignment i<testfiles/whileloop.zeus:11:9>
-                    BinaryExpression +<testfiles/whileloop.zeus:11:15> 'i32'
-                        VariableAccess i<testfiles/whileloop.zeus:11:13> 'i32'
-                        NumberConstant 1<testfiles/whileloop.zeus:11:17> 'i32'
-            ReturnStatement return<testfiles/whileloop.zeus:13:5> 'i32'
-                NumberConstant 0<testfiles/whileloop.zeus:13:12> 'i32'
+    FunctionDefinition main<FILENAME:2:4> 'fn():i32'
+        BlockNode <FILENAME:2:17>
+            VariableDeclaration i<FILENAME:3:13> 'i32'
+                NumberConstant 0<FILENAME:3:23> 'i32'
+            WhileNode while<FILENAME:4:5>
+            Compare <<FILENAME:4:13> 'bool'
+                VariableAccess i<FILENAME:4:11> 'i32'
+                NumberConstant 5<FILENAME:4:15> 'i32'
+            BlockNode <FILENAME:4:17>
+                FnCall println<FILENAME:5:9> 'void'
+                    FnArg "i is:"<FILENAME:5:17>
+                        StringConstant "i is:"<FILENAME:5:17> '[u8]'
+                FnCall println<FILENAME:6:9> 'void'
+                    FnArg i<FILENAME:6:17>
+                        VariableAccess i<FILENAME:6:17> 'i32'
+                VariableAssignment i<FILENAME:7:9>
+                    BinaryExpression +<FILENAME:7:15> 'i32'
+                        VariableAccess i<FILENAME:7:13> 'i32'
+                        NumberConstant 1<FILENAME:7:17> 'i32'
+            WhileNode while<FILENAME:9:5>
+            Compare <<FILENAME:9:13> 'bool'
+                VariableAccess i<FILENAME:9:12> 'i32'
+                NumberConstant 5<FILENAME:9:15> 'i32'
+            BlockNode <FILENAME:9:18>
+                FnCall println<FILENAME:10:9> 'void'
+                    FnArg "This will not print because i is now 5 or greater."<FILENAME:10:17>
+                        StringConstant "This will not print because i is now 5 or greater."<FILENAME:10:17> '[u8]'
+                VariableAssignment i<FILENAME:11:9>
+                    BinaryExpression +<FILENAME:11:15> 'i32'
+                        VariableAccess i<FILENAME:11:13> 'i32'
+                        NumberConstant 1<FILENAME:11:17> 'i32'
+            ReturnStatement return<FILENAME:13:5> 'i32'
+                NumberConstant 0<FILENAME:13:12> 'i32'

@@ -1,123 +1,123 @@
 Module operator_overloading.zeus::
-    StructDeclaration Point<testfiles/operator_overloading.zeus:2:8> 'Point'
-        FieldDeclaration x<testfiles/operator_overloading.zeus:3:9>
-        FieldDeclaration y<testfiles/operator_overloading.zeus:4:9>
-        FieldDeclaration z<testfiles/operator_overloading.zeus:5:9>
-        FunctionDefinition __add__<testfiles/operator_overloading.zeus:7:8> 'fn(&Point,i32):Point'
-            FnArg self<testfiles/operator_overloading.zeus:7:16> '&Point'
-            FnArg other<testfiles/operator_overloading.zeus:7:30> 'i32'
-            BlockNode <testfiles/operator_overloading.zeus:7:50>
-                VariableDeclaration p<testfiles/operator_overloading.zeus:8:17> 'Point'
-                FieldAssignment x<testfiles/operator_overloading.zeus:9:11> 'i32'
-                    FieldAccess x<testfiles/operator_overloading.zeus:9:11> 'i32'
-                        VariableAccess p<testfiles/operator_overloading.zeus:9:9> 'Point'
-                    BinaryExpression +<testfiles/operator_overloading.zeus:9:22> 'i32'
-                        FieldAccess x<testfiles/operator_overloading.zeus:9:20> 'i32'
-                            VariableAccess self<testfiles/operator_overloading.zeus:9:15> '&Point'
-                        VariableAccess other<testfiles/operator_overloading.zeus:9:24> 'i32'
-                FieldAssignment y<testfiles/operator_overloading.zeus:10:11> 'i32'
-                    FieldAccess y<testfiles/operator_overloading.zeus:10:11> 'i32'
-                        VariableAccess p<testfiles/operator_overloading.zeus:10:9> 'Point'
-                    BinaryExpression +<testfiles/operator_overloading.zeus:10:22> 'i32'
-                        FieldAccess y<testfiles/operator_overloading.zeus:10:20> 'i32'
-                            VariableAccess self<testfiles/operator_overloading.zeus:10:15> '&Point'
-                        VariableAccess other<testfiles/operator_overloading.zeus:10:24> 'i32'
-                FieldAssignment z<testfiles/operator_overloading.zeus:11:11> 'i32'
-                    FieldAccess z<testfiles/operator_overloading.zeus:11:11> 'i32'
-                        VariableAccess p<testfiles/operator_overloading.zeus:11:9> 'Point'
-                    BinaryExpression +<testfiles/operator_overloading.zeus:11:22> 'i32'
-                        FieldAccess z<testfiles/operator_overloading.zeus:11:20> 'i32'
-                            VariableAccess self<testfiles/operator_overloading.zeus:11:15> '&Point'
-                        VariableAccess other<testfiles/operator_overloading.zeus:11:24> 'i32'
-                ReturnStatement return<testfiles/operator_overloading.zeus:12:9> 'Point'
-                    VariableAccess p<testfiles/operator_overloading.zeus:12:16> 'Point'
-        FunctionDefinition __sub__<testfiles/operator_overloading.zeus:15:8> 'fn(&Point,i32):Point'
-            FnArg self<testfiles/operator_overloading.zeus:15:16> '&Point'
-            FnArg other<testfiles/operator_overloading.zeus:15:30> 'i32'
-            BlockNode <testfiles/operator_overloading.zeus:15:50>
-                ReturnStatement return<testfiles/operator_overloading.zeus:16:9> 'Point'
-                    StructInitialization Point<testfiles/operator_overloading.zeus:16:16> 'Point'
-                        FieldInitialization x<testfiles/operator_overloading.zeus:16:23>
-                            BinaryExpression -<testfiles/operator_overloading.zeus:16:33> 'i32'
-                                FieldAccess x<testfiles/operator_overloading.zeus:16:31> 'i32'
-                                    VariableAccess self<testfiles/operator_overloading.zeus:16:26> '&Point'
-                                VariableAccess other<testfiles/operator_overloading.zeus:16:35> 'i32'
-                        FieldInitialization y<testfiles/operator_overloading.zeus:16:42>
-                            BinaryExpression -<testfiles/operator_overloading.zeus:16:52> 'i32'
-                                FieldAccess y<testfiles/operator_overloading.zeus:16:50> 'i32'
-                                    VariableAccess self<testfiles/operator_overloading.zeus:16:45> '&Point'
-                                VariableAccess other<testfiles/operator_overloading.zeus:16:54> 'i32'
-                        FieldInitialization z<testfiles/operator_overloading.zeus:16:62>
-                            BinaryExpression -<testfiles/operator_overloading.zeus:16:72> 'i32'
-                                FieldAccess z<testfiles/operator_overloading.zeus:16:70> 'i32'
-                                    VariableAccess self<testfiles/operator_overloading.zeus:16:65> '&Point'
-                                VariableAccess other<testfiles/operator_overloading.zeus:16:74> 'i32'
+    StructDeclaration Point<FILENAME:2:8> 'Point'
+        FieldDeclaration x<FILENAME:3:9>
+        FieldDeclaration y<FILENAME:4:9>
+        FieldDeclaration z<FILENAME:5:9>
+        FunctionDefinition __add__<FILENAME:7:8> 'fn(&Point,i32):Point'
+            FnArg self<FILENAME:7:16> '&Point'
+            FnArg other<FILENAME:7:30> 'i32'
+            BlockNode <FILENAME:7:50>
+                VariableDeclaration p<FILENAME:8:17> 'Point'
+                FieldAssignment x<FILENAME:9:11> 'i32'
+                    FieldAccess x<FILENAME:9:11> 'i32'
+                        VariableAccess p<FILENAME:9:9> 'Point'
+                    BinaryExpression +<FILENAME:9:22> 'i32'
+                        FieldAccess x<FILENAME:9:20> 'i32'
+                            VariableAccess self<FILENAME:9:15> '&Point'
+                        VariableAccess other<FILENAME:9:24> 'i32'
+                FieldAssignment y<FILENAME:10:11> 'i32'
+                    FieldAccess y<FILENAME:10:11> 'i32'
+                        VariableAccess p<FILENAME:10:9> 'Point'
+                    BinaryExpression +<FILENAME:10:22> 'i32'
+                        FieldAccess y<FILENAME:10:20> 'i32'
+                            VariableAccess self<FILENAME:10:15> '&Point'
+                        VariableAccess other<FILENAME:10:24> 'i32'
+                FieldAssignment z<FILENAME:11:11> 'i32'
+                    FieldAccess z<FILENAME:11:11> 'i32'
+                        VariableAccess p<FILENAME:11:9> 'Point'
+                    BinaryExpression +<FILENAME:11:22> 'i32'
+                        FieldAccess z<FILENAME:11:20> 'i32'
+                            VariableAccess self<FILENAME:11:15> '&Point'
+                        VariableAccess other<FILENAME:11:24> 'i32'
+                ReturnStatement return<FILENAME:12:9> 'Point'
+                    VariableAccess p<FILENAME:12:16> 'Point'
+        FunctionDefinition __sub__<FILENAME:15:8> 'fn(&Point,i32):Point'
+            FnArg self<FILENAME:15:16> '&Point'
+            FnArg other<FILENAME:15:30> 'i32'
+            BlockNode <FILENAME:15:50>
+                ReturnStatement return<FILENAME:16:9> 'Point'
+                    StructInitialization Point<FILENAME:16:16> 'Point'
+                        FieldInitialization x<FILENAME:16:23>
+                            BinaryExpression -<FILENAME:16:33> 'i32'
+                                FieldAccess x<FILENAME:16:31> 'i32'
+                                    VariableAccess self<FILENAME:16:26> '&Point'
+                                VariableAccess other<FILENAME:16:35> 'i32'
+                        FieldInitialization y<FILENAME:16:42>
+                            BinaryExpression -<FILENAME:16:52> 'i32'
+                                FieldAccess y<FILENAME:16:50> 'i32'
+                                    VariableAccess self<FILENAME:16:45> '&Point'
+                                VariableAccess other<FILENAME:16:54> 'i32'
+                        FieldInitialization z<FILENAME:16:62>
+                            BinaryExpression -<FILENAME:16:72> 'i32'
+                                FieldAccess z<FILENAME:16:70> 'i32'
+                                    VariableAccess self<FILENAME:16:65> '&Point'
+                                VariableAccess other<FILENAME:16:74> 'i32'
     VariableDeclaration target_os 'ostype'
         EnumAccess ostype::LINUX 'ostype'
-    FunctionDefinition main<testfiles/operator_overloading.zeus:22:4> 'fn():i32'
-        BlockNode <testfiles/operator_overloading.zeus:22:17>
-            VariableDeclaration p<testfiles/operator_overloading.zeus:23:9> 'Point'
-                StructInitialization Point<testfiles/operator_overloading.zeus:23:22> 'Point'
-                    FieldInitialization x<testfiles/operator_overloading.zeus:23:29>
-                        NumberConstant 10<testfiles/operator_overloading.zeus:23:32> 'i32'
-                    FieldInitialization y<testfiles/operator_overloading.zeus:23:36>
-                        NumberConstant 20<testfiles/operator_overloading.zeus:23:39> 'i32'
-                    FieldInitialization z<testfiles/operator_overloading.zeus:23:43>
-                        NumberConstant 30<testfiles/operator_overloading.zeus:23:46> 'i32'
-            VariableDeclaration resultPlus<testfiles/operator_overloading.zeus:24:9> 'Point'
-                BinaryExpression +<testfiles/operator_overloading.zeus:24:58> 'Point'
-                    ReferneceAccess Point<testfiles/operator_overloading.zeus:24:30> '&Point'
-                        StructInitialization Point<testfiles/operator_overloading.zeus:24:30> 'Point'
-                            FieldInitialization x<testfiles/operator_overloading.zeus:24:37>
-                                NumberConstant 10<testfiles/operator_overloading.zeus:24:40> 'i32'
-                            FieldInitialization y<testfiles/operator_overloading.zeus:24:44>
-                                NumberConstant 20<testfiles/operator_overloading.zeus:24:47> 'i32'
-                            FieldInitialization z<testfiles/operator_overloading.zeus:24:50>
-                                NumberConstant 10<testfiles/operator_overloading.zeus:24:53> 'i32'
-                    NumberConstant 5<testfiles/operator_overloading.zeus:24:60> 'i32'
-            VariableDeclaration resultMinus<testfiles/operator_overloading.zeus:25:9> 'Point'
-                BinaryExpression -<testfiles/operator_overloading.zeus:25:59> 'Point'
-                    ReferneceAccess Point<testfiles/operator_overloading.zeus:25:31> '&Point'
-                        StructInitialization Point<testfiles/operator_overloading.zeus:25:31> 'Point'
-                            FieldInitialization x<testfiles/operator_overloading.zeus:25:38>
-                                NumberConstant 10<testfiles/operator_overloading.zeus:25:41> 'i32'
-                            FieldInitialization y<testfiles/operator_overloading.zeus:25:45>
-                                NumberConstant 20<testfiles/operator_overloading.zeus:25:48> 'i32'
-                            FieldInitialization z<testfiles/operator_overloading.zeus:25:52>
-                                NumberConstant 10<testfiles/operator_overloading.zeus:25:55> 'i32'
-                    NumberConstant 4<testfiles/operator_overloading.zeus:25:61> 'i32'
-            FnCall printf<testfiles/operator_overloading.zeus:27:5> 'void'
-                FnArg r"P: (%d, %d)\n"<testfiles/operator_overloading.zeus:27:12>
-                    RawString r"P: (%d, %d)\n"<testfiles/operator_overloading.zeus:27:12> 'array[u8; 12]'
-                FnArg x<testfiles/operator_overloading.zeus:27:32>
-                    FieldAccess x<testfiles/operator_overloading.zeus:27:32> 'i32'
-                        VariableAccess p<testfiles/operator_overloading.zeus:27:30> 'Point'
-                FnArg y<testfiles/operator_overloading.zeus:27:37>
-                    FieldAccess y<testfiles/operator_overloading.zeus:27:37> 'i32'
-                        VariableAccess p<testfiles/operator_overloading.zeus:27:35> 'Point'
-            FnCall printf<testfiles/operator_overloading.zeus:28:5> 'void'
-                FnArg r"Result Plus: (%d, %d, %d)\n"<testfiles/operator_overloading.zeus:28:12>
-                    RawString r"Result Plus: (%d, %d, %d)\n"<testfiles/operator_overloading.zeus:28:12> 'array[u8; 26]'
-                FnArg x<testfiles/operator_overloading.zeus:28:55>
-                    FieldAccess x<testfiles/operator_overloading.zeus:28:55> 'i32'
-                        VariableAccess resultPlus<testfiles/operator_overloading.zeus:28:44> 'Point'
-                FnArg y<testfiles/operator_overloading.zeus:28:69>
-                    FieldAccess y<testfiles/operator_overloading.zeus:28:69> 'i32'
-                        VariableAccess resultPlus<testfiles/operator_overloading.zeus:28:58> 'Point'
-                FnArg z<testfiles/operator_overloading.zeus:28:83>
-                    FieldAccess z<testfiles/operator_overloading.zeus:28:83> 'i32'
-                        VariableAccess resultPlus<testfiles/operator_overloading.zeus:28:72> 'Point'
-            FnCall printf<testfiles/operator_overloading.zeus:29:5> 'void'
-                FnArg r"Result Minus: (%d, %d, %d)\n"<testfiles/operator_overloading.zeus:29:12>
-                    RawString r"Result Minus: (%d, %d, %d)\n"<testfiles/operator_overloading.zeus:29:12> 'array[u8; 27]'
-                FnArg x<testfiles/operator_overloading.zeus:29:57>
-                    FieldAccess x<testfiles/operator_overloading.zeus:29:57> 'i32'
-                        VariableAccess resultMinus<testfiles/operator_overloading.zeus:29:45> 'Point'
-                FnArg y<testfiles/operator_overloading.zeus:29:72>
-                    FieldAccess y<testfiles/operator_overloading.zeus:29:72> 'i32'
-                        VariableAccess resultMinus<testfiles/operator_overloading.zeus:29:60> 'Point'
-                FnArg z<testfiles/operator_overloading.zeus:29:87>
-                    FieldAccess z<testfiles/operator_overloading.zeus:29:87> 'i32'
-                        VariableAccess resultMinus<testfiles/operator_overloading.zeus:29:75> 'Point'
-            ReturnStatement return<testfiles/operator_overloading.zeus:31:5> 'i32'
-                NumberConstant 0<testfiles/operator_overloading.zeus:31:12> 'i32'
+    FunctionDefinition main<FILENAME:22:4> 'fn():i32'
+        BlockNode <FILENAME:22:17>
+            VariableDeclaration p<FILENAME:23:9> 'Point'
+                StructInitialization Point<FILENAME:23:22> 'Point'
+                    FieldInitialization x<FILENAME:23:29>
+                        NumberConstant 10<FILENAME:23:32> 'i32'
+                    FieldInitialization y<FILENAME:23:36>
+                        NumberConstant 20<FILENAME:23:39> 'i32'
+                    FieldInitialization z<FILENAME:23:43>
+                        NumberConstant 30<FILENAME:23:46> 'i32'
+            VariableDeclaration resultPlus<FILENAME:24:9> 'Point'
+                BinaryExpression +<FILENAME:24:58> 'Point'
+                    ReferneceAccess Point<FILENAME:24:30> '&Point'
+                        StructInitialization Point<FILENAME:24:30> 'Point'
+                            FieldInitialization x<FILENAME:24:37>
+                                NumberConstant 10<FILENAME:24:40> 'i32'
+                            FieldInitialization y<FILENAME:24:44>
+                                NumberConstant 20<FILENAME:24:47> 'i32'
+                            FieldInitialization z<FILENAME:24:50>
+                                NumberConstant 10<FILENAME:24:53> 'i32'
+                    NumberConstant 5<FILENAME:24:60> 'i32'
+            VariableDeclaration resultMinus<FILENAME:25:9> 'Point'
+                BinaryExpression -<FILENAME:25:59> 'Point'
+                    ReferneceAccess Point<FILENAME:25:31> '&Point'
+                        StructInitialization Point<FILENAME:25:31> 'Point'
+                            FieldInitialization x<FILENAME:25:38>
+                                NumberConstant 10<FILENAME:25:41> 'i32'
+                            FieldInitialization y<FILENAME:25:45>
+                                NumberConstant 20<FILENAME:25:48> 'i32'
+                            FieldInitialization z<FILENAME:25:52>
+                                NumberConstant 10<FILENAME:25:55> 'i32'
+                    NumberConstant 4<FILENAME:25:61> 'i32'
+            FnCall printf<FILENAME:27:5> 'void'
+                FnArg r"P: (%d, %d)\n"<FILENAME:27:12>
+                    RawString r"P: (%d, %d)\n"<FILENAME:27:12> 'array[u8; 12]'
+                FnArg x<FILENAME:27:32>
+                    FieldAccess x<FILENAME:27:32> 'i32'
+                        VariableAccess p<FILENAME:27:30> 'Point'
+                FnArg y<FILENAME:27:37>
+                    FieldAccess y<FILENAME:27:37> 'i32'
+                        VariableAccess p<FILENAME:27:35> 'Point'
+            FnCall printf<FILENAME:28:5> 'void'
+                FnArg r"Result Plus: (%d, %d, %d)\n"<FILENAME:28:12>
+                    RawString r"Result Plus: (%d, %d, %d)\n"<FILENAME:28:12> 'array[u8; 26]'
+                FnArg x<FILENAME:28:55>
+                    FieldAccess x<FILENAME:28:55> 'i32'
+                        VariableAccess resultPlus<FILENAME:28:44> 'Point'
+                FnArg y<FILENAME:28:69>
+                    FieldAccess y<FILENAME:28:69> 'i32'
+                        VariableAccess resultPlus<FILENAME:28:58> 'Point'
+                FnArg z<FILENAME:28:83>
+                    FieldAccess z<FILENAME:28:83> 'i32'
+                        VariableAccess resultPlus<FILENAME:28:72> 'Point'
+            FnCall printf<FILENAME:29:5> 'void'
+                FnArg r"Result Minus: (%d, %d, %d)\n"<FILENAME:29:12>
+                    RawString r"Result Minus: (%d, %d, %d)\n"<FILENAME:29:12> 'array[u8; 27]'
+                FnArg x<FILENAME:29:57>
+                    FieldAccess x<FILENAME:29:57> 'i32'
+                        VariableAccess resultMinus<FILENAME:29:45> 'Point'
+                FnArg y<FILENAME:29:72>
+                    FieldAccess y<FILENAME:29:72> 'i32'
+                        VariableAccess resultMinus<FILENAME:29:60> 'Point'
+                FnArg z<FILENAME:29:87>
+                    FieldAccess z<FILENAME:29:87> 'i32'
+                        VariableAccess resultMinus<FILENAME:29:75> 'Point'
+            ReturnStatement return<FILENAME:31:5> 'i32'
+                NumberConstant 0<FILENAME:31:12> 'i32'

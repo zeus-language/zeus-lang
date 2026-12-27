@@ -1,157 +1,157 @@
 Module simple-union.zeus::
-    UnionDeclaration Animal<testfiles/simple-union.zeus:1:7> 'Animal'
-        VariantDeclaration Dog<testfiles/simple-union.zeus:2:3>
-            TypeDeclaration string<testfiles/simple-union.zeus:2:7>
-            TypeDeclaration double<testfiles/simple-union.zeus:2:15>
-        VariantDeclaration Cat<testfiles/simple-union.zeus:3:3>
-            FieldDeclaration name<testfiles/simple-union.zeus:3:9>
-            FieldDeclaration weight<testfiles/simple-union.zeus:3:23>
-        VariantDeclaration Undefined<testfiles/simple-union.zeus:4:3>
+    UnionDeclaration Animal<FILENAME:1:7> 'Animal'
+        VariantDeclaration Dog<FILENAME:2:3>
+            TypeDeclaration string<FILENAME:2:7>
+            TypeDeclaration double<FILENAME:2:15>
+        VariantDeclaration Cat<FILENAME:3:3>
+            FieldDeclaration name<FILENAME:3:9>
+            FieldDeclaration weight<FILENAME:3:23>
+        VariantDeclaration Undefined<FILENAME:4:3>
     VariableDeclaration target_os 'ostype'
         EnumAccess ostype::LINUX 'ostype'
-    FunctionDefinition print_animal<testfiles/simple-union.zeus:7:4> 'fn(Animal):void'
-        FnArg animal<testfiles/simple-union.zeus:7:17> 'Animal'
-        BlockNode <testfiles/simple-union.zeus:7:38>
-            MatchExpression match<testfiles/simple-union.zeus:8:5> 'void'
-                VariableAccess animal<testfiles/simple-union.zeus:8:11> 'Animal'
-                DestructureTuple Dog::Animal<testfiles/simple-union.zeus:9:15> 'Animal'
-                    MemberName name<testfiles/simple-union.zeus:9:19>
-                    MemberName weight<testfiles/simple-union.zeus:9:25>
-                    BlockNode <testfiles/simple-union.zeus:9:33>
-                        FnCall println<testfiles/simple-union.zeus:9:36> 'void'
-                            FnArg temp0<testfiles/simple-union.zeus:9:44>
-                                InterpolatedString temp0<testfiles/simple-union.zeus:9:44> 'string'
-                                    VariableAccess temp0<testfiles/simple-union.zeus:9:44> 'string'
-                                    VariableDeclaration temp0<testfiles/simple-union.zeus:9:44> 'string'
-                                    MethodCall append<testfiles/simple-union.zeus:9:44> 'void'
-                                        instance temp0<testfiles/simple-union.zeus:9:44>
-                                            ReferneceAccess temp0<testfiles/simple-union.zeus:9:44> '&string'
-                                                VariableAccess temp0<testfiles/simple-union.zeus:9:44> 'string'
-                                        FnArg "Dog: <testfiles/simple-union.zeus:9:44>
-                                            StringConstant "Dog: <testfiles/simple-union.zeus:9:44> '[u8]'
-                                    DeferStatement "Dog: <testfiles/simple-union.zeus:9:44>
-                                        MethodCall destroy<testfiles/simple-union.zeus:9:44> 'void'
-                                            instance temp0<testfiles/simple-union.zeus:9:44>
-                                                ReferneceAccess temp0<testfiles/simple-union.zeus:9:44> '&string'
-                                                    VariableAccess temp0<testfiles/simple-union.zeus:9:44> 'string'
-                                    MethodCall append<testfiles/simple-union.zeus:9:44> 'void'
-                                        instance temp0<testfiles/simple-union.zeus:9:44>
-                                            ReferneceAccess temp0<testfiles/simple-union.zeus:9:44> '&string'
-                                                VariableAccess temp0<testfiles/simple-union.zeus:9:44> 'string'
-                                        FnArg name<testfiles/simple-union.zeus:9:52>
-                                            VariableAccess name<testfiles/simple-union.zeus:9:52> 'string'
-                                    MethodCall append<testfiles/simple-union.zeus:9:44> 'void'
-                                        instance temp0<testfiles/simple-union.zeus:9:44>
-                                            ReferneceAccess temp0<testfiles/simple-union.zeus:9:44> '&string'
-                                                VariableAccess temp0<testfiles/simple-union.zeus:9:44> 'string'
-                                        FnArg  weight: <testfiles/simple-union.zeus:9:57>
-                                            StringConstant  weight: <testfiles/simple-union.zeus:9:57> '[u8]'
-                                    MethodCall append<testfiles/simple-union.zeus:9:44> 'void'
-                                        instance temp0<testfiles/simple-union.zeus:9:44>
-                                            ReferneceAccess temp0<testfiles/simple-union.zeus:9:44> '&string'
-                                                VariableAccess temp0<testfiles/simple-union.zeus:9:44> 'string'
-                                        FnArg weight<testfiles/simple-union.zeus:9:68>
-                                            VariableAccess weight<testfiles/simple-union.zeus:9:68> 'double'
-                                    MethodCall append<testfiles/simple-union.zeus:9:44> 'void'
-                                        instance temp0<testfiles/simple-union.zeus:9:44>
-                                            ReferneceAccess temp0<testfiles/simple-union.zeus:9:44> '&string'
-                                                VariableAccess temp0<testfiles/simple-union.zeus:9:44> 'string'
-                                        FnArg "<testfiles/simple-union.zeus:9:75>
-                                            StringConstant "<testfiles/simple-union.zeus:9:75> '[u8]'
-                DestructureStruct Cat::Animal<testfiles/simple-union.zeus:10:15> 'Animal'
-                    MemberName name<testfiles/simple-union.zeus:10:21>
-                    MemberName weight<testfiles/simple-union.zeus:10:27>
-                    BlockNode <testfiles/simple-union.zeus:10:36>
-                        FnCall println<testfiles/simple-union.zeus:10:39> 'void'
-                            FnArg temp1<testfiles/simple-union.zeus:10:47>
-                                InterpolatedString temp1<testfiles/simple-union.zeus:10:47> 'string'
-                                    VariableAccess temp1<testfiles/simple-union.zeus:10:47> 'string'
-                                    VariableDeclaration temp1<testfiles/simple-union.zeus:10:47> 'string'
-                                    MethodCall append<testfiles/simple-union.zeus:10:47> 'void'
-                                        instance temp1<testfiles/simple-union.zeus:10:47>
-                                            ReferneceAccess temp1<testfiles/simple-union.zeus:10:47> '&string'
-                                                VariableAccess temp1<testfiles/simple-union.zeus:10:47> 'string'
-                                        FnArg "Cat: <testfiles/simple-union.zeus:10:47>
-                                            StringConstant "Cat: <testfiles/simple-union.zeus:10:47> '[u8]'
-                                    DeferStatement "Cat: <testfiles/simple-union.zeus:10:47>
-                                        MethodCall destroy<testfiles/simple-union.zeus:10:47> 'void'
-                                            instance temp1<testfiles/simple-union.zeus:10:47>
-                                                ReferneceAccess temp1<testfiles/simple-union.zeus:10:47> '&string'
-                                                    VariableAccess temp1<testfiles/simple-union.zeus:10:47> 'string'
-                                    MethodCall append<testfiles/simple-union.zeus:10:47> 'void'
-                                        instance temp1<testfiles/simple-union.zeus:10:47>
-                                            ReferneceAccess temp1<testfiles/simple-union.zeus:10:47> '&string'
-                                                VariableAccess temp1<testfiles/simple-union.zeus:10:47> 'string'
-                                        FnArg name<testfiles/simple-union.zeus:10:55>
-                                            VariableAccess name<testfiles/simple-union.zeus:10:55> 'string'
-                                    MethodCall append<testfiles/simple-union.zeus:10:47> 'void'
-                                        instance temp1<testfiles/simple-union.zeus:10:47>
-                                            ReferneceAccess temp1<testfiles/simple-union.zeus:10:47> '&string'
-                                                VariableAccess temp1<testfiles/simple-union.zeus:10:47> 'string'
-                                        FnArg   weight: <testfiles/simple-union.zeus:10:60>
-                                            StringConstant   weight: <testfiles/simple-union.zeus:10:60> '[u8]'
-                                    MethodCall append<testfiles/simple-union.zeus:10:47> 'void'
-                                        instance temp1<testfiles/simple-union.zeus:10:47>
-                                            ReferneceAccess temp1<testfiles/simple-union.zeus:10:47> '&string'
-                                                VariableAccess temp1<testfiles/simple-union.zeus:10:47> 'string'
-                                        FnArg weight<testfiles/simple-union.zeus:10:72>
-                                            VariableAccess weight<testfiles/simple-union.zeus:10:72> 'double'
-                                    MethodCall append<testfiles/simple-union.zeus:10:47> 'void'
-                                        instance temp1<testfiles/simple-union.zeus:10:47>
-                                            ReferneceAccess temp1<testfiles/simple-union.zeus:10:47> '&string'
-                                                VariableAccess temp1<testfiles/simple-union.zeus:10:47> 'string'
-                                        FnArg "<testfiles/simple-union.zeus:10:79>
-                                            StringConstant "<testfiles/simple-union.zeus:10:79> '[u8]'
-                EnumValue Animal::Undefined<testfiles/simple-union.zeus:11:7> 'Animal'
-                    BlockNode <testfiles/simple-union.zeus:11:25>
-                        FnCall println<testfiles/simple-union.zeus:11:28> 'void'
-                            FnArg "Undefined"<testfiles/simple-union.zeus:11:36>
-                                StringConstant "Undefined"<testfiles/simple-union.zeus:11:36> '[u8]'
-                VariableAccess _<testfiles/simple-union.zeus:12:7>
-                    BlockNode <testfiles/simple-union.zeus:12:9>
-                        FnCall println<testfiles/simple-union.zeus:12:12> 'void'
-                            FnArg "error"<testfiles/simple-union.zeus:12:20>
-                                StringConstant "error"<testfiles/simple-union.zeus:12:20> '[u8]'
-    FunctionDefinition main<testfiles/simple-union.zeus:17:4> 'fn():i32'
-        BlockNode <testfiles/simple-union.zeus:17:16>
-            VariableDeclaration dog_name<testfiles/simple-union.zeus:18:13> 'string'
-                FnCall from_slice<testfiles/simple-union.zeus:18:32> 'string'
-                    FnArg "Fido"<testfiles/simple-union.zeus:18:43>
-                        StringConstant "Fido"<testfiles/simple-union.zeus:18:43> '[u8]'
-            DeferStatement defer<testfiles/simple-union.zeus:19:5>
-                MethodCall destroy<testfiles/simple-union.zeus:19:20> 'void'
-                    instance dog_name<testfiles/simple-union.zeus:19:11>
-                        ReferneceAccess dog_name<testfiles/simple-union.zeus:19:11> '&string'
-                            VariableAccess dog_name<testfiles/simple-union.zeus:19:11> 'string'
-            VariableDeclaration dog<testfiles/simple-union.zeus:20:9> 'Animal'
-                FnCall Dog<testfiles/simple-union.zeus:20:31> 'Animal'
-                    FnArg dog_name<testfiles/simple-union.zeus:20:35>
-                        VariableAccess dog_name<testfiles/simple-union.zeus:20:35> 'string'
-                    FnArg 12.4<testfiles/simple-union.zeus:20:44>
-                        NumberConstant 12.4<testfiles/simple-union.zeus:20:44> 'double'
-            VariableDeclaration cat_name<testfiles/simple-union.zeus:21:13> 'string'
-                FnCall from_slice<testfiles/simple-union.zeus:21:32> 'string'
-                    FnArg "Garfield"<testfiles/simple-union.zeus:21:43>
-                        StringConstant "Garfield"<testfiles/simple-union.zeus:21:43> '[u8]'
-            DeferStatement defer<testfiles/simple-union.zeus:22:5>
-                MethodCall destroy<testfiles/simple-union.zeus:22:20> 'void'
-                    instance cat_name<testfiles/simple-union.zeus:22:11>
-                        ReferneceAccess cat_name<testfiles/simple-union.zeus:22:11> '&string'
-                            VariableAccess cat_name<testfiles/simple-union.zeus:22:11> 'string'
-            VariableDeclaration cat<testfiles/simple-union.zeus:23:9> 'Animal'
-                StructInitialization Cat<testfiles/simple-union.zeus:23:23> 'Animal'
-                    FieldInitialization name<testfiles/simple-union.zeus:23:29>
-                        VariableAccess cat_name<testfiles/simple-union.zeus:23:35> 'string'
-                    FieldInitialization weight<testfiles/simple-union.zeus:23:45>
-                        NumberConstant 4.21<testfiles/simple-union.zeus:23:52> 'double'
-            FnCall print_animal<testfiles/simple-union.zeus:24:5> 'void'
-                FnArg dog<testfiles/simple-union.zeus:24:18>
-                    VariableAccess dog<testfiles/simple-union.zeus:24:18> 'Animal'
-            FnCall print_animal<testfiles/simple-union.zeus:25:5> 'void'
-                FnArg cat<testfiles/simple-union.zeus:25:18>
-                    VariableAccess cat<testfiles/simple-union.zeus:25:18> 'Animal'
-            FnCall print_animal<testfiles/simple-union.zeus:26:5> 'void'
-                FnArg Animal<testfiles/simple-union.zeus:26:18>
-                    EnumAccess Animal::Undefined<testfiles/simple-union.zeus:26:18> 'Animal'
-            ReturnStatement return<testfiles/simple-union.zeus:27:5> 'i32'
-                NumberConstant 0<testfiles/simple-union.zeus:27:12> 'i32'
+    FunctionDefinition print_animal<FILENAME:7:4> 'fn(Animal):void'
+        FnArg animal<FILENAME:7:17> 'Animal'
+        BlockNode <FILENAME:7:38>
+            MatchExpression match<FILENAME:8:5> 'void'
+                VariableAccess animal<FILENAME:8:11> 'Animal'
+                DestructureTuple Dog::Animal<FILENAME:9:15> 'Animal'
+                    MemberName name<FILENAME:9:19>
+                    MemberName weight<FILENAME:9:25>
+                    BlockNode <FILENAME:9:33>
+                        FnCall println<FILENAME:9:36> 'void'
+                            FnArg temp0<FILENAME:9:44>
+                                InterpolatedString temp0<FILENAME:9:44> 'string'
+                                    VariableAccess temp0<FILENAME:9:44> 'string'
+                                    VariableDeclaration temp0<FILENAME:9:44> 'string'
+                                    MethodCall append<FILENAME:9:44> 'void'
+                                        instance temp0<FILENAME:9:44>
+                                            ReferneceAccess temp0<FILENAME:9:44> '&string'
+                                                VariableAccess temp0<FILENAME:9:44> 'string'
+                                        FnArg "Dog: <FILENAME:9:44>
+                                            StringConstant "Dog: <FILENAME:9:44> '[u8]'
+                                    DeferStatement "Dog: <FILENAME:9:44>
+                                        MethodCall destroy<FILENAME:9:44> 'void'
+                                            instance temp0<FILENAME:9:44>
+                                                ReferneceAccess temp0<FILENAME:9:44> '&string'
+                                                    VariableAccess temp0<FILENAME:9:44> 'string'
+                                    MethodCall append<FILENAME:9:44> 'void'
+                                        instance temp0<FILENAME:9:44>
+                                            ReferneceAccess temp0<FILENAME:9:44> '&string'
+                                                VariableAccess temp0<FILENAME:9:44> 'string'
+                                        FnArg name<FILENAME:9:52>
+                                            VariableAccess name<FILENAME:9:52> 'string'
+                                    MethodCall append<FILENAME:9:44> 'void'
+                                        instance temp0<FILENAME:9:44>
+                                            ReferneceAccess temp0<FILENAME:9:44> '&string'
+                                                VariableAccess temp0<FILENAME:9:44> 'string'
+                                        FnArg  weight: <FILENAME:9:57>
+                                            StringConstant  weight: <FILENAME:9:57> '[u8]'
+                                    MethodCall append<FILENAME:9:44> 'void'
+                                        instance temp0<FILENAME:9:44>
+                                            ReferneceAccess temp0<FILENAME:9:44> '&string'
+                                                VariableAccess temp0<FILENAME:9:44> 'string'
+                                        FnArg weight<FILENAME:9:68>
+                                            VariableAccess weight<FILENAME:9:68> 'double'
+                                    MethodCall append<FILENAME:9:44> 'void'
+                                        instance temp0<FILENAME:9:44>
+                                            ReferneceAccess temp0<FILENAME:9:44> '&string'
+                                                VariableAccess temp0<FILENAME:9:44> 'string'
+                                        FnArg "<FILENAME:9:75>
+                                            StringConstant "<FILENAME:9:75> '[u8]'
+                DestructureStruct Cat::Animal<FILENAME:10:15> 'Animal'
+                    MemberName name<FILENAME:10:21>
+                    MemberName weight<FILENAME:10:27>
+                    BlockNode <FILENAME:10:36>
+                        FnCall println<FILENAME:10:39> 'void'
+                            FnArg temp1<FILENAME:10:47>
+                                InterpolatedString temp1<FILENAME:10:47> 'string'
+                                    VariableAccess temp1<FILENAME:10:47> 'string'
+                                    VariableDeclaration temp1<FILENAME:10:47> 'string'
+                                    MethodCall append<FILENAME:10:47> 'void'
+                                        instance temp1<FILENAME:10:47>
+                                            ReferneceAccess temp1<FILENAME:10:47> '&string'
+                                                VariableAccess temp1<FILENAME:10:47> 'string'
+                                        FnArg "Cat: <FILENAME:10:47>
+                                            StringConstant "Cat: <FILENAME:10:47> '[u8]'
+                                    DeferStatement "Cat: <FILENAME:10:47>
+                                        MethodCall destroy<FILENAME:10:47> 'void'
+                                            instance temp1<FILENAME:10:47>
+                                                ReferneceAccess temp1<FILENAME:10:47> '&string'
+                                                    VariableAccess temp1<FILENAME:10:47> 'string'
+                                    MethodCall append<FILENAME:10:47> 'void'
+                                        instance temp1<FILENAME:10:47>
+                                            ReferneceAccess temp1<FILENAME:10:47> '&string'
+                                                VariableAccess temp1<FILENAME:10:47> 'string'
+                                        FnArg name<FILENAME:10:55>
+                                            VariableAccess name<FILENAME:10:55> 'string'
+                                    MethodCall append<FILENAME:10:47> 'void'
+                                        instance temp1<FILENAME:10:47>
+                                            ReferneceAccess temp1<FILENAME:10:47> '&string'
+                                                VariableAccess temp1<FILENAME:10:47> 'string'
+                                        FnArg   weight: <FILENAME:10:60>
+                                            StringConstant   weight: <FILENAME:10:60> '[u8]'
+                                    MethodCall append<FILENAME:10:47> 'void'
+                                        instance temp1<FILENAME:10:47>
+                                            ReferneceAccess temp1<FILENAME:10:47> '&string'
+                                                VariableAccess temp1<FILENAME:10:47> 'string'
+                                        FnArg weight<FILENAME:10:72>
+                                            VariableAccess weight<FILENAME:10:72> 'double'
+                                    MethodCall append<FILENAME:10:47> 'void'
+                                        instance temp1<FILENAME:10:47>
+                                            ReferneceAccess temp1<FILENAME:10:47> '&string'
+                                                VariableAccess temp1<FILENAME:10:47> 'string'
+                                        FnArg "<FILENAME:10:79>
+                                            StringConstant "<FILENAME:10:79> '[u8]'
+                EnumValue Animal::Undefined<FILENAME:11:7> 'Animal'
+                    BlockNode <FILENAME:11:25>
+                        FnCall println<FILENAME:11:28> 'void'
+                            FnArg "Undefined"<FILENAME:11:36>
+                                StringConstant "Undefined"<FILENAME:11:36> '[u8]'
+                VariableAccess _<FILENAME:12:7>
+                    BlockNode <FILENAME:12:9>
+                        FnCall println<FILENAME:12:12> 'void'
+                            FnArg "error"<FILENAME:12:20>
+                                StringConstant "error"<FILENAME:12:20> '[u8]'
+    FunctionDefinition main<FILENAME:17:4> 'fn():i32'
+        BlockNode <FILENAME:17:16>
+            VariableDeclaration dog_name<FILENAME:18:13> 'string'
+                FnCall from_slice<FILENAME:18:32> 'string'
+                    FnArg "Fido"<FILENAME:18:43>
+                        StringConstant "Fido"<FILENAME:18:43> '[u8]'
+            DeferStatement defer<FILENAME:19:5>
+                MethodCall destroy<FILENAME:19:20> 'void'
+                    instance dog_name<FILENAME:19:11>
+                        ReferneceAccess dog_name<FILENAME:19:11> '&string'
+                            VariableAccess dog_name<FILENAME:19:11> 'string'
+            VariableDeclaration dog<FILENAME:20:9> 'Animal'
+                FnCall Dog<FILENAME:20:31> 'Animal'
+                    FnArg dog_name<FILENAME:20:35>
+                        VariableAccess dog_name<FILENAME:20:35> 'string'
+                    FnArg 12.4<FILENAME:20:44>
+                        NumberConstant 12.4<FILENAME:20:44> 'double'
+            VariableDeclaration cat_name<FILENAME:21:13> 'string'
+                FnCall from_slice<FILENAME:21:32> 'string'
+                    FnArg "Garfield"<FILENAME:21:43>
+                        StringConstant "Garfield"<FILENAME:21:43> '[u8]'
+            DeferStatement defer<FILENAME:22:5>
+                MethodCall destroy<FILENAME:22:20> 'void'
+                    instance cat_name<FILENAME:22:11>
+                        ReferneceAccess cat_name<FILENAME:22:11> '&string'
+                            VariableAccess cat_name<FILENAME:22:11> 'string'
+            VariableDeclaration cat<FILENAME:23:9> 'Animal'
+                StructInitialization Cat<FILENAME:23:23> 'Animal'
+                    FieldInitialization name<FILENAME:23:29>
+                        VariableAccess cat_name<FILENAME:23:35> 'string'
+                    FieldInitialization weight<FILENAME:23:45>
+                        NumberConstant 4.21<FILENAME:23:52> 'double'
+            FnCall print_animal<FILENAME:24:5> 'void'
+                FnArg dog<FILENAME:24:18>
+                    VariableAccess dog<FILENAME:24:18> 'Animal'
+            FnCall print_animal<FILENAME:25:5> 'void'
+                FnArg cat<FILENAME:25:18>
+                    VariableAccess cat<FILENAME:25:18> 'Animal'
+            FnCall print_animal<FILENAME:26:5> 'void'
+                FnArg Animal<FILENAME:26:18>
+                    EnumAccess Animal::Undefined<FILENAME:26:18> 'Animal'
+            ReturnStatement return<FILENAME:27:5> 'i32'
+                NumberConstant 0<FILENAME:27:12> 'i32'

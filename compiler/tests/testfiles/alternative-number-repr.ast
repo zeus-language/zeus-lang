@@ -1,77 +1,77 @@
 Module alternative-number-repr.zeus::
     VariableDeclaration target_os 'ostype'
         EnumAccess ostype::LINUX 'ostype'
-    FunctionDefinition main<testfiles/alternative-number-repr.zeus:2:4> 'fn():i32'
-        BlockNode <testfiles/alternative-number-repr.zeus:2:16>
-            VariableDeclaration a<testfiles/alternative-number-repr.zeus:3:9> 'u32'
-                NumberConstant 0b1010<testfiles/alternative-number-repr.zeus:3:13> 'u32'
-            VariableDeclaration b<testfiles/alternative-number-repr.zeus:4:9> 'u32'
-                NumberConstant 0o12<testfiles/alternative-number-repr.zeus:4:13> 'u32'
-            VariableDeclaration c<testfiles/alternative-number-repr.zeus:5:9> 'u32'
-                NumberConstant 0xA<testfiles/alternative-number-repr.zeus:5:13> 'u32'
-            VariableDeclaration result<testfiles/alternative-number-repr.zeus:7:9> 'u32'
-                BinaryExpression +<testfiles/alternative-number-repr.zeus:7:24> 'u32'
-                    BinaryExpression +<testfiles/alternative-number-repr.zeus:7:20> 'u32'
-                        VariableAccess a<testfiles/alternative-number-repr.zeus:7:18> 'u32'
-                        VariableAccess b<testfiles/alternative-number-repr.zeus:7:22> 'u32'
-                    VariableAccess c<testfiles/alternative-number-repr.zeus:7:26> 'u32'
-            FnCall println<testfiles/alternative-number-repr.zeus:8:5> 'void'
-                FnArg temp0<testfiles/alternative-number-repr.zeus:8:13>
-                    InterpolatedString temp0<testfiles/alternative-number-repr.zeus:8:13> 'string'
-                        VariableAccess temp0<testfiles/alternative-number-repr.zeus:8:13> 'string'
-                        VariableDeclaration temp0<testfiles/alternative-number-repr.zeus:8:13> 'string'
-                        MethodCall append<testfiles/alternative-number-repr.zeus:8:13> 'void'
-                            instance temp0<testfiles/alternative-number-repr.zeus:8:13>
-                                ReferneceAccess temp0<testfiles/alternative-number-repr.zeus:8:13> '&string'
-                                    VariableAccess temp0<testfiles/alternative-number-repr.zeus:8:13> 'string'
-                            FnArg "The result is: <testfiles/alternative-number-repr.zeus:8:13>
-                                StringConstant "The result is: <testfiles/alternative-number-repr.zeus:8:13> '[u8]'
-                        DeferStatement "The result is: <testfiles/alternative-number-repr.zeus:8:13>
-                            MethodCall destroy<testfiles/alternative-number-repr.zeus:8:13> 'void'
-                                instance temp0<testfiles/alternative-number-repr.zeus:8:13>
-                                    ReferneceAccess temp0<testfiles/alternative-number-repr.zeus:8:13> '&string'
-                                        VariableAccess temp0<testfiles/alternative-number-repr.zeus:8:13> 'string'
-                        MethodCall append<testfiles/alternative-number-repr.zeus:8:13> 'void'
-                            instance temp0<testfiles/alternative-number-repr.zeus:8:13>
-                                ReferneceAccess temp0<testfiles/alternative-number-repr.zeus:8:13> '&string'
-                                    VariableAccess temp0<testfiles/alternative-number-repr.zeus:8:13> 'string'
-                            FnArg result<testfiles/alternative-number-repr.zeus:8:31>
-                                VariableAccess result<testfiles/alternative-number-repr.zeus:8:31> 'u32'
-                        MethodCall append<testfiles/alternative-number-repr.zeus:8:13> 'void'
-                            instance temp0<testfiles/alternative-number-repr.zeus:8:13>
-                                ReferneceAccess temp0<testfiles/alternative-number-repr.zeus:8:13> '&string'
-                                    VariableAccess temp0<testfiles/alternative-number-repr.zeus:8:13> 'string'
-                            FnArg "<testfiles/alternative-number-repr.zeus:8:38>
-                                StringConstant "<testfiles/alternative-number-repr.zeus:8:38> '[u8]'
-            VariableDeclaration long_hex<testfiles/alternative-number-repr.zeus:10:9> 'u64'
-                NumberConstant 0x123456789ABCDEF<testfiles/alternative-number-repr.zeus:10:20> 'u64'
-            FnCall println<testfiles/alternative-number-repr.zeus:11:5> 'void'
-                FnArg temp1<testfiles/alternative-number-repr.zeus:11:13>
-                    InterpolatedString temp1<testfiles/alternative-number-repr.zeus:11:13> 'string'
-                        VariableAccess temp1<testfiles/alternative-number-repr.zeus:11:13> 'string'
-                        VariableDeclaration temp1<testfiles/alternative-number-repr.zeus:11:13> 'string'
-                        MethodCall append<testfiles/alternative-number-repr.zeus:11:13> 'void'
-                            instance temp1<testfiles/alternative-number-repr.zeus:11:13>
-                                ReferneceAccess temp1<testfiles/alternative-number-repr.zeus:11:13> '&string'
-                                    VariableAccess temp1<testfiles/alternative-number-repr.zeus:11:13> 'string'
-                            FnArg "The long hexadecimal number is: <testfiles/alternative-number-repr.zeus:11:13>
-                                StringConstant "The long hexadecimal number is: <testfiles/alternative-number-repr.zeus:11:13> '[u8]'
-                        DeferStatement "The long hexadecimal number is: <testfiles/alternative-number-repr.zeus:11:13>
-                            MethodCall destroy<testfiles/alternative-number-repr.zeus:11:13> 'void'
-                                instance temp1<testfiles/alternative-number-repr.zeus:11:13>
-                                    ReferneceAccess temp1<testfiles/alternative-number-repr.zeus:11:13> '&string'
-                                        VariableAccess temp1<testfiles/alternative-number-repr.zeus:11:13> 'string'
-                        MethodCall append<testfiles/alternative-number-repr.zeus:11:13> 'void'
-                            instance temp1<testfiles/alternative-number-repr.zeus:11:13>
-                                ReferneceAccess temp1<testfiles/alternative-number-repr.zeus:11:13> '&string'
-                                    VariableAccess temp1<testfiles/alternative-number-repr.zeus:11:13> 'string'
-                            FnArg long_hex<testfiles/alternative-number-repr.zeus:11:48>
-                                VariableAccess long_hex<testfiles/alternative-number-repr.zeus:11:48> 'u64'
-                        MethodCall append<testfiles/alternative-number-repr.zeus:11:13> 'void'
-                            instance temp1<testfiles/alternative-number-repr.zeus:11:13>
-                                ReferneceAccess temp1<testfiles/alternative-number-repr.zeus:11:13> '&string'
-                                    VariableAccess temp1<testfiles/alternative-number-repr.zeus:11:13> 'string'
-                            FnArg "<testfiles/alternative-number-repr.zeus:11:57>
-                                StringConstant "<testfiles/alternative-number-repr.zeus:11:57> '[u8]'
-            ReturnStatement return<testfiles/alternative-number-repr.zeus:12:5> 'i32'
-                NumberConstant 0<testfiles/alternative-number-repr.zeus:12:12> 'i32'
+    FunctionDefinition main<FILENAME:2:4> 'fn():i32'
+        BlockNode <FILENAME:2:16>
+            VariableDeclaration a<FILENAME:3:9> 'u32'
+                NumberConstant 0b1010<FILENAME:3:13> 'u32'
+            VariableDeclaration b<FILENAME:4:9> 'u32'
+                NumberConstant 0o12<FILENAME:4:13> 'u32'
+            VariableDeclaration c<FILENAME:5:9> 'u32'
+                NumberConstant 0xA<FILENAME:5:13> 'u32'
+            VariableDeclaration result<FILENAME:7:9> 'u32'
+                BinaryExpression +<FILENAME:7:24> 'u32'
+                    BinaryExpression +<FILENAME:7:20> 'u32'
+                        VariableAccess a<FILENAME:7:18> 'u32'
+                        VariableAccess b<FILENAME:7:22> 'u32'
+                    VariableAccess c<FILENAME:7:26> 'u32'
+            FnCall println<FILENAME:8:5> 'void'
+                FnArg temp0<FILENAME:8:13>
+                    InterpolatedString temp0<FILENAME:8:13> 'string'
+                        VariableAccess temp0<FILENAME:8:13> 'string'
+                        VariableDeclaration temp0<FILENAME:8:13> 'string'
+                        MethodCall append<FILENAME:8:13> 'void'
+                            instance temp0<FILENAME:8:13>
+                                ReferneceAccess temp0<FILENAME:8:13> '&string'
+                                    VariableAccess temp0<FILENAME:8:13> 'string'
+                            FnArg "The result is: <FILENAME:8:13>
+                                StringConstant "The result is: <FILENAME:8:13> '[u8]'
+                        DeferStatement "The result is: <FILENAME:8:13>
+                            MethodCall destroy<FILENAME:8:13> 'void'
+                                instance temp0<FILENAME:8:13>
+                                    ReferneceAccess temp0<FILENAME:8:13> '&string'
+                                        VariableAccess temp0<FILENAME:8:13> 'string'
+                        MethodCall append<FILENAME:8:13> 'void'
+                            instance temp0<FILENAME:8:13>
+                                ReferneceAccess temp0<FILENAME:8:13> '&string'
+                                    VariableAccess temp0<FILENAME:8:13> 'string'
+                            FnArg result<FILENAME:8:31>
+                                VariableAccess result<FILENAME:8:31> 'u32'
+                        MethodCall append<FILENAME:8:13> 'void'
+                            instance temp0<FILENAME:8:13>
+                                ReferneceAccess temp0<FILENAME:8:13> '&string'
+                                    VariableAccess temp0<FILENAME:8:13> 'string'
+                            FnArg "<FILENAME:8:38>
+                                StringConstant "<FILENAME:8:38> '[u8]'
+            VariableDeclaration long_hex<FILENAME:10:9> 'u64'
+                NumberConstant 0x123456789ABCDEF<FILENAME:10:20> 'u64'
+            FnCall println<FILENAME:11:5> 'void'
+                FnArg temp1<FILENAME:11:13>
+                    InterpolatedString temp1<FILENAME:11:13> 'string'
+                        VariableAccess temp1<FILENAME:11:13> 'string'
+                        VariableDeclaration temp1<FILENAME:11:13> 'string'
+                        MethodCall append<FILENAME:11:13> 'void'
+                            instance temp1<FILENAME:11:13>
+                                ReferneceAccess temp1<FILENAME:11:13> '&string'
+                                    VariableAccess temp1<FILENAME:11:13> 'string'
+                            FnArg "The long hexadecimal number is: <FILENAME:11:13>
+                                StringConstant "The long hexadecimal number is: <FILENAME:11:13> '[u8]'
+                        DeferStatement "The long hexadecimal number is: <FILENAME:11:13>
+                            MethodCall destroy<FILENAME:11:13> 'void'
+                                instance temp1<FILENAME:11:13>
+                                    ReferneceAccess temp1<FILENAME:11:13> '&string'
+                                        VariableAccess temp1<FILENAME:11:13> 'string'
+                        MethodCall append<FILENAME:11:13> 'void'
+                            instance temp1<FILENAME:11:13>
+                                ReferneceAccess temp1<FILENAME:11:13> '&string'
+                                    VariableAccess temp1<FILENAME:11:13> 'string'
+                            FnArg long_hex<FILENAME:11:48>
+                                VariableAccess long_hex<FILENAME:11:48> 'u64'
+                        MethodCall append<FILENAME:11:13> 'void'
+                            instance temp1<FILENAME:11:13>
+                                ReferneceAccess temp1<FILENAME:11:13> '&string'
+                                    VariableAccess temp1<FILENAME:11:13> 'string'
+                            FnArg "<FILENAME:11:57>
+                                StringConstant "<FILENAME:11:57> '[u8]'
+            ReturnStatement return<FILENAME:12:5> 'i32'
+                NumberConstant 0<FILENAME:12:12> 'i32'

@@ -1,35 +1,35 @@
 Module stringslice.zeus::
     VariableDeclaration target_os 'ostype'
         EnumAccess ostype::LINUX 'ostype'
-    FunctionDefinition size_of_slice<testfiles/stringslice.zeus:2:4> 'fn([u8]):i32'
-        FnArg s<testfiles/stringslice.zeus:2:18> '[u8]'
-        BlockNode <testfiles/stringslice.zeus:2:33>
-            ReturnStatement return<testfiles/stringslice.zeus:3:5> 'i32'
-                FieldAccess length<testfiles/stringslice.zeus:3:14> 'i32'
-                    VariableAccess s<testfiles/stringslice.zeus:3:12> '[u8]'
-    FunctionDefinition main<testfiles/stringslice.zeus:6:4> 'fn():i32'
-        BlockNode <testfiles/stringslice.zeus:6:17>
-            VariableDeclaration my_string<testfiles/stringslice.zeus:7:9> '[u8]'
-                StringConstant "Hello, Zeus!"<testfiles/stringslice.zeus:7:28> '[u8]'
-            VariableDeclaration size<testfiles/stringslice.zeus:8:9> 'i32'
-                FnCall size_of_slice<testfiles/stringslice.zeus:8:22> 'i32'
-                    FnArg my_string<testfiles/stringslice.zeus:8:36>
-                        VariableAccess my_string<testfiles/stringslice.zeus:8:36> '[u8]'
-            FnCall println<testfiles/stringslice.zeus:9:5> 'void'
-                FnArg data<testfiles/stringslice.zeus:9:23>
-                    FieldAccess data<testfiles/stringslice.zeus:9:23> '*u8'
-                        VariableAccess my_string<testfiles/stringslice.zeus:9:13> '[u8]'
-            FnCall println<testfiles/stringslice.zeus:10:5> 'void'
-                FnArg "Size of string slice:"<testfiles/stringslice.zeus:10:13>
-                    StringConstant "Size of string slice:"<testfiles/stringslice.zeus:10:13> '[u8]'
-            FnCall println<testfiles/stringslice.zeus:11:5> 'void'
-                FnArg size<testfiles/stringslice.zeus:11:13>
-                    VariableAccess size<testfiles/stringslice.zeus:11:13> 'i32'
-            FnCall println<testfiles/stringslice.zeus:12:5> 'void'
-                FnArg "Contents of string slice:"<testfiles/stringslice.zeus:12:13>
-                    StringConstant "Contents of string slice:"<testfiles/stringslice.zeus:12:13> '[u8]'
-            FnCall println<testfiles/stringslice.zeus:13:5> 'void'
-                FnArg my_string<testfiles/stringslice.zeus:13:13>
-                    VariableAccess my_string<testfiles/stringslice.zeus:13:13> '[u8]'
-            ReturnStatement return<testfiles/stringslice.zeus:15:5> 'i32'
-                NumberConstant 0<testfiles/stringslice.zeus:15:12> 'i32'
+    FunctionDefinition size_of_slice<FILENAME:2:4> 'fn([u8]):i32'
+        FnArg s<FILENAME:2:18> '[u8]'
+        BlockNode <FILENAME:2:33>
+            ReturnStatement return<FILENAME:3:5> 'i32'
+                FieldAccess length<FILENAME:3:14> 'i32'
+                    VariableAccess s<FILENAME:3:12> '[u8]'
+    FunctionDefinition main<FILENAME:6:4> 'fn():i32'
+        BlockNode <FILENAME:6:17>
+            VariableDeclaration my_string<FILENAME:7:9> '[u8]'
+                StringConstant "Hello, Zeus!"<FILENAME:7:28> '[u8]'
+            VariableDeclaration size<FILENAME:8:9> 'i32'
+                FnCall size_of_slice<FILENAME:8:22> 'i32'
+                    FnArg my_string<FILENAME:8:36>
+                        VariableAccess my_string<FILENAME:8:36> '[u8]'
+            FnCall println<FILENAME:9:5> 'void'
+                FnArg data<FILENAME:9:23>
+                    FieldAccess data<FILENAME:9:23> '*u8'
+                        VariableAccess my_string<FILENAME:9:13> '[u8]'
+            FnCall println<FILENAME:10:5> 'void'
+                FnArg "Size of string slice:"<FILENAME:10:13>
+                    StringConstant "Size of string slice:"<FILENAME:10:13> '[u8]'
+            FnCall println<FILENAME:11:5> 'void'
+                FnArg size<FILENAME:11:13>
+                    VariableAccess size<FILENAME:11:13> 'i32'
+            FnCall println<FILENAME:12:5> 'void'
+                FnArg "Contents of string slice:"<FILENAME:12:13>
+                    StringConstant "Contents of string slice:"<FILENAME:12:13> '[u8]'
+            FnCall println<FILENAME:13:5> 'void'
+                FnArg my_string<FILENAME:13:13>
+                    VariableAccess my_string<FILENAME:13:13> '[u8]'
+            ReturnStatement return<FILENAME:15:5> 'i32'
+                NumberConstant 0<FILENAME:15:12> 'i32'

@@ -1,58 +1,58 @@
 Module nested-defer.zeus::
     VariableDeclaration target_os 'ostype'
         EnumAccess ostype::LINUX 'ostype'
-    FunctionDefinition message<testfiles/nested-defer.zeus:1:4> 'fn(i32):string'
-        FnArg answer<testfiles/nested-defer.zeus:1:12> 'i32'
-        BlockNode <testfiles/nested-defer.zeus:1:35>
-            VariableDeclaration msg<testfiles/nested-defer.zeus:2:13> 'string'
-                InterpolatedString temp0<testfiles/nested-defer.zeus:2:20> 'string'
-                    VariableAccess temp0<testfiles/nested-defer.zeus:2:20> 'string'
-                    VariableDeclaration temp0<testfiles/nested-defer.zeus:2:20> 'string'
-                    MethodCall append<testfiles/nested-defer.zeus:2:20> 'void'
-                        instance temp0<testfiles/nested-defer.zeus:2:20>
-                            ReferneceAccess temp0<testfiles/nested-defer.zeus:2:20> '&string'
-                                VariableAccess temp0<testfiles/nested-defer.zeus:2:20> 'string'
-                        FnArg "The answer to everything is <testfiles/nested-defer.zeus:2:20>
-                            StringConstant "The answer to everything is <testfiles/nested-defer.zeus:2:20> '[u8]'
-                    DeferStatement "The answer to everything is <testfiles/nested-defer.zeus:2:20>
-                        MethodCall destroy<testfiles/nested-defer.zeus:2:20> 'void'
-                            instance temp0<testfiles/nested-defer.zeus:2:20>
-                                ReferneceAccess temp0<testfiles/nested-defer.zeus:2:20> '&string'
-                                    VariableAccess temp0<testfiles/nested-defer.zeus:2:20> 'string'
-                    MethodCall append<testfiles/nested-defer.zeus:2:20> 'void'
-                        instance temp0<testfiles/nested-defer.zeus:2:20>
-                            ReferneceAccess temp0<testfiles/nested-defer.zeus:2:20> '&string'
-                                VariableAccess temp0<testfiles/nested-defer.zeus:2:20> 'string'
-                        FnArg answer<testfiles/nested-defer.zeus:2:51>
-                            VariableAccess answer<testfiles/nested-defer.zeus:2:51> 'i32'
-                    MethodCall append<testfiles/nested-defer.zeus:2:20> 'void'
-                        instance temp0<testfiles/nested-defer.zeus:2:20>
-                            ReferneceAccess temp0<testfiles/nested-defer.zeus:2:20> '&string'
-                                VariableAccess temp0<testfiles/nested-defer.zeus:2:20> 'string'
-                        FnArg ."<testfiles/nested-defer.zeus:2:58>
-                            StringConstant ."<testfiles/nested-defer.zeus:2:58> '[u8]'
-            ReturnStatement return<testfiles/nested-defer.zeus:3:5> 'string'
-                MethodCall copy<testfiles/nested-defer.zeus:3:16> 'string'
-                    instance msg<testfiles/nested-defer.zeus:3:12>
-                        ReferneceAccess msg<testfiles/nested-defer.zeus:3:12> '&string'
-                            VariableAccess msg<testfiles/nested-defer.zeus:3:12> 'string'
-    FunctionDefinition main<testfiles/nested-defer.zeus:6:4> 'fn():i32'
-        BlockNode <testfiles/nested-defer.zeus:6:16>
-            VariableDeclaration i<testfiles/nested-defer.zeus:7:9> 'i32'
-                NumberConstant 42<testfiles/nested-defer.zeus:7:13> 'i32'
-            VariableDeclaration msg<testfiles/nested-defer.zeus:8:13> 'string'
-                FnCall message<testfiles/nested-defer.zeus:8:19> 'string'
-                    FnArg i<testfiles/nested-defer.zeus:8:27>
-                        VariableAccess i<testfiles/nested-defer.zeus:8:27> 'i32'
-            IfExpression if<testfiles/nested-defer.zeus:9:5>
-                BlockNode <testfiles/nested-defer.zeus:9:16>
-                    FnCall println<testfiles/nested-defer.zeus:10:9> 'void'
-                        FnArg msg<testfiles/nested-defer.zeus:10:17>
-                            VariableAccess msg<testfiles/nested-defer.zeus:10:17> 'string'
-                    ReturnStatement return<testfiles/nested-defer.zeus:11:9> 'i32'
-                        NumberConstant 0<testfiles/nested-defer.zeus:11:16> 'i32'
-            FnCall println<testfiles/nested-defer.zeus:13:5> 'void'
-                FnArg "The answer is wrong!"<testfiles/nested-defer.zeus:13:13>
-                    StringConstant "The answer is wrong!"<testfiles/nested-defer.zeus:13:13> '[u8]'
-            ReturnStatement return<testfiles/nested-defer.zeus:14:5> 'i32'
-                NumberConstant 1<testfiles/nested-defer.zeus:14:12> 'i32'
+    FunctionDefinition message<FILENAME:1:4> 'fn(i32):string'
+        FnArg answer<FILENAME:1:12> 'i32'
+        BlockNode <FILENAME:1:35>
+            VariableDeclaration msg<FILENAME:2:13> 'string'
+                InterpolatedString temp0<FILENAME:2:20> 'string'
+                    VariableAccess temp0<FILENAME:2:20> 'string'
+                    VariableDeclaration temp0<FILENAME:2:20> 'string'
+                    MethodCall append<FILENAME:2:20> 'void'
+                        instance temp0<FILENAME:2:20>
+                            ReferneceAccess temp0<FILENAME:2:20> '&string'
+                                VariableAccess temp0<FILENAME:2:20> 'string'
+                        FnArg "The answer to everything is <FILENAME:2:20>
+                            StringConstant "The answer to everything is <FILENAME:2:20> '[u8]'
+                    DeferStatement "The answer to everything is <FILENAME:2:20>
+                        MethodCall destroy<FILENAME:2:20> 'void'
+                            instance temp0<FILENAME:2:20>
+                                ReferneceAccess temp0<FILENAME:2:20> '&string'
+                                    VariableAccess temp0<FILENAME:2:20> 'string'
+                    MethodCall append<FILENAME:2:20> 'void'
+                        instance temp0<FILENAME:2:20>
+                            ReferneceAccess temp0<FILENAME:2:20> '&string'
+                                VariableAccess temp0<FILENAME:2:20> 'string'
+                        FnArg answer<FILENAME:2:51>
+                            VariableAccess answer<FILENAME:2:51> 'i32'
+                    MethodCall append<FILENAME:2:20> 'void'
+                        instance temp0<FILENAME:2:20>
+                            ReferneceAccess temp0<FILENAME:2:20> '&string'
+                                VariableAccess temp0<FILENAME:2:20> 'string'
+                        FnArg ."<FILENAME:2:58>
+                            StringConstant ."<FILENAME:2:58> '[u8]'
+            ReturnStatement return<FILENAME:3:5> 'string'
+                MethodCall copy<FILENAME:3:16> 'string'
+                    instance msg<FILENAME:3:12>
+                        ReferneceAccess msg<FILENAME:3:12> '&string'
+                            VariableAccess msg<FILENAME:3:12> 'string'
+    FunctionDefinition main<FILENAME:6:4> 'fn():i32'
+        BlockNode <FILENAME:6:16>
+            VariableDeclaration i<FILENAME:7:9> 'i32'
+                NumberConstant 42<FILENAME:7:13> 'i32'
+            VariableDeclaration msg<FILENAME:8:13> 'string'
+                FnCall message<FILENAME:8:19> 'string'
+                    FnArg i<FILENAME:8:27>
+                        VariableAccess i<FILENAME:8:27> 'i32'
+            IfExpression if<FILENAME:9:5>
+                BlockNode <FILENAME:9:16>
+                    FnCall println<FILENAME:10:9> 'void'
+                        FnArg msg<FILENAME:10:17>
+                            VariableAccess msg<FILENAME:10:17> 'string'
+                    ReturnStatement return<FILENAME:11:9> 'i32'
+                        NumberConstant 0<FILENAME:11:16> 'i32'
+            FnCall println<FILENAME:13:5> 'void'
+                FnArg "The answer is wrong!"<FILENAME:13:13>
+                    StringConstant "The answer is wrong!"<FILENAME:13:13> '[u8]'
+            ReturnStatement return<FILENAME:14:5> 'i32'
+                NumberConstant 1<FILENAME:14:12> 'i32'

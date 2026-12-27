@@ -1,44 +1,44 @@
 Module array_of_struct.zeus::
-    StructDeclaration Point<testfiles/array_of_struct.zeus:3:8> 'Point'
-        FieldDeclaration x<testfiles/array_of_struct.zeus:4:9>
-        FieldDeclaration y<testfiles/array_of_struct.zeus:5:9>
+    StructDeclaration Point<FILENAME:3:8> 'Point'
+        FieldDeclaration x<FILENAME:4:9>
+        FieldDeclaration y<FILENAME:5:9>
     VariableDeclaration target_os 'ostype'
         EnumAccess ostype::LINUX 'ostype'
-    FunctionDefinition main<testfiles/array_of_struct.zeus:7:4> 'fn():i32'
-        BlockNode <testfiles/array_of_struct.zeus:7:11>
-            VariableDeclaration arr2<testfiles/array_of_struct.zeus:8:13> 'array[Point; 2]'
-            ArrayAssignment arr2<testfiles/array_of_struct.zeus:9:5> 'Point'
-                IndexNode 0<testfiles/array_of_struct.zeus:9:10>
-                    NumberConstant 0<testfiles/array_of_struct.zeus:9:10> 'i32'
-                StructInitialization Point<testfiles/array_of_struct.zeus:9:15> 'Point'
-                    FieldInitialization x<testfiles/array_of_struct.zeus:9:21>
-                        NumberConstant 10<testfiles/array_of_struct.zeus:9:24> 'i32'
-                    FieldInitialization y<testfiles/array_of_struct.zeus:9:27>
-                        NumberConstant 20<testfiles/array_of_struct.zeus:9:29> 'i32'
-            ArrayAssignment arr2<testfiles/array_of_struct.zeus:10:5> 'Point'
-                IndexNode 1<testfiles/array_of_struct.zeus:10:10>
-                    NumberConstant 1<testfiles/array_of_struct.zeus:10:10> 'i32'
-                StructInitialization Point<testfiles/array_of_struct.zeus:10:15> 'Point'
-                    FieldInitialization x<testfiles/array_of_struct.zeus:10:21>
-                        NumberConstant 30<testfiles/array_of_struct.zeus:10:24> 'i32'
-                    FieldInitialization y<testfiles/array_of_struct.zeus:10:27>
-                        NumberConstant 40<testfiles/array_of_struct.zeus:10:29> 'i32'
-            ForNode for<testfiles/array_of_struct.zeus:11:5> 'i32'
-                iterator i<testfiles/array_of_struct.zeus:11:9>
-                    RangeExpression 0<testfiles/array_of_struct.zeus:11:14> 'i32'
-                        NumberConstant 0<testfiles/array_of_struct.zeus:11:14> 'i32'
-                        MethodCall length<testfiles/array_of_struct.zeus:11:24> 'i32'
-                            instance arr2<testfiles/array_of_struct.zeus:11:19>
-                                ReferneceAccess arr2<testfiles/array_of_struct.zeus:11:19> '&array[Point; 2]'
-                                    VariableAccess arr2<testfiles/array_of_struct.zeus:11:19> 'array[Point; 2]'
-                BlockNode <testfiles/array_of_struct.zeus:11:33>
-                    VariableDeclaration value<testfiles/array_of_struct.zeus:12:13> 'Point'
-                        ArrayAccess arr2<testfiles/array_of_struct.zeus:12:21> 'Point'
-                            IndexNode i<testfiles/array_of_struct.zeus:12:26>
-                                VariableAccess i<testfiles/array_of_struct.zeus:12:26> 'i32'
-                    FnCall println<testfiles/array_of_struct.zeus:13:9> 'void'
-                        FnArg y<testfiles/array_of_struct.zeus:13:23>
-                            FieldAccess y<testfiles/array_of_struct.zeus:13:23> 'i32'
-                                VariableAccess value<testfiles/array_of_struct.zeus:13:17> 'Point'
-            ReturnStatement return<testfiles/array_of_struct.zeus:16:5> 'i32'
-                NumberConstant 0<testfiles/array_of_struct.zeus:16:12> 'i32'
+    FunctionDefinition main<FILENAME:7:4> 'fn():i32'
+        BlockNode <FILENAME:7:11>
+            VariableDeclaration arr2<FILENAME:8:13> 'array[Point; 2]'
+            ArrayAssignment arr2<FILENAME:9:5> 'Point'
+                IndexNode 0<FILENAME:9:10>
+                    NumberConstant 0<FILENAME:9:10> 'i32'
+                StructInitialization Point<FILENAME:9:15> 'Point'
+                    FieldInitialization x<FILENAME:9:21>
+                        NumberConstant 10<FILENAME:9:24> 'i32'
+                    FieldInitialization y<FILENAME:9:27>
+                        NumberConstant 20<FILENAME:9:29> 'i32'
+            ArrayAssignment arr2<FILENAME:10:5> 'Point'
+                IndexNode 1<FILENAME:10:10>
+                    NumberConstant 1<FILENAME:10:10> 'i32'
+                StructInitialization Point<FILENAME:10:15> 'Point'
+                    FieldInitialization x<FILENAME:10:21>
+                        NumberConstant 30<FILENAME:10:24> 'i32'
+                    FieldInitialization y<FILENAME:10:27>
+                        NumberConstant 40<FILENAME:10:29> 'i32'
+            ForNode for<FILENAME:11:5> 'i32'
+                iterator i<FILENAME:11:9>
+                    RangeExpression 0<FILENAME:11:14> 'i32'
+                        NumberConstant 0<FILENAME:11:14> 'i32'
+                        MethodCall length<FILENAME:11:24> 'i32'
+                            instance arr2<FILENAME:11:19>
+                                ReferneceAccess arr2<FILENAME:11:19> '&array[Point; 2]'
+                                    VariableAccess arr2<FILENAME:11:19> 'array[Point; 2]'
+                BlockNode <FILENAME:11:33>
+                    VariableDeclaration value<FILENAME:12:13> 'Point'
+                        ArrayAccess arr2<FILENAME:12:21> 'Point'
+                            IndexNode i<FILENAME:12:26>
+                                VariableAccess i<FILENAME:12:26> 'i32'
+                    FnCall println<FILENAME:13:9> 'void'
+                        FnArg y<FILENAME:13:23>
+                            FieldAccess y<FILENAME:13:23> 'i32'
+                                VariableAccess value<FILENAME:13:17> 'Point'
+            ReturnStatement return<FILENAME:16:5> 'i32'
+                NumberConstant 0<FILENAME:16:12> 'i32'

@@ -1,138 +1,138 @@
 Module option_unwrap.zeus::
     VariableDeclaration target_os 'ostype'
         EnumAccess ostype::LINUX 'ostype'
-    FunctionDefinition main<testfiles/option_unwrap.zeus:5:4> 'fn():i32'
-        BlockNode <testfiles/option_unwrap.zeus:5:17>
-            VariableDeclaration arr<testfiles/option_unwrap.zeus:6:13> 'array<i32>'
-                FnCall new_array<testfiles/option_unwrap.zeus:6:19> 'array<i32>'
-            DeferStatement defer<testfiles/option_unwrap.zeus:7:5>
-                MethodCall destroy<testfiles/option_unwrap.zeus:7:15> 'void'
-                    instance arr<testfiles/option_unwrap.zeus:7:11>
-                        ReferneceAccess arr<testfiles/option_unwrap.zeus:7:11> '&array<i32>'
-                            VariableAccess arr<testfiles/option_unwrap.zeus:7:11> 'array<i32>'
-            MethodCall push<testfiles/option_unwrap.zeus:8:9> 'void'
-                instance arr<testfiles/option_unwrap.zeus:8:5>
-                    ReferneceAccess arr<testfiles/option_unwrap.zeus:8:5> '&array<i32>'
-                        VariableAccess arr<testfiles/option_unwrap.zeus:8:5> 'array<i32>'
-                FnArg 10<testfiles/option_unwrap.zeus:8:14>
-                    NumberConstant 10<testfiles/option_unwrap.zeus:8:14> 'i32'
-            MethodCall push<testfiles/option_unwrap.zeus:9:9> 'void'
-                instance arr<testfiles/option_unwrap.zeus:9:5>
-                    ReferneceAccess arr<testfiles/option_unwrap.zeus:9:5> '&array<i32>'
-                        VariableAccess arr<testfiles/option_unwrap.zeus:9:5> 'array<i32>'
-                FnArg 20<testfiles/option_unwrap.zeus:9:14>
-                    NumberConstant 20<testfiles/option_unwrap.zeus:9:14> 'i32'
-            MethodCall push<testfiles/option_unwrap.zeus:10:9> 'void'
-                instance arr<testfiles/option_unwrap.zeus:10:5>
-                    ReferneceAccess arr<testfiles/option_unwrap.zeus:10:5> '&array<i32>'
-                        VariableAccess arr<testfiles/option_unwrap.zeus:10:5> 'array<i32>'
-                FnArg 30<testfiles/option_unwrap.zeus:10:14>
-                    NumberConstant 30<testfiles/option_unwrap.zeus:10:14> 'i32'
-            ForNode for<testfiles/option_unwrap.zeus:12:5> 'i64'
-                iterator i<testfiles/option_unwrap.zeus:12:9>
-                    RangeExpression 0i64<testfiles/option_unwrap.zeus:12:14> 'i64'
-                        NumberConstant 0i64<testfiles/option_unwrap.zeus:12:14> 'i64'
-                        MethodCall length<testfiles/option_unwrap.zeus:12:26> 'i64'
-                            instance arr<testfiles/option_unwrap.zeus:12:22>
-                                ReferneceAccess arr<testfiles/option_unwrap.zeus:12:22> '&array<i32>'
-                                    VariableAccess arr<testfiles/option_unwrap.zeus:12:22> 'array<i32>'
-                BlockNode <testfiles/option_unwrap.zeus:12:35>
-                    VariableDeclaration x<testfiles/option_unwrap.zeus:13:13> 'i32'
-                        MethodCall unwrap<testfiles/option_unwrap.zeus:13:28> 'i32'
-                            instance get<testfiles/option_unwrap.zeus:13:21>
-                                ReferneceAccess get<testfiles/option_unwrap.zeus:13:21> '&Option<i32>'
-                                    MethodCall get<testfiles/option_unwrap.zeus:13:21> 'Option<i32>'
-                                        instance arr<testfiles/option_unwrap.zeus:13:17>
-                                            ReferneceAccess arr<testfiles/option_unwrap.zeus:13:17> '&array<i32>'
-                                                VariableAccess arr<testfiles/option_unwrap.zeus:13:17> 'array<i32>'
-                                        FnArg i<testfiles/option_unwrap.zeus:13:25>
-                                            VariableAccess i<testfiles/option_unwrap.zeus:13:25> 'i64'
-                    FnCall printf<testfiles/option_unwrap.zeus:14:9> 'void'
-                        FnArg r"Element at index %d: %d\n"<testfiles/option_unwrap.zeus:14:16>
-                            RawString r"Element at index %d: %d\n"<testfiles/option_unwrap.zeus:14:16> 'array[u8; 24]'
-                        FnArg i<testfiles/option_unwrap.zeus:14:46>
-                            VariableAccess i<testfiles/option_unwrap.zeus:14:46> 'i64'
-                        FnArg x<testfiles/option_unwrap.zeus:14:49>
-                            VariableAccess x<testfiles/option_unwrap.zeus:14:49> 'i32'
-            VariableDeclaration popped_value<testfiles/option_unwrap.zeus:18:9> 'i32'
-                MethodCall pop<testfiles/option_unwrap.zeus:18:34> 'i32'
-                    instance arr<testfiles/option_unwrap.zeus:18:30>
-                        ReferneceAccess arr<testfiles/option_unwrap.zeus:18:30> '&array<i32>'
-                            VariableAccess arr<testfiles/option_unwrap.zeus:18:30> 'array<i32>'
-            FnCall printf<testfiles/option_unwrap.zeus:19:5> 'void'
-                FnArg r"Popped value: %d\n"<testfiles/option_unwrap.zeus:19:12>
-                    RawString r"Popped value: %d\n"<testfiles/option_unwrap.zeus:19:12> 'array[u8; 17]'
-                FnArg popped_value<testfiles/option_unwrap.zeus:19:35>
-                    VariableAccess popped_value<testfiles/option_unwrap.zeus:19:35> 'i32'
-            VariableDeclaration v<testfiles/option_unwrap.zeus:20:9> 'i32'
-                MethodCall pop<testfiles/option_unwrap.zeus:20:17> 'i32'
-                    instance arr<testfiles/option_unwrap.zeus:20:13>
-                        ReferneceAccess arr<testfiles/option_unwrap.zeus:20:13> '&array<i32>'
-                            VariableAccess arr<testfiles/option_unwrap.zeus:20:13> 'array<i32>'
-            MethodCall set<testfiles/option_unwrap.zeus:21:9> 'void'
-                instance arr<testfiles/option_unwrap.zeus:21:5>
-                    ReferneceAccess arr<testfiles/option_unwrap.zeus:21:5> '&array<i32>'
-                        VariableAccess arr<testfiles/option_unwrap.zeus:21:5> 'array<i32>'
-                FnArg 0i64<testfiles/option_unwrap.zeus:21:13>
-                    NumberConstant 0i64<testfiles/option_unwrap.zeus:21:13> 'i64'
-                FnArg 100<testfiles/option_unwrap.zeus:21:19>
-                    NumberConstant 100<testfiles/option_unwrap.zeus:21:19> 'i32'
-            VariableDeclaration x<testfiles/option_unwrap.zeus:22:9> 'Option<i32>'
-                MethodCall get<testfiles/option_unwrap.zeus:22:17> 'Option<i32>'
-                    instance arr<testfiles/option_unwrap.zeus:22:13>
-                        ReferneceAccess arr<testfiles/option_unwrap.zeus:22:13> '&array<i32>'
-                            VariableAccess arr<testfiles/option_unwrap.zeus:22:13> 'array<i32>'
-                    FnArg 0i64<testfiles/option_unwrap.zeus:22:21>
-                        NumberConstant 0i64<testfiles/option_unwrap.zeus:22:21> 'i64'
-            MatchExpression match<testfiles/option_unwrap.zeus:23:5> 'void'
-                VariableAccess x<testfiles/option_unwrap.zeus:23:11> 'Option<i32>'
-                DestructureTuple Some::Option<testfiles/option_unwrap.zeus:24:17> 'Option<i32>'
-                    MemberName xx<testfiles/option_unwrap.zeus:24:22>
-                    BlockNode <testfiles/option_unwrap.zeus:24:26>
-                        FnCall print<testfiles/option_unwrap.zeus:24:29> 'void'
-                            FnArg temp0<testfiles/option_unwrap.zeus:24:35>
-                                InterpolatedString temp0<testfiles/option_unwrap.zeus:24:35> 'string'
-                                    VariableAccess temp0<testfiles/option_unwrap.zeus:24:35> 'string'
-                                    VariableDeclaration temp0<testfiles/option_unwrap.zeus:24:35> 'string'
-                                    MethodCall append<testfiles/option_unwrap.zeus:24:35> 'void'
-                                        instance temp0<testfiles/option_unwrap.zeus:24:35>
-                                            ReferneceAccess temp0<testfiles/option_unwrap.zeus:24:35> '&string'
-                                                VariableAccess temp0<testfiles/option_unwrap.zeus:24:35> 'string'
-                                        FnArg "Element at index 0 after set: <testfiles/option_unwrap.zeus:24:35>
-                                            StringConstant "Element at index 0 after set: <testfiles/option_unwrap.zeus:24:35> '[u8]'
-                                    DeferStatement "Element at index 0 after set: <testfiles/option_unwrap.zeus:24:35>
-                                        MethodCall destroy<testfiles/option_unwrap.zeus:24:35> 'void'
-                                            instance temp0<testfiles/option_unwrap.zeus:24:35>
-                                                ReferneceAccess temp0<testfiles/option_unwrap.zeus:24:35> '&string'
-                                                    VariableAccess temp0<testfiles/option_unwrap.zeus:24:35> 'string'
-                                    MethodCall append<testfiles/option_unwrap.zeus:24:35> 'void'
-                                        instance temp0<testfiles/option_unwrap.zeus:24:35>
-                                            ReferneceAccess temp0<testfiles/option_unwrap.zeus:24:35> '&string'
-                                                VariableAccess temp0<testfiles/option_unwrap.zeus:24:35> 'string'
-                                        FnArg xx<testfiles/option_unwrap.zeus:24:68>
-                                            VariableAccess xx<testfiles/option_unwrap.zeus:24:68> 'i32'
-                                    MethodCall append<testfiles/option_unwrap.zeus:24:35> 'void'
-                                        instance temp0<testfiles/option_unwrap.zeus:24:35>
-                                            ReferneceAccess temp0<testfiles/option_unwrap.zeus:24:35> '&string'
-                                                VariableAccess temp0<testfiles/option_unwrap.zeus:24:35> 'string'
-                                        FnArg \n"<testfiles/option_unwrap.zeus:24:71>
-                                            StringConstant \n"<testfiles/option_unwrap.zeus:24:71> '[u8]'
-                EnumValue Option::None<testfiles/option_unwrap.zeus:25:9> 'Option<i32>'
-                    BlockNode <testfiles/option_unwrap.zeus:25:22>
-                        FnCall panic<testfiles/option_unwrap.zeus:25:25> 'void'
-                            FnArg "array is empty"<testfiles/option_unwrap.zeus:25:31>
-                                StringConstant "array is empty"<testfiles/option_unwrap.zeus:25:31> '[u8]'
-            MethodCall clear<testfiles/option_unwrap.zeus:27:9> 'void'
-                instance arr<testfiles/option_unwrap.zeus:27:5>
-                    ReferneceAccess arr<testfiles/option_unwrap.zeus:27:5> '&array<i32>'
-                        VariableAccess arr<testfiles/option_unwrap.zeus:27:5> 'array<i32>'
-            FnCall printf<testfiles/option_unwrap.zeus:28:5> 'void'
-                FnArg r"Array length after clear: %d\n"<testfiles/option_unwrap.zeus:28:12>
-                    RawString r"Array length after clear: %d\n"<testfiles/option_unwrap.zeus:28:12> 'array[u8; 29]'
-                FnArg length<testfiles/option_unwrap.zeus:28:51>
-                    MethodCall length<testfiles/option_unwrap.zeus:28:51> 'i64'
-                        instance arr<testfiles/option_unwrap.zeus:28:47>
-                            ReferneceAccess arr<testfiles/option_unwrap.zeus:28:47> '&array<i32>'
-                                VariableAccess arr<testfiles/option_unwrap.zeus:28:47> 'array<i32>'
-            ReturnStatement return<testfiles/option_unwrap.zeus:29:5> 'i32'
-                NumberConstant 0<testfiles/option_unwrap.zeus:29:12> 'i32'
+    FunctionDefinition main<FILENAME:5:4> 'fn():i32'
+        BlockNode <FILENAME:5:17>
+            VariableDeclaration arr<FILENAME:6:13> 'array<i32>'
+                FnCall new_array<FILENAME:6:19> 'array<i32>'
+            DeferStatement defer<FILENAME:7:5>
+                MethodCall destroy<FILENAME:7:15> 'void'
+                    instance arr<FILENAME:7:11>
+                        ReferneceAccess arr<FILENAME:7:11> '&array<i32>'
+                            VariableAccess arr<FILENAME:7:11> 'array<i32>'
+            MethodCall push<FILENAME:8:9> 'void'
+                instance arr<FILENAME:8:5>
+                    ReferneceAccess arr<FILENAME:8:5> '&array<i32>'
+                        VariableAccess arr<FILENAME:8:5> 'array<i32>'
+                FnArg 10<FILENAME:8:14>
+                    NumberConstant 10<FILENAME:8:14> 'i32'
+            MethodCall push<FILENAME:9:9> 'void'
+                instance arr<FILENAME:9:5>
+                    ReferneceAccess arr<FILENAME:9:5> '&array<i32>'
+                        VariableAccess arr<FILENAME:9:5> 'array<i32>'
+                FnArg 20<FILENAME:9:14>
+                    NumberConstant 20<FILENAME:9:14> 'i32'
+            MethodCall push<FILENAME:10:9> 'void'
+                instance arr<FILENAME:10:5>
+                    ReferneceAccess arr<FILENAME:10:5> '&array<i32>'
+                        VariableAccess arr<FILENAME:10:5> 'array<i32>'
+                FnArg 30<FILENAME:10:14>
+                    NumberConstant 30<FILENAME:10:14> 'i32'
+            ForNode for<FILENAME:12:5> 'i64'
+                iterator i<FILENAME:12:9>
+                    RangeExpression 0i64<FILENAME:12:14> 'i64'
+                        NumberConstant 0i64<FILENAME:12:14> 'i64'
+                        MethodCall length<FILENAME:12:26> 'i64'
+                            instance arr<FILENAME:12:22>
+                                ReferneceAccess arr<FILENAME:12:22> '&array<i32>'
+                                    VariableAccess arr<FILENAME:12:22> 'array<i32>'
+                BlockNode <FILENAME:12:35>
+                    VariableDeclaration x<FILENAME:13:13> 'i32'
+                        MethodCall unwrap<FILENAME:13:28> 'i32'
+                            instance get<FILENAME:13:21>
+                                ReferneceAccess get<FILENAME:13:21> '&Option<i32>'
+                                    MethodCall get<FILENAME:13:21> 'Option<i32>'
+                                        instance arr<FILENAME:13:17>
+                                            ReferneceAccess arr<FILENAME:13:17> '&array<i32>'
+                                                VariableAccess arr<FILENAME:13:17> 'array<i32>'
+                                        FnArg i<FILENAME:13:25>
+                                            VariableAccess i<FILENAME:13:25> 'i64'
+                    FnCall printf<FILENAME:14:9> 'void'
+                        FnArg r"Element at index %d: %d\n"<FILENAME:14:16>
+                            RawString r"Element at index %d: %d\n"<FILENAME:14:16> 'array[u8; 24]'
+                        FnArg i<FILENAME:14:46>
+                            VariableAccess i<FILENAME:14:46> 'i64'
+                        FnArg x<FILENAME:14:49>
+                            VariableAccess x<FILENAME:14:49> 'i32'
+            VariableDeclaration popped_value<FILENAME:18:9> 'i32'
+                MethodCall pop<FILENAME:18:34> 'i32'
+                    instance arr<FILENAME:18:30>
+                        ReferneceAccess arr<FILENAME:18:30> '&array<i32>'
+                            VariableAccess arr<FILENAME:18:30> 'array<i32>'
+            FnCall printf<FILENAME:19:5> 'void'
+                FnArg r"Popped value: %d\n"<FILENAME:19:12>
+                    RawString r"Popped value: %d\n"<FILENAME:19:12> 'array[u8; 17]'
+                FnArg popped_value<FILENAME:19:35>
+                    VariableAccess popped_value<FILENAME:19:35> 'i32'
+            VariableDeclaration v<FILENAME:20:9> 'i32'
+                MethodCall pop<FILENAME:20:17> 'i32'
+                    instance arr<FILENAME:20:13>
+                        ReferneceAccess arr<FILENAME:20:13> '&array<i32>'
+                            VariableAccess arr<FILENAME:20:13> 'array<i32>'
+            MethodCall set<FILENAME:21:9> 'void'
+                instance arr<FILENAME:21:5>
+                    ReferneceAccess arr<FILENAME:21:5> '&array<i32>'
+                        VariableAccess arr<FILENAME:21:5> 'array<i32>'
+                FnArg 0i64<FILENAME:21:13>
+                    NumberConstant 0i64<FILENAME:21:13> 'i64'
+                FnArg 100<FILENAME:21:19>
+                    NumberConstant 100<FILENAME:21:19> 'i32'
+            VariableDeclaration x<FILENAME:22:9> 'Option<i32>'
+                MethodCall get<FILENAME:22:17> 'Option<i32>'
+                    instance arr<FILENAME:22:13>
+                        ReferneceAccess arr<FILENAME:22:13> '&array<i32>'
+                            VariableAccess arr<FILENAME:22:13> 'array<i32>'
+                    FnArg 0i64<FILENAME:22:21>
+                        NumberConstant 0i64<FILENAME:22:21> 'i64'
+            MatchExpression match<FILENAME:23:5> 'void'
+                VariableAccess x<FILENAME:23:11> 'Option<i32>'
+                DestructureTuple Some::Option<FILENAME:24:17> 'Option<i32>'
+                    MemberName xx<FILENAME:24:22>
+                    BlockNode <FILENAME:24:26>
+                        FnCall print<FILENAME:24:29> 'void'
+                            FnArg temp0<FILENAME:24:35>
+                                InterpolatedString temp0<FILENAME:24:35> 'string'
+                                    VariableAccess temp0<FILENAME:24:35> 'string'
+                                    VariableDeclaration temp0<FILENAME:24:35> 'string'
+                                    MethodCall append<FILENAME:24:35> 'void'
+                                        instance temp0<FILENAME:24:35>
+                                            ReferneceAccess temp0<FILENAME:24:35> '&string'
+                                                VariableAccess temp0<FILENAME:24:35> 'string'
+                                        FnArg "Element at index 0 after set: <FILENAME:24:35>
+                                            StringConstant "Element at index 0 after set: <FILENAME:24:35> '[u8]'
+                                    DeferStatement "Element at index 0 after set: <FILENAME:24:35>
+                                        MethodCall destroy<FILENAME:24:35> 'void'
+                                            instance temp0<FILENAME:24:35>
+                                                ReferneceAccess temp0<FILENAME:24:35> '&string'
+                                                    VariableAccess temp0<FILENAME:24:35> 'string'
+                                    MethodCall append<FILENAME:24:35> 'void'
+                                        instance temp0<FILENAME:24:35>
+                                            ReferneceAccess temp0<FILENAME:24:35> '&string'
+                                                VariableAccess temp0<FILENAME:24:35> 'string'
+                                        FnArg xx<FILENAME:24:68>
+                                            VariableAccess xx<FILENAME:24:68> 'i32'
+                                    MethodCall append<FILENAME:24:35> 'void'
+                                        instance temp0<FILENAME:24:35>
+                                            ReferneceAccess temp0<FILENAME:24:35> '&string'
+                                                VariableAccess temp0<FILENAME:24:35> 'string'
+                                        FnArg \n"<FILENAME:24:71>
+                                            StringConstant \n"<FILENAME:24:71> '[u8]'
+                EnumValue Option::None<FILENAME:25:9> 'Option<i32>'
+                    BlockNode <FILENAME:25:22>
+                        FnCall panic<FILENAME:25:25> 'void'
+                            FnArg "array is empty"<FILENAME:25:31>
+                                StringConstant "array is empty"<FILENAME:25:31> '[u8]'
+            MethodCall clear<FILENAME:27:9> 'void'
+                instance arr<FILENAME:27:5>
+                    ReferneceAccess arr<FILENAME:27:5> '&array<i32>'
+                        VariableAccess arr<FILENAME:27:5> 'array<i32>'
+            FnCall printf<FILENAME:28:5> 'void'
+                FnArg r"Array length after clear: %d\n"<FILENAME:28:12>
+                    RawString r"Array length after clear: %d\n"<FILENAME:28:12> 'array[u8; 29]'
+                FnArg length<FILENAME:28:51>
+                    MethodCall length<FILENAME:28:51> 'i64'
+                        instance arr<FILENAME:28:47>
+                            ReferneceAccess arr<FILENAME:28:47> '&array<i32>'
+                                VariableAccess arr<FILENAME:28:47> 'array<i32>'
+            ReturnStatement return<FILENAME:29:5> 'i32'
+                NumberConstant 0<FILENAME:29:12> 'i32'

@@ -1,71 +1,71 @@
 Module comparestring.zeus::
     VariableDeclaration target_os 'ostype'
         EnumAccess ostype::LINUX 'ostype'
-    FunctionDefinition main<testfiles/comparestring.zeus:3:4> 'fn():i32'
-        BlockNode <testfiles/comparestring.zeus:3:17>
-            VariableDeclaration a<testfiles/comparestring.zeus:4:13> 'string'
-                FnCall from_slice<testfiles/comparestring.zeus:4:34> 'string'
-                    FnArg "Hello, World!"<testfiles/comparestring.zeus:4:45>
-                        StringConstant "Hello, World!"<testfiles/comparestring.zeus:4:45> '[u8]'
-            VariableDeclaration b<testfiles/comparestring.zeus:5:13> 'string'
-                FnCall from_slice<testfiles/comparestring.zeus:5:34> 'string'
-                    FnArg "Hello, World!"<testfiles/comparestring.zeus:5:45>
-                        StringConstant "Hello, World!"<testfiles/comparestring.zeus:5:45> '[u8]'
-            VariableDeclaration c<testfiles/comparestring.zeus:6:13> 'string'
-                FnCall from_slice<testfiles/comparestring.zeus:6:34> 'string'
-                    FnArg "Hello, Zeus!"<testfiles/comparestring.zeus:6:45>
-                        StringConstant "Hello, Zeus!"<testfiles/comparestring.zeus:6:45> '[u8]'
-            VariableDeclaration d<testfiles/comparestring.zeus:7:13> 'string'
-                FnCall from_slice<testfiles/comparestring.zeus:7:34> 'string'
-                    FnArg "Hello, world!"<testfiles/comparestring.zeus:7:45>
-                        StringConstant "Hello, world!"<testfiles/comparestring.zeus:7:45> '[u8]'
-            DeferStatement defer<testfiles/comparestring.zeus:8:5>
-                BlockNode <testfiles/comparestring.zeus:8:11>
-                    MethodCall destroy<testfiles/comparestring.zeus:9:11> 'void'
-                        instance a<testfiles/comparestring.zeus:9:9>
-                            ReferneceAccess a<testfiles/comparestring.zeus:9:9> '&string'
-                                VariableAccess a<testfiles/comparestring.zeus:9:9> 'string'
-                    MethodCall destroy<testfiles/comparestring.zeus:10:11> 'void'
-                        instance b<testfiles/comparestring.zeus:10:9>
-                            ReferneceAccess b<testfiles/comparestring.zeus:10:9> '&string'
-                                VariableAccess b<testfiles/comparestring.zeus:10:9> 'string'
-                    MethodCall destroy<testfiles/comparestring.zeus:11:11> 'void'
-                        instance c<testfiles/comparestring.zeus:11:9>
-                            ReferneceAccess c<testfiles/comparestring.zeus:11:9> '&string'
-                                VariableAccess c<testfiles/comparestring.zeus:11:9> 'string'
-                    MethodCall destroy<testfiles/comparestring.zeus:12:11> 'void'
-                        instance d<testfiles/comparestring.zeus:12:9>
-                            ReferneceAccess d<testfiles/comparestring.zeus:12:9> '&string'
-                                VariableAccess d<testfiles/comparestring.zeus:12:9> 'string'
-            IfExpression if<testfiles/comparestring.zeus:15:5>
-                BlockNode <testfiles/comparestring.zeus:15:15>
-                    FnCall println<testfiles/comparestring.zeus:16:9> 'void'
-                        FnArg "a and b are equal."<testfiles/comparestring.zeus:16:17>
-                            StringConstant "a and b are equal."<testfiles/comparestring.zeus:16:17> '[u8]'
-            ElseExpression if<testfiles/comparestring.zeus:15:5>
-                BlockNode <testfiles/comparestring.zeus:17:12>
-                    FnCall println<testfiles/comparestring.zeus:18:9> 'void'
-                        FnArg "a and b are not equal."<testfiles/comparestring.zeus:18:17>
-                            StringConstant "a and b are not equal."<testfiles/comparestring.zeus:18:17> '[u8]'
-            IfExpression if<testfiles/comparestring.zeus:21:5>
-                BlockNode <testfiles/comparestring.zeus:21:15>
-                    FnCall println<testfiles/comparestring.zeus:22:9> 'void'
-                        FnArg "a and c are equal."<testfiles/comparestring.zeus:22:17>
-                            StringConstant "a and c are equal."<testfiles/comparestring.zeus:22:17> '[u8]'
-            ElseExpression if<testfiles/comparestring.zeus:21:5>
-                BlockNode <testfiles/comparestring.zeus:23:12>
-                    FnCall println<testfiles/comparestring.zeus:24:9> 'void'
-                        FnArg "a and c are not equal."<testfiles/comparestring.zeus:24:17>
-                            StringConstant "a and c are not equal."<testfiles/comparestring.zeus:24:17> '[u8]'
-            IfExpression if<testfiles/comparestring.zeus:27:5>
-                BlockNode <testfiles/comparestring.zeus:27:15>
-                    FnCall println<testfiles/comparestring.zeus:28:9> 'void'
-                        FnArg "a and d are equal."<testfiles/comparestring.zeus:28:17>
-                            StringConstant "a and d are equal."<testfiles/comparestring.zeus:28:17> '[u8]'
-            ElseExpression if<testfiles/comparestring.zeus:27:5>
-                BlockNode <testfiles/comparestring.zeus:29:12>
-                    FnCall println<testfiles/comparestring.zeus:30:9> 'void'
-                        FnArg "a and d are not equal."<testfiles/comparestring.zeus:30:17>
-                            StringConstant "a and d are not equal."<testfiles/comparestring.zeus:30:17> '[u8]'
-            ReturnStatement return<testfiles/comparestring.zeus:33:5> 'i32'
-                NumberConstant 0<testfiles/comparestring.zeus:33:12> 'i32'
+    FunctionDefinition main<FILENAME:3:4> 'fn():i32'
+        BlockNode <FILENAME:3:17>
+            VariableDeclaration a<FILENAME:4:13> 'string'
+                FnCall from_slice<FILENAME:4:34> 'string'
+                    FnArg "Hello, World!"<FILENAME:4:45>
+                        StringConstant "Hello, World!"<FILENAME:4:45> '[u8]'
+            VariableDeclaration b<FILENAME:5:13> 'string'
+                FnCall from_slice<FILENAME:5:34> 'string'
+                    FnArg "Hello, World!"<FILENAME:5:45>
+                        StringConstant "Hello, World!"<FILENAME:5:45> '[u8]'
+            VariableDeclaration c<FILENAME:6:13> 'string'
+                FnCall from_slice<FILENAME:6:34> 'string'
+                    FnArg "Hello, Zeus!"<FILENAME:6:45>
+                        StringConstant "Hello, Zeus!"<FILENAME:6:45> '[u8]'
+            VariableDeclaration d<FILENAME:7:13> 'string'
+                FnCall from_slice<FILENAME:7:34> 'string'
+                    FnArg "Hello, world!"<FILENAME:7:45>
+                        StringConstant "Hello, world!"<FILENAME:7:45> '[u8]'
+            DeferStatement defer<FILENAME:8:5>
+                BlockNode <FILENAME:8:11>
+                    MethodCall destroy<FILENAME:9:11> 'void'
+                        instance a<FILENAME:9:9>
+                            ReferneceAccess a<FILENAME:9:9> '&string'
+                                VariableAccess a<FILENAME:9:9> 'string'
+                    MethodCall destroy<FILENAME:10:11> 'void'
+                        instance b<FILENAME:10:9>
+                            ReferneceAccess b<FILENAME:10:9> '&string'
+                                VariableAccess b<FILENAME:10:9> 'string'
+                    MethodCall destroy<FILENAME:11:11> 'void'
+                        instance c<FILENAME:11:9>
+                            ReferneceAccess c<FILENAME:11:9> '&string'
+                                VariableAccess c<FILENAME:11:9> 'string'
+                    MethodCall destroy<FILENAME:12:11> 'void'
+                        instance d<FILENAME:12:9>
+                            ReferneceAccess d<FILENAME:12:9> '&string'
+                                VariableAccess d<FILENAME:12:9> 'string'
+            IfExpression if<FILENAME:15:5>
+                BlockNode <FILENAME:15:15>
+                    FnCall println<FILENAME:16:9> 'void'
+                        FnArg "a and b are equal."<FILENAME:16:17>
+                            StringConstant "a and b are equal."<FILENAME:16:17> '[u8]'
+            ElseExpression if<FILENAME:15:5>
+                BlockNode <FILENAME:17:12>
+                    FnCall println<FILENAME:18:9> 'void'
+                        FnArg "a and b are not equal."<FILENAME:18:17>
+                            StringConstant "a and b are not equal."<FILENAME:18:17> '[u8]'
+            IfExpression if<FILENAME:21:5>
+                BlockNode <FILENAME:21:15>
+                    FnCall println<FILENAME:22:9> 'void'
+                        FnArg "a and c are equal."<FILENAME:22:17>
+                            StringConstant "a and c are equal."<FILENAME:22:17> '[u8]'
+            ElseExpression if<FILENAME:21:5>
+                BlockNode <FILENAME:23:12>
+                    FnCall println<FILENAME:24:9> 'void'
+                        FnArg "a and c are not equal."<FILENAME:24:17>
+                            StringConstant "a and c are not equal."<FILENAME:24:17> '[u8]'
+            IfExpression if<FILENAME:27:5>
+                BlockNode <FILENAME:27:15>
+                    FnCall println<FILENAME:28:9> 'void'
+                        FnArg "a and d are equal."<FILENAME:28:17>
+                            StringConstant "a and d are equal."<FILENAME:28:17> '[u8]'
+            ElseExpression if<FILENAME:27:5>
+                BlockNode <FILENAME:29:12>
+                    FnCall println<FILENAME:30:9> 'void'
+                        FnArg "a and d are not equal."<FILENAME:30:17>
+                            StringConstant "a and d are not equal."<FILENAME:30:17> '[u8]'
+            ReturnStatement return<FILENAME:33:5> 'i32'
+                NumberConstant 0<FILENAME:33:12> 'i32'

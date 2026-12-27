@@ -1,77 +1,77 @@
 Module global_constants.zeus::
-    VariableDeclaration NUMBER_CONST<testfiles/global_constants.zeus:3:5> 'i32'
-        NumberConstant 42<testfiles/global_constants.zeus:3:25> 'i32'
-    VariableDeclaration STRING_CONST<testfiles/global_constants.zeus:4:5> '[u8]'
-        StringConstant "Hello, World!"<testfiles/global_constants.zeus:4:26> '[u8]'
+    VariableDeclaration NUMBER_CONST<FILENAME:3:5> 'i32'
+        NumberConstant 42<FILENAME:3:25> 'i32'
+    VariableDeclaration STRING_CONST<FILENAME:4:5> '[u8]'
+        StringConstant "Hello, World!"<FILENAME:4:26> '[u8]'
     VariableDeclaration target_os 'ostype'
         EnumAccess ostype::LINUX 'ostype'
-    FunctionDefinition main<testfiles/global_constants.zeus:5:4> 'fn():i32'
-        BlockNode <testfiles/global_constants.zeus:5:17>
-            VariableDeclaration output<testfiles/global_constants.zeus:6:13> 'string'
-                InterpolatedString temp0<testfiles/global_constants.zeus:6:31> 'string'
-                    VariableAccess temp0<testfiles/global_constants.zeus:6:31> 'string'
-                    VariableDeclaration temp0<testfiles/global_constants.zeus:6:31> 'string'
-                    MethodCall append<testfiles/global_constants.zeus:6:31> 'void'
-                        instance temp0<testfiles/global_constants.zeus:6:31>
-                            ReferneceAccess temp0<testfiles/global_constants.zeus:6:31> '&string'
-                                VariableAccess temp0<testfiles/global_constants.zeus:6:31> 'string'
-                        FnArg "Number constant: <testfiles/global_constants.zeus:6:31>
-                            StringConstant "Number constant: <testfiles/global_constants.zeus:6:31> '[u8]'
-                    DeferStatement "Number constant: <testfiles/global_constants.zeus:6:31>
-                        MethodCall destroy<testfiles/global_constants.zeus:6:31> 'void'
-                            instance temp0<testfiles/global_constants.zeus:6:31>
-                                ReferneceAccess temp0<testfiles/global_constants.zeus:6:31> '&string'
-                                    VariableAccess temp0<testfiles/global_constants.zeus:6:31> 'string'
-                    MethodCall append<testfiles/global_constants.zeus:6:31> 'void'
-                        instance temp0<testfiles/global_constants.zeus:6:31>
-                            ReferneceAccess temp0<testfiles/global_constants.zeus:6:31> '&string'
-                                VariableAccess temp0<testfiles/global_constants.zeus:6:31> 'string'
-                        FnArg NUMBER_CONST<testfiles/global_constants.zeus:6:51>
-                            VariableAccess NUMBER_CONST<testfiles/global_constants.zeus:6:51> 'i32'
-                    MethodCall append<testfiles/global_constants.zeus:6:31> 'void'
-                        instance temp0<testfiles/global_constants.zeus:6:31>
-                            ReferneceAccess temp0<testfiles/global_constants.zeus:6:31> '&string'
-                                VariableAccess temp0<testfiles/global_constants.zeus:6:31> 'string'
-                        FnArg "<testfiles/global_constants.zeus:6:64>
-                            StringConstant "<testfiles/global_constants.zeus:6:64> '[u8]'
-            FnCall println<testfiles/global_constants.zeus:7:5> 'void'
-                FnArg as_c_str<testfiles/global_constants.zeus:7:20>
-                    MethodCall as_c_str<testfiles/global_constants.zeus:7:20> '*u8'
-                        instance output<testfiles/global_constants.zeus:7:13>
-                            ReferneceAccess output<testfiles/global_constants.zeus:7:13> '&string'
-                                VariableAccess output<testfiles/global_constants.zeus:7:13> 'string'
-            VariableDeclaration output2<testfiles/global_constants.zeus:8:13> 'string'
-                InterpolatedString temp1<testfiles/global_constants.zeus:8:31> 'string'
-                    VariableAccess temp1<testfiles/global_constants.zeus:8:31> 'string'
-                    VariableDeclaration temp1<testfiles/global_constants.zeus:8:31> 'string'
-                    MethodCall append<testfiles/global_constants.zeus:8:31> 'void'
-                        instance temp1<testfiles/global_constants.zeus:8:31>
-                            ReferneceAccess temp1<testfiles/global_constants.zeus:8:31> '&string'
-                                VariableAccess temp1<testfiles/global_constants.zeus:8:31> 'string'
-                        FnArg "String constant: <testfiles/global_constants.zeus:8:31>
-                            StringConstant "String constant: <testfiles/global_constants.zeus:8:31> '[u8]'
-                    DeferStatement "String constant: <testfiles/global_constants.zeus:8:31>
-                        MethodCall destroy<testfiles/global_constants.zeus:8:31> 'void'
-                            instance temp1<testfiles/global_constants.zeus:8:31>
-                                ReferneceAccess temp1<testfiles/global_constants.zeus:8:31> '&string'
-                                    VariableAccess temp1<testfiles/global_constants.zeus:8:31> 'string'
-                    MethodCall append<testfiles/global_constants.zeus:8:31> 'void'
-                        instance temp1<testfiles/global_constants.zeus:8:31>
-                            ReferneceAccess temp1<testfiles/global_constants.zeus:8:31> '&string'
-                                VariableAccess temp1<testfiles/global_constants.zeus:8:31> 'string'
-                        FnArg STRING_CONST<testfiles/global_constants.zeus:8:51>
-                            VariableAccess STRING_CONST<testfiles/global_constants.zeus:8:51> '[u8]'
-                    MethodCall append<testfiles/global_constants.zeus:8:31> 'void'
-                        instance temp1<testfiles/global_constants.zeus:8:31>
-                            ReferneceAccess temp1<testfiles/global_constants.zeus:8:31> '&string'
-                                VariableAccess temp1<testfiles/global_constants.zeus:8:31> 'string'
-                        FnArg "<testfiles/global_constants.zeus:8:64>
-                            StringConstant "<testfiles/global_constants.zeus:8:64> '[u8]'
-            FnCall println<testfiles/global_constants.zeus:9:5> 'void'
-                FnArg as_c_str<testfiles/global_constants.zeus:9:21>
-                    MethodCall as_c_str<testfiles/global_constants.zeus:9:21> '*u8'
-                        instance output2<testfiles/global_constants.zeus:9:13>
-                            ReferneceAccess output2<testfiles/global_constants.zeus:9:13> '&string'
-                                VariableAccess output2<testfiles/global_constants.zeus:9:13> 'string'
-            ReturnStatement return<testfiles/global_constants.zeus:10:5> 'i32'
-                NumberConstant 0<testfiles/global_constants.zeus:10:12> 'i32'
+    FunctionDefinition main<FILENAME:5:4> 'fn():i32'
+        BlockNode <FILENAME:5:17>
+            VariableDeclaration output<FILENAME:6:13> 'string'
+                InterpolatedString temp0<FILENAME:6:31> 'string'
+                    VariableAccess temp0<FILENAME:6:31> 'string'
+                    VariableDeclaration temp0<FILENAME:6:31> 'string'
+                    MethodCall append<FILENAME:6:31> 'void'
+                        instance temp0<FILENAME:6:31>
+                            ReferneceAccess temp0<FILENAME:6:31> '&string'
+                                VariableAccess temp0<FILENAME:6:31> 'string'
+                        FnArg "Number constant: <FILENAME:6:31>
+                            StringConstant "Number constant: <FILENAME:6:31> '[u8]'
+                    DeferStatement "Number constant: <FILENAME:6:31>
+                        MethodCall destroy<FILENAME:6:31> 'void'
+                            instance temp0<FILENAME:6:31>
+                                ReferneceAccess temp0<FILENAME:6:31> '&string'
+                                    VariableAccess temp0<FILENAME:6:31> 'string'
+                    MethodCall append<FILENAME:6:31> 'void'
+                        instance temp0<FILENAME:6:31>
+                            ReferneceAccess temp0<FILENAME:6:31> '&string'
+                                VariableAccess temp0<FILENAME:6:31> 'string'
+                        FnArg NUMBER_CONST<FILENAME:6:51>
+                            VariableAccess NUMBER_CONST<FILENAME:6:51> 'i32'
+                    MethodCall append<FILENAME:6:31> 'void'
+                        instance temp0<FILENAME:6:31>
+                            ReferneceAccess temp0<FILENAME:6:31> '&string'
+                                VariableAccess temp0<FILENAME:6:31> 'string'
+                        FnArg "<FILENAME:6:64>
+                            StringConstant "<FILENAME:6:64> '[u8]'
+            FnCall println<FILENAME:7:5> 'void'
+                FnArg as_c_str<FILENAME:7:20>
+                    MethodCall as_c_str<FILENAME:7:20> '*u8'
+                        instance output<FILENAME:7:13>
+                            ReferneceAccess output<FILENAME:7:13> '&string'
+                                VariableAccess output<FILENAME:7:13> 'string'
+            VariableDeclaration output2<FILENAME:8:13> 'string'
+                InterpolatedString temp1<FILENAME:8:31> 'string'
+                    VariableAccess temp1<FILENAME:8:31> 'string'
+                    VariableDeclaration temp1<FILENAME:8:31> 'string'
+                    MethodCall append<FILENAME:8:31> 'void'
+                        instance temp1<FILENAME:8:31>
+                            ReferneceAccess temp1<FILENAME:8:31> '&string'
+                                VariableAccess temp1<FILENAME:8:31> 'string'
+                        FnArg "String constant: <FILENAME:8:31>
+                            StringConstant "String constant: <FILENAME:8:31> '[u8]'
+                    DeferStatement "String constant: <FILENAME:8:31>
+                        MethodCall destroy<FILENAME:8:31> 'void'
+                            instance temp1<FILENAME:8:31>
+                                ReferneceAccess temp1<FILENAME:8:31> '&string'
+                                    VariableAccess temp1<FILENAME:8:31> 'string'
+                    MethodCall append<FILENAME:8:31> 'void'
+                        instance temp1<FILENAME:8:31>
+                            ReferneceAccess temp1<FILENAME:8:31> '&string'
+                                VariableAccess temp1<FILENAME:8:31> 'string'
+                        FnArg STRING_CONST<FILENAME:8:51>
+                            VariableAccess STRING_CONST<FILENAME:8:51> '[u8]'
+                    MethodCall append<FILENAME:8:31> 'void'
+                        instance temp1<FILENAME:8:31>
+                            ReferneceAccess temp1<FILENAME:8:31> '&string'
+                                VariableAccess temp1<FILENAME:8:31> 'string'
+                        FnArg "<FILENAME:8:64>
+                            StringConstant "<FILENAME:8:64> '[u8]'
+            FnCall println<FILENAME:9:5> 'void'
+                FnArg as_c_str<FILENAME:9:21>
+                    MethodCall as_c_str<FILENAME:9:21> '*u8'
+                        instance output2<FILENAME:9:13>
+                            ReferneceAccess output2<FILENAME:9:13> '&string'
+                                VariableAccess output2<FILENAME:9:13> 'string'
+            ReturnStatement return<FILENAME:10:5> 'i32'
+                NumberConstant 0<FILENAME:10:12> 'i32'
