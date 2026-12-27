@@ -1811,10 +1811,19 @@ namespace types {
             // filter by parameter types
 
             if (operatorMethodIt != methods.end()) {
-                type_check_base(operatorMethodIt->get(), context);
+                type_check_funcdef(operatorMethodIt->get(), context);
+                if (operatorMethodIt->get()->visibilityModifier() != ast::VisibilityModifier::PUBLIC) {
+                    context.messages.insert({
+                        .outputType = parser::OutputType::ERROR,
+                        .token = operatorMethodIt->get()->expressionToken(),
+                        .message = "The method '" + operatorMethodIt->get()->functionSignature() +
+                                   "' must be public to be used as an operator."
+                    });
+                }
                 if (operatorMethodIt->get()->expressionType()) {
                     node->setOperatorFunction(operatorMethodIt->get());
                     node->setExpressionType(operatorMethodIt->get()->expressionType().value());
+                    context.currentScope->increaseFunctionUsage((*operatorMethodIt)->functionSignature());
                     return true;
                 }
             } else {
@@ -1834,6 +1843,8 @@ namespace types {
                     if ((*operatorFunctionIt)->expressionType()) {
                         node->setOperatorFunction(*operatorFunctionIt);
                         node->setExpressionType((*operatorFunctionIt)->expressionType().value());
+                        context.currentScope->increaseFunctionUsage((*operatorFunctionIt)->functionSignature());
+
                         return true;
                     }
                 } else {
@@ -2098,6 +2109,7 @@ namespace types {
                     type_check_base(func, context);
                 }
                 node->setExpressionType(functions[0]->asFunctionType());
+                context.currentScope->increaseFunctionUsage(functions[0]->functionSignature());
                 return;
             }
         }
@@ -2431,7 +2443,7 @@ namespace types {
             const auto modulePath = funcDef->modulePath();
             node->setNamespacePrefix(modulePath);
             node->setFunctionDefinition(funcDef);
-            context.currentScope->increaseFunctionUsage(node->functionSignature());
+            context.currentScope->increaseFunctionUsage(funcDef->functionSignature());
             return;
         }
         // look for variable with function name
