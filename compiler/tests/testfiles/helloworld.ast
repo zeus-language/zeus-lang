@@ -1,0 +1,10 @@
+Module helloworld.zeus::
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition main<FILENAME:3:4> 'fn():i32'
+        BlockNode <FILENAME:3:17>
+            FnCall println<FILENAME:4:5> 'void'
+                FnArg "Hello, World!"<FILENAME:4:13>
+                    StringConstant "Hello, World!"<FILENAME:4:13> '[u8]'
+            ReturnStatement return<FILENAME:5:5> 'i32'
+                NumberConstant 0<FILENAME:5:12> 'i32'

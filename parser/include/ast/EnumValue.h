@@ -40,5 +40,11 @@ namespace ast {
                 cloneNode->setExpressionType(expressionType().value());
             return std::move(cloneNode);
         }
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override {
+            return parentNode.print("EnumValue", expressionToken().lexical() + "::" + m_variantName.lexical(),
+                                    expressionToken().source_location,
+                                    expressionType());
+        }
     };
 }

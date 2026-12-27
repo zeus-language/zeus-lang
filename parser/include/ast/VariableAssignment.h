@@ -35,7 +35,7 @@ namespace ast {
         [[nodiscard]] std::optional<ASTNode *> getNodeByToken(const Token &token) const override;
 
         std::shared_ptr<ASTNode> clone() override;
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override;
     };
 } // ast
-
-

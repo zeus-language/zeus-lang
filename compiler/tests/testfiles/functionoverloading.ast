@@ -1,0 +1,47 @@
+Module functionoverloading.zeus::
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition add<FILENAME:2:4> 'fn(i32,i32):i32'
+        FnArg x<FILENAME:2:8> 'i32'
+        FnArg y<FILENAME:2:17> 'i32'
+        BlockNode <FILENAME:2:32>
+            ReturnStatement return<FILENAME:3:5> 'i32'
+                BinaryExpression +<FILENAME:3:14> 'i32'
+                    VariableAccess x<FILENAME:3:12> 'i32'
+                    VariableAccess y<FILENAME:3:16> 'i32'
+    FunctionDefinition add<FILENAME:6:4> 'fn(double,double):double'
+        FnArg x<FILENAME:6:8> 'double'
+        FnArg y<FILENAME:6:20> 'double'
+        BlockNode <FILENAME:6:41>
+            ReturnStatement return<FILENAME:7:5> 'double'
+                BinaryExpression +<FILENAME:7:14> 'double'
+                    VariableAccess x<FILENAME:7:12> 'double'
+                    VariableAccess y<FILENAME:7:16> 'double'
+    FunctionDefinition main<FILENAME:10:4> 'fn():i32'
+        BlockNode <FILENAME:10:17>
+            VariableDeclaration int_result<FILENAME:11:9> 'i32'
+                FnCall add<FILENAME:11:28> 'i32'
+                    FnArg 5<FILENAME:11:32>
+                        NumberConstant 5<FILENAME:11:32> 'i32'
+                    FnArg 10<FILENAME:11:35>
+                        NumberConstant 10<FILENAME:11:35> 'i32'
+            VariableDeclaration float_result<FILENAME:12:9> 'double'
+                FnCall add<FILENAME:12:33> 'double'
+                    FnArg 5.5<FILENAME:12:37>
+                        NumberConstant 5.5<FILENAME:12:37> 'double'
+                    FnArg 10.2<FILENAME:12:42>
+                        NumberConstant 10.2<FILENAME:12:42> 'double'
+            FnCall println<FILENAME:14:5> 'void'
+                FnArg "Integer addition result:"<FILENAME:14:13>
+                    StringConstant "Integer addition result:"<FILENAME:14:13> '[u8]'
+            FnCall println<FILENAME:15:5> 'void'
+                FnArg int_result<FILENAME:15:13>
+                    VariableAccess int_result<FILENAME:15:13> 'i32'
+            FnCall println<FILENAME:16:5> 'void'
+                FnArg "Float addition result:"<FILENAME:16:13>
+                    StringConstant "Float addition result:"<FILENAME:16:13> '[u8]'
+            FnCall println<FILENAME:17:5> 'void'
+                FnArg float_result<FILENAME:17:13>
+                    VariableAccess float_result<FILENAME:17:13> 'double'
+            ReturnStatement return<FILENAME:18:5> 'i32'
+                NumberConstant 0<FILENAME:18:12> 'i32'

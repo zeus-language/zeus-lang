@@ -1,5 +1,5 @@
 project("parser")
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 23)
 
 
 add_compile_definitions(ZEUS_PATH="${ZEUS_PATH}")
@@ -30,25 +30,53 @@ add_library(${PROJECT_NAME} STATIC
         ast/VariableDeclaration.cpp
         ast/VariableAssignment.cpp
         ast/BlockNode.cpp
+        ast/DerefNode.cpp
+        ast/FunctionDefinitionBase.cpp
+        ast/VariableAccess.cpp
+        ast/FunctionSignature.cpp
+        ast/InterfaceDeclaration.cpp
+        ast/IfCondition.cpp
+        ast/EnumAccess.cpp
+        ast/AnnotatedNode.cpp
+        ast/BinaryExpression.cpp
+        ast/MatchExpression.cpp
+        ast/DeferStatement.cpp
+        ast/WhileLoop.cpp
+        ast/ForLoop.cpp
+        ast/RangeExpression.cpp
+        ast/MethodCallNode.cpp
+        ast/ReferenceAccess.cpp
+        ast/TypeCast.cpp
+        ast/Comparison.cpp
+        ast/StructDeclaration.cpp
+        ast/FieldAccess.cpp
+        ast/ArrayAssignment.cpp
+        ast/ArrayAccess.cpp
+        ast/StructInitialization.cpp
+        ast/FieldAssignment.cpp
+        ast/BinaryAssignmentExpression.cpp
+        ast/ArrayRepeatInitializer.cpp
+        ast/ArrayInitializer.cpp
+        ast/EnumDeclaration.cpp
+        ast/LambdaExpression.cpp
+        ast/UnionDeclaration.cpp
+        ast/DestructureStruct.cpp
+
         include/parser/module.h
         module.cpp
-
         include/ast/RangeExpression.h
         include/ast/EnumDeclaration.h
-        include/ast/EnumAccess.h
         Scope.cpp
         include/types/Scope.h
         VariableType.cpp
         include/ast/RawAnnotation.h
         include/types/Annotation.h
-        ast/AnnotatedNode.cpp
         include/ast/AnnotatedNode.h
-        ast/DerefNode.cpp
-        ast/FunctionDefinitionBase.cpp
+
         TypeResolver.cpp
-        ast/VariableAccess.cpp
-        ast/FunctionSignature.cpp
-        ast/InterfaceDeclaration.cpp
+
+        printer/ASTPrinter.cpp
+
 )
 target_sources(${PROJECT_NAME} PRIVATE
 )

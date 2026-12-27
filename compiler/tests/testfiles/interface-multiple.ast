@@ -1,0 +1,52 @@
+Module interface-multiple.zeus::
+    InterfaceDeclaration A<FILENAME:1:11>
+        FunctionSignature a<FILENAME:2:8> 'fn(&A):void'
+            FnArg self<FILENAME:2:10> '&A'
+    InterfaceDeclaration B<FILENAME:4:11>
+        FunctionSignature b<FILENAME:5:8> 'fn(&B):void'
+            FnArg self<FILENAME:5:10> '&B'
+    StructDeclaration C<FILENAME:8:8> 'C'
+        Interface A<FILENAME:8:21>
+        Interface B<FILENAME:8:23>
+        FunctionDefinition a<FILENAME:9:8> 'fn(&C):void'
+            FnArg self<FILENAME:9:10> '&C'
+            BlockNode <FILENAME:9:28>
+                FnCall println<FILENAME:10:9> 'void'
+                    FnArg "a"<FILENAME:10:17>
+                        StringConstant "a"<FILENAME:10:17> '[u8]'
+        FunctionDefinition b<FILENAME:12:8> 'fn(&C):void'
+            FnArg self<FILENAME:12:10> '&C'
+            BlockNode <FILENAME:12:28>
+                FnCall println<FILENAME:13:9> 'void'
+                    FnArg "b"<FILENAME:13:17>
+                        StringConstant "b"<FILENAME:13:17> '[u8]'
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition test_a<FILENAME:17:4> 'fn(&A):void'
+        FnArg a<FILENAME:17:11> '&A'
+        BlockNode <FILENAME:17:26>
+            MethodCall a<FILENAME:18:7> 'void'
+                instance a<FILENAME:18:5>
+                    ReferneceAccess a<FILENAME:18:5> '&A'
+                        VariableAccess a<FILENAME:18:5> '&A'
+    FunctionDefinition test_b<FILENAME:21:4> 'fn(&B):void'
+        FnArg b<FILENAME:21:11> '&B'
+        BlockNode <FILENAME:21:25>
+            MethodCall b<FILENAME:22:7> 'void'
+                instance b<FILENAME:22:5>
+                    ReferneceAccess b<FILENAME:22:5> '&B'
+                        VariableAccess b<FILENAME:22:5> '&B'
+    FunctionDefinition main<FILENAME:24:4> 'fn():i32'
+        BlockNode <FILENAME:24:15>
+            VariableDeclaration x<FILENAME:25:9> 'C'
+                StructInitialization C<FILENAME:25:14> 'C'
+            FnCall test_a<FILENAME:26:5> 'void'
+                FnArg x<FILENAME:26:13>
+                    ReferneceAccess x<FILENAME:26:13> '&C'
+                        VariableAccess x<FILENAME:26:13> 'C'
+            FnCall test_b<FILENAME:27:5> 'void'
+                FnArg x<FILENAME:27:13>
+                    ReferneceAccess x<FILENAME:27:13> '&C'
+                        VariableAccess x<FILENAME:27:13> 'C'
+            ReturnStatement return<FILENAME:28:5> 'i32'
+                NumberConstant 0<FILENAME:28:12> 'i32'

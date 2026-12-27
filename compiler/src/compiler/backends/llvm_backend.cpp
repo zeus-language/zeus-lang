@@ -41,7 +41,7 @@
 #include "ast/BinaryAssignmentExpression.h"
 #include "ast/BinaryExpression.h"
 #include "ast/BreakStatement.h"
-#include "ast/Comparisson.h"
+#include "ast/Comparison.h"
 #include "ast/ContinueStatement.h"
 #include "ast/DeferStatement.h"
 #include "ast/DerefNode.h"
@@ -575,7 +575,7 @@ namespace llvm_backend {
 
     llvm::Value *codegen(const ast::LogicalExpression *node, LLVMBackendState &llvmState);
 
-    llvm::Value *codegen(const ast::Comparisson *node, LLVMBackendState &llvmState);
+    llvm::Value *codegen(const ast::Comparison *node, LLVMBackendState &llvmState);
 
     llvm::Value *codegen(const ast::ForLoop *node, LLVMBackendState &llvmState);
 
@@ -680,7 +680,7 @@ namespace llvm_backend {
         if (const auto logExpr = dynamic_cast<ast::LogicalExpression *>(node)) {
             return llvm_backend::codegen(logExpr, llvmState);
         }
-        if (const auto comp = dynamic_cast<ast::Comparisson *>(node)) {
+        if (const auto comp = dynamic_cast<ast::Comparison *>(node)) {
             return llvm_backend::codegen(comp, llvmState);
         }
         if (const auto whileLoop = dynamic_cast<ast::WhileLoop *>(node)) {
@@ -2040,7 +2040,7 @@ namespace llvm_backend {
         return returnAlloca;
     }
 
-    llvm::Value *codegen(const ast::Comparisson *node, LLVMBackendState &llvmState) {
+    llvm::Value *codegen(const ast::Comparison *node, LLVMBackendState &llvmState) {
         auto lhs = codegen_base(node->lhs().value(), llvmState);
         assert(lhs && "lhs of the comparison is null");
         auto rhs = codegen_base(node->rhs(), llvmState);

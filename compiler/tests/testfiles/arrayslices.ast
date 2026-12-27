@@ -1,0 +1,60 @@
+Module arrayslices.zeus::
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition sum_slice<FILENAME:1:4> 'fn([i32]):i32'
+        FnArg s<FILENAME:1:15> '[i32]'
+        BlockNode <FILENAME:1:32>
+            VariableDeclaration result<FILENAME:2:13> 'i32'
+                NumberConstant 0<FILENAME:2:27> 'i32'
+            ForNode for<FILENAME:3:5> 'i32'
+                iterator x<FILENAME:3:13>
+                    VariableAccess s<FILENAME:3:18> '[i32]'
+                BlockNode <FILENAME:3:20>
+                    BinaryAssignment result<FILENAME:4:9> 'i32'
+                        VariableAccess result<FILENAME:4:9> 'i32'
+                        VariableAccess x<FILENAME:4:19> 'i32'
+            ReturnStatement return<FILENAME:6:5> 'i32'
+                VariableAccess result<FILENAME:6:12> 'i32'
+    FunctionDefinition main<FILENAME:9:4> 'fn():i32'
+        BlockNode <FILENAME:9:17>
+            VariableDeclaration hello<FILENAME:10:9> 'array[i32; 5]'
+                ArrayInitializer -<FILENAME:10:17> 'array[i32; 5]'
+                    NumberConstant 1<FILENAME:10:18> 'i32'
+                    NumberConstant 2<FILENAME:10:20> 'i32'
+                    NumberConstant 3<FILENAME:10:22> 'i32'
+                    NumberConstant 4<FILENAME:10:24> 'i32'
+                    NumberConstant 5<FILENAME:10:26> 'i32'
+            VariableDeclaration r<FILENAME:12:9> 'i32'
+                FnCall sum_slice<FILENAME:12:19> 'i32'
+                    FnArg hello<FILENAME:12:29>
+                        VariableAccess hello<FILENAME:12:29> 'array[i32; 5]'
+            FnCall println<FILENAME:13:5> 'void'
+                FnArg temp0<FILENAME:13:13>
+                    InterpolatedString temp0<FILENAME:13:13> 'string'
+                        VariableAccess temp0<FILENAME:13:13> 'string'
+                        VariableDeclaration temp0<FILENAME:13:13> 'string'
+                        MethodCall append<FILENAME:13:13> 'void'
+                            instance temp0<FILENAME:13:13>
+                                ReferneceAccess temp0<FILENAME:13:13> '&string'
+                                    VariableAccess temp0<FILENAME:13:13> 'string'
+                            FnArg "result = <FILENAME:13:13>
+                                StringConstant "result = <FILENAME:13:13> '[u8]'
+                        DeferStatement "result = <FILENAME:13:13>
+                            MethodCall destroy<FILENAME:13:13> 'void'
+                                instance temp0<FILENAME:13:13>
+                                    ReferneceAccess temp0<FILENAME:13:13> '&string'
+                                        VariableAccess temp0<FILENAME:13:13> 'string'
+                        MethodCall append<FILENAME:13:13> 'void'
+                            instance temp0<FILENAME:13:13>
+                                ReferneceAccess temp0<FILENAME:13:13> '&string'
+                                    VariableAccess temp0<FILENAME:13:13> 'string'
+                            FnArg r<FILENAME:13:25>
+                                VariableAccess r<FILENAME:13:25> 'i32'
+                        MethodCall append<FILENAME:13:13> 'void'
+                            instance temp0<FILENAME:13:13>
+                                ReferneceAccess temp0<FILENAME:13:13> '&string'
+                                    VariableAccess temp0<FILENAME:13:13> 'string'
+                            FnArg "<FILENAME:13:27>
+                                StringConstant "<FILENAME:13:27> '[u8]'
+            ReturnStatement return<FILENAME:15:5> 'i32'
+                NumberConstant 0<FILENAME:15:12> 'i32'

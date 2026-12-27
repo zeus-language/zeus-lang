@@ -77,4 +77,9 @@ namespace ast {
     bool RawStringConstant::constant() const {
         return true;
     }
+
+    printer::PrintNode RawStringConstant::printNode(printer::PrintNode &parentNode) {
+        return parentNode.print("RawString", expressionToken().lexical(), expressionToken().source_location,
+                                expressionType());
+    }
 } // ast

@@ -23,5 +23,10 @@ namespace ast {
                 cloneNode->setExpressionType(expressionType().value());
             return std::move(cloneNode);
         }
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override {
+            return parentNode.print("Break", expressionToken().lexical(), expressionToken().source_location,
+                                    expressionType());
+        }
     };
 }

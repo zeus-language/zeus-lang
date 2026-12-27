@@ -19,5 +19,15 @@ namespace ast {
 
         [[nodiscard]] const std::vector<std::shared_ptr<ast::ASTNode> > &nodes() const { return m_nodes; }
         [[nodiscard]] const std::shared_ptr<ast::ASTNode> &accessNode() const { return m_accessNode; }
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override {
+            auto baseNode = parentNode.print("InterpolatedString", expressionToken().lexical(),
+                                             expressionToken().source_location, expressionType());
+            m_accessNode->printNode(baseNode);
+            for (const auto &node: m_nodes) {
+                node->printNode(baseNode);
+            }
+            return baseNode;
+        }
     };
 }

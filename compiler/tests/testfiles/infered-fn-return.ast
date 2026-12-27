@@ -1,0 +1,44 @@
+Module infered-fn-return.zeus::
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition test<FILENAME:2:4> 'fn():void'
+        BlockNode <FILENAME:2:11>
+    FunctionDefinition infer_ret<FILENAME:6:4> 'fn():i32'
+        BlockNode <FILENAME:6:16>
+            ReturnStatement return<FILENAME:7:5> 'i32'
+                NumberConstant 42<FILENAME:7:12> 'i32'
+    FunctionDefinition main<FILENAME:10:4> 'fn():i32'
+        BlockNode <FILENAME:10:11>
+            FnCall test<FILENAME:11:5> 'void'
+            VariableDeclaration value<FILENAME:12:9> 'i32'
+                FnCall infer_ret<FILENAME:12:17> 'i32'
+            FnCall println<FILENAME:13:5> 'void'
+                FnArg temp0<FILENAME:13:13>
+                    InterpolatedString temp0<FILENAME:13:13> 'string'
+                        VariableAccess temp0<FILENAME:13:13> 'string'
+                        VariableDeclaration temp0<FILENAME:13:13> 'string'
+                        MethodCall append<FILENAME:13:13> 'void'
+                            instance temp0<FILENAME:13:13>
+                                ReferneceAccess temp0<FILENAME:13:13> '&string'
+                                    VariableAccess temp0<FILENAME:13:13> 'string'
+                            FnArg "value = <FILENAME:13:13>
+                                StringConstant "value = <FILENAME:13:13> '[u8]'
+                        DeferStatement "value = <FILENAME:13:13>
+                            MethodCall destroy<FILENAME:13:13> 'void'
+                                instance temp0<FILENAME:13:13>
+                                    ReferneceAccess temp0<FILENAME:13:13> '&string'
+                                        VariableAccess temp0<FILENAME:13:13> 'string'
+                        MethodCall append<FILENAME:13:13> 'void'
+                            instance temp0<FILENAME:13:13>
+                                ReferneceAccess temp0<FILENAME:13:13> '&string'
+                                    VariableAccess temp0<FILENAME:13:13> 'string'
+                            FnArg value<FILENAME:13:24>
+                                VariableAccess value<FILENAME:13:24> 'i32'
+                        MethodCall append<FILENAME:13:13> 'void'
+                            instance temp0<FILENAME:13:13>
+                                ReferneceAccess temp0<FILENAME:13:13> '&string'
+                                    VariableAccess temp0<FILENAME:13:13> 'string'
+                            FnArg "<FILENAME:13:30>
+                                StringConstant "<FILENAME:13:30> '[u8]'
+            ReturnStatement return<FILENAME:14:5> 'i32'
+                NumberConstant 0<FILENAME:14:12> 'i32'

@@ -19,6 +19,35 @@ namespace ast {
         m_constant(constant), m_initialValue(std::move(initialValue)) {
     }
 
+    VariableDeclaration::~VariableDeclaration() = default;
+
+    VariableDeclaration::VariableDeclaration(VariableDeclaration &&) noexcept = default;
+
+    std::optional<ASTNode *> VariableDeclaration::getNodeByToken(const Token &token) const {
+        if (m_initialValue.has_value()) {
+            return m_initialValue.value()->getNodeByToken(token);
+        }
+        return std::nullopt;
+    }
+
+    void VariableDeclaration::makeNonGeneric(std::shared_ptr<types::Scope> &scope,
+                                             const std::shared_ptr<types::VariableType> &sourceParam,
+                                             const std::shared_ptr<types::VariableType> &genericParam) {
+        ASTNode::makeNonGeneric(scope, sourceParam, genericParam);
+        if (m_initialValue.has_value()) {
+            m_initialValue.value()->makeNonGeneric(scope, sourceParam, genericParam);
+        }
+    }
+
+    printer::PrintNode VariableDeclaration::printNode(printer::PrintNode &parentNode) {
+        auto declNode = parentNode.print("VariableDeclaration", expressionToken().lexical(),
+                                         expressionToken().source_location, expressionType());
+        if (this->m_initialValue) {
+            m_initialValue.value()->printNode(declNode);
+        }
+        return declNode;
+    }
+
     std::optional<ASTNode *> VariableDeclaration::initialValue() const {
         return m_initialValue.has_value() ? std::make_optional<ASTNode *>(m_initialValue->get()) : std::nullopt;
     }

@@ -8,31 +8,16 @@ namespace ast {
         std::shared_ptr<ASTNode> m_deferredNode;
 
     public:
-        explicit DeferStatement(Token token, std::shared_ptr<ASTNode> deferredNode) : ASTNode(std::move(token)),
-            m_deferredNode(std::move(deferredNode)) {
-        }
+        explicit DeferStatement(Token token, std::shared_ptr<ASTNode> deferredNode);
 
-        ~DeferStatement() override = default;
+        ~DeferStatement() override;
 
-        [[nodiscard]] ASTNode *deferredNode() const { return m_deferredNode.get(); }
+        [[nodiscard]] ASTNode *deferredNode() const;
 
-        std::shared_ptr<ASTNode> clone() override {
-            auto cloneNode = std::make_shared<DeferStatement>(expressionToken(), m_deferredNode->clone());
-            if (expressionType())
-                cloneNode->setExpressionType(expressionType().value());
-            return std::move(cloneNode);
-        }
+        std::shared_ptr<ASTNode> clone() override;
 
-        [[nodiscard]] std::optional<ASTNode *> getNodeByToken(const Token &token) const override {
-            if (expressionToken() == token) {
-                return const_cast<DeferStatement *>(this);
-            }
-            if (m_deferredNode) {
-                if (auto result = m_deferredNode->getNodeByToken(token)) {
-                    return result;
-                }
-            }
-            return std::nullopt;
-        }
+        [[nodiscard]] std::optional<ASTNode *> getNodeByToken(const Token &token) const override;
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override;
     };
 }

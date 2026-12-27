@@ -47,5 +47,16 @@ namespace ast {
                 cloneNode->setExpressionType(expressionType().value());
             return std::move(cloneNode);
         }
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override {
+            auto node = parentNode.print("DestructureTuple",
+                                         expressionToken().lexical() + "::" + m_variantName.lexical(),
+                                         expressionToken().source_location,
+                                         expressionType());
+            for (auto &member: m_memberNames) {
+                std::ignore = node.print("MemberName", member.lexical(), member.source_location);
+            }
+            return node;
+        }
     };
 } // ast

@@ -1,0 +1,63 @@
+Module strings.zeus::
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition main<FILENAME:6:4> 'fn():i32'
+        BlockNode <FILENAME:6:17>
+            VariableDeclaration hello<FILENAME:7:13> 'string'
+                FnCall from_c_str<FILENAME:7:48> 'string'
+                    FnArg as<FILENAME:7:76>
+                        TypeCast as<FILENAME:7:76> '*u8'
+                            RawString r"Hello, World!"<FILENAME:7:59> 'array[u8; 13]'
+            DeferStatement defer<FILENAME:8:5>
+                MethodCall destroy<FILENAME:8:17> 'void'
+                    instance hello<FILENAME:8:11>
+                        ReferneceAccess hello<FILENAME:8:11> '&string'
+                            VariableAccess hello<FILENAME:8:11> 'string'
+            FnCall println<FILENAME:9:5> 'void'
+                FnArg temp0<FILENAME:9:13>
+                    InterpolatedString temp0<FILENAME:9:13> 'string'
+                        VariableAccess temp0<FILENAME:9:13> 'string'
+                        VariableDeclaration temp0<FILENAME:9:13> 'string'
+                        MethodCall append<FILENAME:9:13> 'void'
+                            instance temp0<FILENAME:9:13>
+                                ReferneceAccess temp0<FILENAME:9:13> '&string'
+                                    VariableAccess temp0<FILENAME:9:13> 'string'
+                            FnArg "String: <FILENAME:9:13>
+                                StringConstant "String: <FILENAME:9:13> '[u8]'
+                        DeferStatement "String: <FILENAME:9:13>
+                            MethodCall destroy<FILENAME:9:13> 'void'
+                                instance temp0<FILENAME:9:13>
+                                    ReferneceAccess temp0<FILENAME:9:13> '&string'
+                                        VariableAccess temp0<FILENAME:9:13> 'string'
+                        MethodCall append<FILENAME:9:13> 'void'
+                            instance temp0<FILENAME:9:13>
+                                ReferneceAccess temp0<FILENAME:9:13> '&string'
+                                    VariableAccess temp0<FILENAME:9:13> 'string'
+                            FnArg hello<FILENAME:9:24>
+                                VariableAccess hello<FILENAME:9:24> 'string'
+                        MethodCall append<FILENAME:9:13> 'void'
+                            instance temp0<FILENAME:9:13>
+                                ReferneceAccess temp0<FILENAME:9:13> '&string'
+                                    VariableAccess temp0<FILENAME:9:13> 'string'
+                            FnArg "<FILENAME:9:30>
+                                StringConstant "<FILENAME:9:30> '[u8]'
+            FnCall printf<FILENAME:10:5> 'void'
+                FnArg as<FILENAME:10:28>
+                    TypeCast as<FILENAME:10:28> '*u8'
+                        RawString r"length: %d\n"<FILENAME:10:12> 'array[u8; 11]'
+                FnArg length<FILENAME:10:42>
+                    MethodCall length<FILENAME:10:42> 'u32'
+                        instance hello<FILENAME:10:36>
+                            ReferneceAccess hello<FILENAME:10:36> '&string'
+                                VariableAccess hello<FILENAME:10:36> 'string'
+            FnCall printf<FILENAME:11:5> 'void'
+                FnArg as<FILENAME:11:30>
+                    TypeCast as<FILENAME:11:30> '*u8'
+                        RawString r"capacity: %d\n"<FILENAME:11:12> 'array[u8; 13]'
+                FnArg capacity<FILENAME:11:44>
+                    MethodCall capacity<FILENAME:11:44> 'u32'
+                        instance hello<FILENAME:11:38>
+                            ReferneceAccess hello<FILENAME:11:38> '&string'
+                                VariableAccess hello<FILENAME:11:38> 'string'
+            ReturnStatement return<FILENAME:13:5> 'i32'
+                NumberConstant 0<FILENAME:13:12> 'i32'

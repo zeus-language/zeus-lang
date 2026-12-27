@@ -1,0 +1,46 @@
+Module array_of_cstr.zeus::
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition main<FILENAME:3:4> 'fn():i32'
+        BlockNode <FILENAME:3:11>
+            VariableDeclaration arr<FILENAME:4:13> 'array<*u8>'
+                FnCall new_array<FILENAME:4:19> 'array<*u8>'
+            MethodCall push<FILENAME:5:9> 'void'
+                instance arr<FILENAME:5:5>
+                    ReferneceAccess arr<FILENAME:5:5> '&array<*u8>'
+                        VariableAccess arr<FILENAME:5:5> 'array<*u8>'
+                FnArg as<FILENAME:5:23>
+                    TypeCast as<FILENAME:5:23> '*u8'
+                        RawString r"hallo"<FILENAME:5:14> 'array[u8; 5]'
+            MethodCall push<FILENAME:6:9> 'void'
+                instance arr<FILENAME:6:5>
+                    ReferneceAccess arr<FILENAME:6:5> '&array<*u8>'
+                        VariableAccess arr<FILENAME:6:5> 'array<*u8>'
+                FnArg as<FILENAME:6:22>
+                    TypeCast as<FILENAME:6:22> '*u8'
+                        RawString r"welt"<FILENAME:6:14> 'array[u8; 4]'
+            ForNode for<FILENAME:8:5> 'i64'
+                iterator i<FILENAME:8:9>
+                    RangeExpression 0i64<FILENAME:8:14> 'i64'
+                        NumberConstant 0i64<FILENAME:8:14> 'i64'
+                        MethodCall length<FILENAME:8:26> 'i64'
+                            instance arr<FILENAME:8:22>
+                                ReferneceAccess arr<FILENAME:8:22> '&array<*u8>'
+                                    VariableAccess arr<FILENAME:8:22> 'array<*u8>'
+                BlockNode <FILENAME:8:35>
+                    VariableDeclaration value<FILENAME:9:13> '*u8'
+                        MethodCall unsafe_get<FILENAME:9:25> '*u8'
+                            instance arr<FILENAME:9:21>
+                                ReferneceAccess arr<FILENAME:9:21> '&array<*u8>'
+                                    VariableAccess arr<FILENAME:9:21> 'array<*u8>'
+                            FnArg i<FILENAME:9:36>
+                                VariableAccess i<FILENAME:9:36> 'i64'
+                    FnCall println<FILENAME:10:9> 'void'
+                        FnArg value<FILENAME:10:17>
+                            VariableAccess value<FILENAME:10:17> '*u8'
+            MethodCall destroy<FILENAME:12:9> 'void'
+                instance arr<FILENAME:12:5>
+                    ReferneceAccess arr<FILENAME:12:5> '&array<*u8>'
+                        VariableAccess arr<FILENAME:12:5> 'array<*u8>'
+            ReturnStatement return<FILENAME:13:5> 'i32'
+                NumberConstant 0<FILENAME:13:12> 'i32'

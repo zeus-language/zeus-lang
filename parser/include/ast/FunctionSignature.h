@@ -30,5 +30,7 @@ namespace ast {
         std::shared_ptr<ast::FunctionDefinitionBase> cloneFunction() override;
 
         [[nodiscard]] bool isMethod() const override;
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override;
     };
 }

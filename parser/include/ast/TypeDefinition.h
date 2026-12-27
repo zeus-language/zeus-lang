@@ -11,7 +11,7 @@ namespace ast {
                        std::shared_ptr<ast::RawType> type) : ASTNode(token), m_type(std::move(type)) {
         }
 
-        const std::shared_ptr<ast::RawType> &getType() const {
+        [[nodiscard]] const std::shared_ptr<ast::RawType> &getType() const {
             return m_type;
         }
 
@@ -21,6 +21,11 @@ namespace ast {
                 cloned->setExpressionType(expressionType().value());
             }
             return std::move(cloned);
+        }
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override {
+            return parentNode.print("TypeDefinition", m_type->fullTypeName(), expressionToken().source_location,
+                                    expressionType());
         }
     };
 }

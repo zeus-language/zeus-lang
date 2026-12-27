@@ -19,15 +19,11 @@ namespace ast {
     public:
         StructInitialization(Token name, const std::shared_ptr<RawType> &type,
                              std::vector<StructInitField> fields,
-                             std::optional<Token> unionName) : ASTNode(std::move(name)),
-                                                               m_fields(std::move(fields)),
-                                                               m_unionName(std::move(unionName)),
-                                                               m_type(type) {
-        }
+                             std::optional<Token> unionName);
 
-        ~StructInitialization() override = default;
+        ~StructInitialization() override;
 
-        StructInitialization(StructInitialization &&) = default;
+        StructInitialization(StructInitialization &&) noexcept;
 
         StructInitialization(const StructInitialization &) = delete;
 
@@ -35,39 +31,18 @@ namespace ast {
 
         StructInitialization &operator=(const StructInitialization &) = delete;
 
-        [[nodiscard]] const std::vector<StructInitField> &fields() const { return m_fields; }
+        [[nodiscard]] const std::vector<StructInitField> &fields() const;
 
 
-        [[nodiscard]] std::string structName() const {
-            return m_type->fullTypeName();
-        }
+        [[nodiscard]] std::string structName() const;
 
-        [[nodiscard]] std::shared_ptr<RawType> &rawType() {
-            return m_type;
-        }
+        [[nodiscard]] std::shared_ptr<RawType> &rawType();
 
 
-        [[nodiscard]] std::optional<Token> &unionName() {
-            return m_unionName;
-        }
+        [[nodiscard]] std::optional<Token> &unionName();
 
-        std::shared_ptr<ASTNode> clone() override {
-            std::vector<StructInitField> fieldsClone;
-            fieldsClone.reserve(m_fields.size());
-            for (const auto &field: m_fields) {
-                fieldsClone.push_back(StructInitField{
-                    .name = field.name,
-                    .value = field.value->clone(),
-                });
-            }
-            std::optional<Token> unionName = m_unionName;
+        std::shared_ptr<ASTNode> clone() override;
 
-            auto cloneNode = std::make_shared<StructInitialization>(expressionToken(),
-                                                                    m_type->clone(),
-                                                                    std::move(fieldsClone), unionName);
-            if (expressionType())
-                cloneNode->setExpressionType(expressionType().value());
-            return std::move(cloneNode);
-        }
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override;
     };
 }

@@ -70,34 +70,19 @@ namespace ast {
 
         FunctionCallNode &operator=(const FunctionCallNode &) = delete;
 
-        std::optional<ASTNode *> getNodeByToken(const Token &token) const override {
-            for (auto &arg: m_args) {
-                if (auto result = arg->getNodeByToken(token); result.has_value()) {
-                    return result;
-                }
-            }
-            const auto ownToken = expressionToken();
-            return ownToken == token ? std::make_optional(const_cast<FunctionCallNode *>(this)) : std::nullopt;
-        }
+        [[nodiscard]] std::optional<ASTNode *> getNodeByToken(const Token &token) const override;
 
         std::shared_ptr<ASTNode> clone() override;
 
         void makeNonGeneric(std::shared_ptr<types::Scope> &scope,
                             const std::shared_ptr<types::VariableType> &sourceParam,
-                            const std::shared_ptr<types::VariableType> &genericParam) override {
-            ASTNode::makeNonGeneric(scope, sourceParam, genericParam);
-            if (genericType() && genericType() == sourceParam) {
-                m_genericType = std::make_optional<std::shared_ptr<types::VariableType> >(genericParam);
-            }
-
-            for (const auto &arg: m_args) {
-                arg->makeNonGeneric(scope, sourceParam, genericParam);
-            }
-        }
+                            const std::shared_ptr<types::VariableType> &genericParam) override;
 
         void setNamespacePrefix(const std::vector<Token> &nsPrefix) {
             m_namespacePrefix = nsPrefix;
         }
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override;
     };
 } // ast
 

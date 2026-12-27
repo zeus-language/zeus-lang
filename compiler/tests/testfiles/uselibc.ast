@@ -1,0 +1,90 @@
+Module uselibc.zeus::
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition main<FILENAME:3:4> 'fn():i32'
+        BlockNode <FILENAME:3:16>
+            VariableDeclaration data<FILENAME:4:13> '*u8'
+                FnCall malloc<FILENAME:4:37> '*u8'
+                    FnArg as<FILENAME:4:47>
+                        TypeCast as<FILENAME:4:47> 'u64'
+                            NumberConstant 13<FILENAME:4:44> 'i32'
+            IfExpression if<FILENAME:5:5>
+                BlockNode <FILENAME:5:25>
+                    ReturnStatement return<FILENAME:6:9> 'i32'
+                        NumberConstant 1<FILENAME:6:16> 'i32'
+            ArrayAssignment data<FILENAME:8:5> 'u8'
+                IndexNode 0<FILENAME:8:10>
+                    NumberConstant 0<FILENAME:8:10> 'i32'
+                TypeCast as<FILENAME:8:19> 'u8'
+                    NumberConstant 'H'<FILENAME:8:15> 'u8'
+            ArrayAssignment data<FILENAME:9:5> 'u8'
+                IndexNode 1<FILENAME:9:10>
+                    NumberConstant 1<FILENAME:9:10> 'i32'
+                TypeCast as<FILENAME:9:19> 'u8'
+                    NumberConstant 'e'<FILENAME:9:15> 'u8'
+            ArrayAssignment data<FILENAME:10:5> 'u8'
+                IndexNode 2<FILENAME:10:10>
+                    NumberConstant 2<FILENAME:10:10> 'i32'
+                TypeCast as<FILENAME:10:19> 'u8'
+                    NumberConstant 'l'<FILENAME:10:15> 'u8'
+            ArrayAssignment data<FILENAME:11:5> 'u8'
+                IndexNode 3<FILENAME:11:10>
+                    NumberConstant 3<FILENAME:11:10> 'i32'
+                TypeCast as<FILENAME:11:19> 'u8'
+                    NumberConstant 'l'<FILENAME:11:15> 'u8'
+            ArrayAssignment data<FILENAME:12:5> 'u8'
+                IndexNode 4<FILENAME:12:10>
+                    NumberConstant 4<FILENAME:12:10> 'i32'
+                TypeCast as<FILENAME:12:19> 'u8'
+                    NumberConstant 'o'<FILENAME:12:15> 'u8'
+            ArrayAssignment data<FILENAME:13:5> 'u8'
+                IndexNode 5<FILENAME:13:10>
+                    NumberConstant 5<FILENAME:13:10> 'i32'
+                TypeCast as<FILENAME:13:19> 'u8'
+                    NumberConstant ','<FILENAME:13:15> 'u8'
+            ArrayAssignment data<FILENAME:14:5> 'u8'
+                IndexNode 6<FILENAME:14:10>
+                    NumberConstant 6<FILENAME:14:10> 'i32'
+                TypeCast as<FILENAME:14:19> 'u8'
+                    NumberConstant ' '<FILENAME:14:15> 'u8'
+            ArrayAssignment data<FILENAME:15:5> 'u8'
+                IndexNode 7<FILENAME:15:10>
+                    NumberConstant 7<FILENAME:15:10> 'i32'
+                TypeCast as<FILENAME:15:19> 'u8'
+                    NumberConstant 'Z'<FILENAME:15:15> 'u8'
+            ArrayAssignment data<FILENAME:16:5> 'u8'
+                IndexNode 8<FILENAME:16:10>
+                    NumberConstant 8<FILENAME:16:10> 'i32'
+                TypeCast as<FILENAME:16:19> 'u8'
+                    NumberConstant 'e'<FILENAME:16:15> 'u8'
+            ArrayAssignment data<FILENAME:17:5> 'u8'
+                IndexNode 9<FILENAME:17:10>
+                    NumberConstant 9<FILENAME:17:10> 'i32'
+                TypeCast as<FILENAME:17:19> 'u8'
+                    NumberConstant 'u'<FILENAME:17:15> 'u8'
+            ArrayAssignment data<FILENAME:18:5> 'u8'
+                IndexNode 10<FILENAME:18:10>
+                    NumberConstant 10<FILENAME:18:10> 'i32'
+                TypeCast as<FILENAME:18:20> 'u8'
+                    NumberConstant 's'<FILENAME:18:16> 'u8'
+            ArrayAssignment data<FILENAME:19:5> 'u8'
+                IndexNode 11<FILENAME:19:10>
+                    NumberConstant 11<FILENAME:19:10> 'i32'
+                TypeCast as<FILENAME:19:20> 'u8'
+                    NumberConstant '!'<FILENAME:19:16> 'u8'
+            ArrayAssignment data<FILENAME:20:5> 'u8'
+                IndexNode 12<FILENAME:20:10>
+                    NumberConstant 12<FILENAME:20:10> 'i32'
+                TypeCast as<FILENAME:20:18> 'u8'
+                    NumberConstant 0<FILENAME:20:16> 'i32'
+            FnCall println<FILENAME:21:5> 'void'
+                FnArg "Hello, Zeus with libc!"<FILENAME:21:13>
+                    StringConstant "Hello, Zeus with libc!"<FILENAME:21:13> '[u8]'
+            FnCall println<FILENAME:22:5> 'void'
+                FnArg data<FILENAME:22:13>
+                    VariableAccess data<FILENAME:22:13> '*u8'
+            FnCall free<FILENAME:23:17> 'void'
+                FnArg data<FILENAME:23:22>
+                    VariableAccess data<FILENAME:23:22> '*u8'
+            ReturnStatement return<FILENAME:24:5> 'i32'
+                NumberConstant 0<FILENAME:24:12> 'i32'

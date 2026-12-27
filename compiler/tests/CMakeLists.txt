@@ -1,4 +1,4 @@
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 include(GoogleTest)
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_SOURCE_DIR}/cmake")
@@ -73,7 +73,13 @@ macro(package_add_test_with_libraries TESTNAME FILES LIBRARIES TEST_WORKING_DIRE
 endmacro()
 
 
-package_add_test(zeus_test compiler_test.cpp plattform_tests.cpp lexer_test.cpp)
+package_add_test(zeus_test compiler_test.cpp plattform_tests.cpp lexer_test.cpp ast_test.cpp)
+if (MSVC)
+    set_source_files_properties(
+            "${CMAKE_CURRENT_SOURCE_DIR}/../src/compiler/backends/llvm_backend.cpp"
+            PROPERTIES COMPILE_OPTIONS "/std:c++20"
+    )
+endif ()
 message(STATUS $<TARGET_FILE_DIR:zeus_test>)
 message(STATUS ${CMAKE_SOURCE_DIR})
 add_custom_command(TARGET zeus_test POST_BUILD

@@ -1,0 +1,65 @@
+Module struct-inner-slice.zeus::
+    StructDeclaration Wrapper<FILENAME:1:8> 'Wrapper'
+        FieldDeclaration slice<FILENAME:2:5>
+        FunctionDefinition count_non_ws<FILENAME:4:12> 'fn(&Wrapper):i32'
+            FnArg self<FILENAME:4:25> '&Wrapper'
+            BlockNode <FILENAME:4:47>
+                VariableDeclaration cnt<FILENAME:5:17> 'i32'
+                    NumberConstant 0<FILENAME:5:23> 'i32'
+                ForNode for<FILENAME:6:9> 'i32'
+                    iterator i<FILENAME:6:13>
+                        RangeExpression 0<FILENAME:6:18> 'i32'
+                            NumberConstant 0<FILENAME:6:18> 'i32'
+                            FieldAccess length<FILENAME:6:34> 'i32'
+                                FieldAccess slice<FILENAME:6:28> '[u8]'
+                                    VariableAccess self<FILENAME:6:23> '&Wrapper'
+                    BlockNode <FILENAME:6:41>
+                        IfExpression if<FILENAME:7:13>
+                            BlockNode <FILENAME:7:37>
+                                BinaryExpression ++<FILENAME:8:20> 'i32'
+                                    VariableAccess cnt<FILENAME:8:17> 'i32'
+                ReturnStatement return<FILENAME:11:9> 'i32'
+                    VariableAccess cnt<FILENAME:11:16> 'i32'
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition main<FILENAME:17:4> 'fn():i32'
+        BlockNode <FILENAME:17:17>
+            VariableDeclaration wrapper<FILENAME:18:9> 'Wrapper'
+                StructInitialization Wrapper<FILENAME:18:19> 'Wrapper'
+                    FieldInitialization slice<FILENAME:18:28>
+                        StringConstant "Hello World"<FILENAME:18:35> '[u8]'
+            VariableDeclaration cnt<FILENAME:20:9> 'i32'
+                MethodCall count_non_ws<FILENAME:20:23> 'i32'
+                    instance wrapper<FILENAME:20:15>
+                        ReferneceAccess wrapper<FILENAME:20:15> '&Wrapper'
+                            VariableAccess wrapper<FILENAME:20:15> 'Wrapper'
+            FnCall println<FILENAME:21:5> 'void'
+                FnArg temp0<FILENAME:21:13>
+                    InterpolatedString temp0<FILENAME:21:13> 'string'
+                        VariableAccess temp0<FILENAME:21:13> 'string'
+                        VariableDeclaration temp0<FILENAME:21:13> 'string'
+                        MethodCall append<FILENAME:21:13> 'void'
+                            instance temp0<FILENAME:21:13>
+                                ReferneceAccess temp0<FILENAME:21:13> '&string'
+                                    VariableAccess temp0<FILENAME:21:13> 'string'
+                            FnArg "non ws chars count: <FILENAME:21:13>
+                                StringConstant "non ws chars count: <FILENAME:21:13> '[u8]'
+                        DeferStatement "non ws chars count: <FILENAME:21:13>
+                            MethodCall destroy<FILENAME:21:13> 'void'
+                                instance temp0<FILENAME:21:13>
+                                    ReferneceAccess temp0<FILENAME:21:13> '&string'
+                                        VariableAccess temp0<FILENAME:21:13> 'string'
+                        MethodCall append<FILENAME:21:13> 'void'
+                            instance temp0<FILENAME:21:13>
+                                ReferneceAccess temp0<FILENAME:21:13> '&string'
+                                    VariableAccess temp0<FILENAME:21:13> 'string'
+                            FnArg cnt<FILENAME:21:36>
+                                VariableAccess cnt<FILENAME:21:36> 'i32'
+                        MethodCall append<FILENAME:21:13> 'void'
+                            instance temp0<FILENAME:21:13>
+                                ReferneceAccess temp0<FILENAME:21:13> '&string'
+                                    VariableAccess temp0<FILENAME:21:13> 'string'
+                            FnArg "<FILENAME:21:40>
+                                StringConstant "<FILENAME:21:40> '[u8]'
+            ReturnStatement return<FILENAME:22:5> 'i32'
+                NumberConstant 0<FILENAME:22:12> 'i32'

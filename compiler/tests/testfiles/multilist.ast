@@ -1,0 +1,126 @@
+Module multilist.zeus::
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition test1<FILENAME:2:4> 'fn():void'
+        BlockNode <FILENAME:2:19>
+            VariableDeclaration arr<FILENAME:3:13> 'array<i32>'
+                FnCall new_array<FILENAME:3:19> 'array<i32>'
+            DeferStatement defer<FILENAME:4:5>
+                MethodCall destroy<FILENAME:4:15> 'void'
+                    instance arr<FILENAME:4:11>
+                        ReferneceAccess arr<FILENAME:4:11> '&array<i32>'
+                            VariableAccess arr<FILENAME:4:11> 'array<i32>'
+            MethodCall push<FILENAME:5:9> 'void'
+                instance arr<FILENAME:5:5>
+                    ReferneceAccess arr<FILENAME:5:5> '&array<i32>'
+                        VariableAccess arr<FILENAME:5:5> 'array<i32>'
+                FnArg 12<FILENAME:5:14>
+                    NumberConstant 12<FILENAME:5:14> 'i32'
+            MethodCall push<FILENAME:6:9> 'void'
+                instance arr<FILENAME:6:5>
+                    ReferneceAccess arr<FILENAME:6:5> '&array<i32>'
+                        VariableAccess arr<FILENAME:6:5> 'array<i32>'
+                FnArg 11<FILENAME:6:14>
+                    NumberConstant 11<FILENAME:6:14> 'i32'
+            FnCall print_arr<FILENAME:8:5> 'void'
+                FnArg arr<FILENAME:8:16>
+                    ReferneceAccess arr<FILENAME:8:16> '&array<i32>'
+                        VariableAccess arr<FILENAME:8:16> 'array<i32>'
+    FunctionDefinition test2<FILENAME:11:4> 'fn():void'
+        BlockNode <FILENAME:11:19>
+            VariableDeclaration arr<FILENAME:12:13> 'array<i32>'
+                FnCall new_array<FILENAME:12:19> 'array<i32>'
+            DeferStatement defer<FILENAME:13:5>
+                MethodCall destroy<FILENAME:13:15> 'void'
+                    instance arr<FILENAME:13:11>
+                        ReferneceAccess arr<FILENAME:13:11> '&array<i32>'
+                            VariableAccess arr<FILENAME:13:11> 'array<i32>'
+            ForNode for<FILENAME:14:5> 'i32'
+                iterator i<FILENAME:14:9>
+                    RangeExpression 1<FILENAME:14:14> 'i32'
+                        NumberConstant 1<FILENAME:14:14> 'i32'
+                        NumberConstant 20<FILENAME:14:17> 'i32'
+                BlockNode <FILENAME:14:20>
+                    MethodCall push<FILENAME:15:13> 'void'
+                        instance arr<FILENAME:15:9>
+                            ReferneceAccess arr<FILENAME:15:9> '&array<i32>'
+                                VariableAccess arr<FILENAME:15:9> 'array<i32>'
+                        FnArg *<FILENAME:15:19>
+                            BinaryExpression *<FILENAME:15:19> 'i32'
+                                VariableAccess i<FILENAME:15:18> 'i32'
+                                NumberConstant 2<FILENAME:15:20> 'i32'
+            FnCall print_arr<FILENAME:18:5> 'void'
+                FnArg arr<FILENAME:18:16>
+                    ReferneceAccess arr<FILENAME:18:16> '&array<i32>'
+                        VariableAccess arr<FILENAME:18:16> 'array<i32>'
+    FunctionDefinition print_arr<FILENAME:21:4> 'fn(&array<i32>):void'
+        FnArg arr<FILENAME:21:14> '&array<i32>'
+        BlockNode <FILENAME:21:40>
+            ForNode for<FILENAME:22:5> 'i64'
+                iterator i<FILENAME:22:9>
+                    RangeExpression 0i64<FILENAME:22:14> 'i64'
+                        NumberConstant 0i64<FILENAME:22:14> 'i64'
+                        MethodCall length<FILENAME:22:26> 'i64'
+                            instance arr<FILENAME:22:22>
+                                ReferneceAccess arr<FILENAME:22:22> '&array<i32>'
+                                    VariableAccess arr<FILENAME:22:22> '&array<i32>'
+                BlockNode <FILENAME:22:35>
+                    VariableDeclaration value<FILENAME:23:13> 'i32'
+                        MethodCall unwrap<FILENAME:23:32> 'i32'
+                            instance get<FILENAME:23:25>
+                                ReferneceAccess get<FILENAME:23:25> '&Option<i32>'
+                                    MethodCall get<FILENAME:23:25> 'Option<i32>'
+                                        instance arr<FILENAME:23:21>
+                                            ReferneceAccess arr<FILENAME:23:21> '&array<i32>'
+                                                VariableAccess arr<FILENAME:23:21> '&array<i32>'
+                                        FnArg i<FILENAME:23:29>
+                                            VariableAccess i<FILENAME:23:29> 'i64'
+                    FnCall println<FILENAME:24:9> 'void'
+                        FnArg temp0<FILENAME:24:17>
+                            InterpolatedString temp0<FILENAME:24:17> 'string'
+                                VariableAccess temp0<FILENAME:24:17> 'string'
+                                VariableDeclaration temp0<FILENAME:24:17> 'string'
+                                MethodCall append<FILENAME:24:17> 'void'
+                                    instance temp0<FILENAME:24:17>
+                                        ReferneceAccess temp0<FILENAME:24:17> '&string'
+                                            VariableAccess temp0<FILENAME:24:17> 'string'
+                                    FnArg "<FILENAME:24:17>
+                                        StringConstant "<FILENAME:24:17> '[u8]'
+                                DeferStatement "<FILENAME:24:17>
+                                    MethodCall destroy<FILENAME:24:17> 'void'
+                                        instance temp0<FILENAME:24:17>
+                                            ReferneceAccess temp0<FILENAME:24:17> '&string'
+                                                VariableAccess temp0<FILENAME:24:17> 'string'
+                                MethodCall append<FILENAME:24:17> 'void'
+                                    instance temp0<FILENAME:24:17>
+                                        ReferneceAccess temp0<FILENAME:24:17> '&string'
+                                            VariableAccess temp0<FILENAME:24:17> 'string'
+                                    FnArg i<FILENAME:24:20>
+                                        VariableAccess i<FILENAME:24:20> 'i64'
+                                MethodCall append<FILENAME:24:17> 'void'
+                                    instance temp0<FILENAME:24:17>
+                                        ReferneceAccess temp0<FILENAME:24:17> '&string'
+                                            VariableAccess temp0<FILENAME:24:17> 'string'
+                                    FnArg  = <FILENAME:24:22>
+                                        StringConstant  = <FILENAME:24:22> '[u8]'
+                                MethodCall append<FILENAME:24:17> 'void'
+                                    instance temp0<FILENAME:24:17>
+                                        ReferneceAccess temp0<FILENAME:24:17> '&string'
+                                            VariableAccess temp0<FILENAME:24:17> 'string'
+                                    FnArg value<FILENAME:24:27>
+                                        VariableAccess value<FILENAME:24:27> 'i32'
+                                MethodCall append<FILENAME:24:17> 'void'
+                                    instance temp0<FILENAME:24:17>
+                                        ReferneceAccess temp0<FILENAME:24:17> '&string'
+                                            VariableAccess temp0<FILENAME:24:17> 'string'
+                                    FnArg "<FILENAME:24:33>
+                                        StringConstant "<FILENAME:24:33> '[u8]'
+    FunctionDefinition main<FILENAME:28:4> 'fn():i32'
+        BlockNode <FILENAME:28:17>
+            FnCall test1<FILENAME:29:5> 'void'
+            FnCall println<FILENAME:30:5> 'void'
+                FnArg "----------------------"<FILENAME:30:13>
+                    StringConstant "----------------------"<FILENAME:30:13> '[u8]'
+            FnCall test2<FILENAME:31:5> 'void'
+            ReturnStatement return<FILENAME:32:5> 'i32'
+                NumberConstant 0<FILENAME:32:12> 'i32'

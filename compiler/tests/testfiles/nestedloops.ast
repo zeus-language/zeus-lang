@@ -1,0 +1,61 @@
+Module nestedloops.zeus::
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition main<FILENAME:3:4> 'fn():i32'
+        BlockNode <FILENAME:3:17>
+            VariableDeclaration string1<FILENAME:4:13> '*u8'
+                TypeCast as<FILENAME:4:38> '*u8'
+                    RawString r"Hello"<FILENAME:4:29> 'array[u8; 5]'
+            VariableDeclaration string2<FILENAME:5:13> '*u8'
+                TypeCast as<FILENAME:5:38> '*u8'
+                    RawString r"Hallo"<FILENAME:5:29> 'array[u8; 5]'
+            ForNode for<FILENAME:6:5> 'u64'
+                iterator i<FILENAME:6:9>
+                    RangeExpression as<FILENAME:6:16> 'u64'
+                        TypeCast as<FILENAME:6:16> 'u64'
+                            NumberConstant 0<FILENAME:6:14> 'i32'
+                        FnCall strlen<FILENAME:6:38> 'u64'
+                            FnArg string1<FILENAME:6:45>
+                                VariableAccess string1<FILENAME:6:45> '*u8'
+                BlockNode <FILENAME:6:54>
+                    FnCall printf<FILENAME:7:9> 'void'
+                        FnArg as<FILENAME:7:27>
+                            TypeCast as<FILENAME:7:27> '*u8'
+                                RawString r"i: %d\n"<FILENAME:7:16> 'array[u8; 6]'
+                        FnArg i<FILENAME:7:35>
+                            VariableAccess i<FILENAME:7:35> 'u64'
+                    ForNode for<FILENAME:8:9> 'u64'
+                        iterator j<FILENAME:8:13>
+                            RangeExpression as<FILENAME:8:20> 'u64'
+                                TypeCast as<FILENAME:8:20> 'u64'
+                                    NumberConstant 0<FILENAME:8:18> 'i32'
+                                FnCall strlen<FILENAME:8:42> 'u64'
+                                    FnArg string2<FILENAME:8:49>
+                                        VariableAccess string2<FILENAME:8:49> '*u8'
+                        BlockNode <FILENAME:8:58>
+                            IfExpression if<FILENAME:9:13>
+                                BlockNode <FILENAME:9:41>
+                                    FnCall printf<FILENAME:10:17> 'void'
+                                        FnArg as<FILENAME:10:45>
+                                            TypeCast as<FILENAME:10:45> '*u8'
+                                                RawString r"Match found: %c\n"<FILENAME:10:24> 'array[u8; 16]'
+                                        FnArg string1<FILENAME:10:53>
+                                            ArrayAccess string1<FILENAME:10:53> 'u8'
+                                                IndexNode i<FILENAME:10:61>
+                                                    VariableAccess i<FILENAME:10:61> 'u64'
+                            ElseExpression if<FILENAME:9:13>
+                                BlockNode <FILENAME:11:20>
+                                    FnCall printf<FILENAME:12:17> 'void'
+                                        FnArg as<FILENAME:12:48>
+                                            TypeCast as<FILENAME:12:48> '*u8'
+                                                RawString r"No match: %c vs %c\n"<FILENAME:12:24> 'array[u8; 19]'
+                                        FnArg string1<FILENAME:12:56>
+                                            ArrayAccess string1<FILENAME:12:56> 'u8'
+                                                IndexNode i<FILENAME:12:64>
+                                                    VariableAccess i<FILENAME:12:64> 'u64'
+                                        FnArg string2<FILENAME:12:68>
+                                            ArrayAccess string2<FILENAME:12:68> 'u8'
+                                                IndexNode j<FILENAME:12:76>
+                                                    VariableAccess j<FILENAME:12:76> 'u64'
+            ReturnStatement return<FILENAME:16:5> 'i32'
+                NumberConstant 0<FILENAME:16:12> 'i32'

@@ -1,0 +1,115 @@
+Module nestedstructs.zeus::
+    StructDeclaration Vec2<FILENAME:1:8> 'Vec2'
+        FieldDeclaration x<FILENAME:2:9>
+        FieldDeclaration y<FILENAME:3:9>
+    StructDeclaration Vec3<FILENAME:6:8> 'Vec3'
+        FieldDeclaration v2<FILENAME:7:9>
+        FieldDeclaration z<FILENAME:8:9>
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition main<FILENAME:11:4> 'fn():i32'
+        BlockNode <FILENAME:11:16>
+            VariableDeclaration vec2<FILENAME:12:9> 'Vec2'
+                StructInitialization Vec2<FILENAME:12:22> 'Vec2'
+                    FieldInitialization x<FILENAME:12:29>
+                        NumberConstant 1.0f<FILENAME:12:32> 'float'
+                    FieldInitialization y<FILENAME:12:38>
+                        NumberConstant 2.0f<FILENAME:12:41> 'float'
+            VariableDeclaration vec3<FILENAME:13:13> 'Vec3'
+                StructInitialization Vec3<FILENAME:13:26> 'Vec3'
+                    FieldInitialization v2<FILENAME:13:33>
+                        VariableAccess vec2<FILENAME:13:37> 'Vec2'
+                    FieldInitialization z<FILENAME:13:43>
+                        NumberConstant 3.0f<FILENAME:13:46> 'float'
+            FieldAssignment z<FILENAME:15:10> 'float'
+                FieldAccess z<FILENAME:15:10> 'float'
+                    VariableAccess vec3<FILENAME:15:5> 'Vec3'
+                NumberConstant 3.0f<FILENAME:15:14> 'float'
+            FnCall println<FILENAME:18:5> 'void'
+                FnArg "Vec2:"<FILENAME:18:13>
+                    StringConstant "Vec2:"<FILENAME:18:13> '[u8]'
+            FnCall println<FILENAME:19:5> 'void'
+                FnArg x<FILENAME:19:18>
+                    FieldAccess x<FILENAME:19:18> 'float'
+                        VariableAccess vec2<FILENAME:19:13> 'Vec2'
+            FnCall println<FILENAME:20:5> 'void'
+                FnArg y<FILENAME:20:18>
+                    FieldAccess y<FILENAME:20:18> 'float'
+                        VariableAccess vec2<FILENAME:20:13> 'Vec2'
+            FnCall println<FILENAME:21:5> 'void'
+                FnArg "Vec3:"<FILENAME:21:13>
+                    StringConstant "Vec3:"<FILENAME:21:13> '[u8]'
+            FnCall println<FILENAME:22:5> 'void'
+                FnArg x<FILENAME:22:21>
+                    FieldAccess x<FILENAME:22:21> 'float'
+                        FieldAccess v2<FILENAME:22:18> 'Vec2'
+                            VariableAccess vec3<FILENAME:22:13> 'Vec3'
+            FnCall println<FILENAME:23:5> 'void'
+                FnArg y<FILENAME:23:21>
+                    FieldAccess y<FILENAME:23:21> 'float'
+                        FieldAccess v2<FILENAME:23:18> 'Vec2'
+                            VariableAccess vec3<FILENAME:23:13> 'Vec3'
+            FnCall println<FILENAME:24:5> 'void'
+                FnArg z<FILENAME:24:18>
+                    FieldAccess z<FILENAME:24:18> 'float'
+                        VariableAccess vec3<FILENAME:24:13> 'Vec3'
+            FieldAssignment x<FILENAME:26:13> 'float'
+                FieldAccess x<FILENAME:26:13> 'float'
+                    FieldAccess v2<FILENAME:26:10> 'Vec2'
+                        VariableAccess vec3<FILENAME:26:5> 'Vec3'
+                NumberConstant 4.0f<FILENAME:26:17> 'float'
+            FieldAssignment y<FILENAME:27:13> 'float'
+                FieldAccess y<FILENAME:27:13> 'float'
+                    FieldAccess v2<FILENAME:27:10> 'Vec2'
+                        VariableAccess vec3<FILENAME:27:5> 'Vec3'
+                NumberConstant 5.0f<FILENAME:27:17> 'float'
+            FieldAssignment z<FILENAME:28:10> 'float'
+                FieldAccess z<FILENAME:28:10> 'float'
+                    VariableAccess vec3<FILENAME:28:5> 'Vec3'
+                NumberConstant 6.0f<FILENAME:28:14> 'float'
+            FnCall println<FILENAME:30:5> 'void'
+                FnArg "(modified) Vec3:"<FILENAME:30:13>
+                    StringConstant "(modified) Vec3:"<FILENAME:30:13> '[u8]'
+            FnCall println<FILENAME:31:5> 'void'
+                FnArg x<FILENAME:31:21>
+                    FieldAccess x<FILENAME:31:21> 'float'
+                        FieldAccess v2<FILENAME:31:18> 'Vec2'
+                            VariableAccess vec3<FILENAME:31:13> 'Vec3'
+            FnCall println<FILENAME:32:5> 'void'
+                FnArg y<FILENAME:32:21>
+                    FieldAccess y<FILENAME:32:21> 'float'
+                        FieldAccess v2<FILENAME:32:18> 'Vec2'
+                            VariableAccess vec3<FILENAME:32:13> 'Vec3'
+            FnCall println<FILENAME:33:5> 'void'
+                FnArg z<FILENAME:33:18>
+                    FieldAccess z<FILENAME:33:18> 'float'
+                        VariableAccess vec3<FILENAME:33:13> 'Vec3'
+            VariableDeclaration vec4<FILENAME:34:9> 'Vec2'
+                StructInitialization Vec2<FILENAME:34:22> 'Vec2'
+                    FieldInitialization x<FILENAME:34:29>
+                        NumberConstant 11.0f<FILENAME:34:32> 'float'
+                    FieldInitialization y<FILENAME:34:39>
+                        NumberConstant 12.0f<FILENAME:34:42> 'float'
+            FieldAssignment v2<FILENAME:35:10> 'Vec2'
+                FieldAccess v2<FILENAME:35:10> 'Vec2'
+                    VariableAccess vec3<FILENAME:35:5> 'Vec3'
+                VariableAccess vec4<FILENAME:35:16> 'Vec2'
+            FnCall println<FILENAME:37:5> 'void'
+                FnArg "(copy) Vec3:"<FILENAME:37:13>
+                    StringConstant "(copy) Vec3:"<FILENAME:37:13> '[u8]'
+            FnCall println<FILENAME:38:5> 'void'
+                FnArg x<FILENAME:38:21>
+                    FieldAccess x<FILENAME:38:21> 'float'
+                        FieldAccess v2<FILENAME:38:18> 'Vec2'
+                            VariableAccess vec3<FILENAME:38:13> 'Vec3'
+            FnCall println<FILENAME:39:5> 'void'
+                FnArg y<FILENAME:39:21>
+                    FieldAccess y<FILENAME:39:21> 'float'
+                        FieldAccess v2<FILENAME:39:18> 'Vec2'
+                            VariableAccess vec3<FILENAME:39:13> 'Vec3'
+            FnCall println<FILENAME:40:5> 'void'
+                FnArg z<FILENAME:40:18>
+                    FieldAccess z<FILENAME:40:18> 'float'
+                        VariableAccess vec3<FILENAME:40:13> 'Vec3'
+            ReturnStatement return<FILENAME:42:5> 'i32'
+                NumberConstant 0<FILENAME:42:12> 'i32'

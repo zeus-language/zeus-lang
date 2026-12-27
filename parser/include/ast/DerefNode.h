@@ -18,5 +18,7 @@ namespace ast {
         [[nodiscard]] ASTNode *accessNode() const;
 
         std::shared_ptr<ASTNode> clone() override;
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override;
     };
 }

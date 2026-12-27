@@ -7,13 +7,11 @@ namespace ast {
         Token m_variantName;
 
     public:
-        explicit EnumAccess(Token enumName, Token variantName) : ASTNode(std::move(enumName)),
-                                                                 m_variantName(std::move(variantName)) {
-        }
+        explicit EnumAccess(Token enumName, Token variantName);
 
-        ~EnumAccess() override = default;
+        ~EnumAccess() override;
 
-        EnumAccess(EnumAccess &&) = default;
+        EnumAccess(EnumAccess &&);
 
         EnumAccess(const EnumAccess &) = delete;
 
@@ -21,15 +19,10 @@ namespace ast {
 
         EnumAccess &operator=(const EnumAccess &) = delete;
 
-        [[nodiscard]] Token variantName() const {
-            return m_variantName;
-        }
+        [[nodiscard]] Token variantName() const;
 
-        std::shared_ptr<ASTNode> clone() override {
-            auto cloneNode = std::make_shared<EnumAccess>(expressionToken(), m_variantName);
-            if (expressionType())
-                cloneNode->setExpressionType(expressionType().value());
-            return std::move(cloneNode);
-        }
+        std::shared_ptr<ASTNode> clone() override;
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override;
     };
 }

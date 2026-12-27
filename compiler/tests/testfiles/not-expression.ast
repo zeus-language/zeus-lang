@@ -1,0 +1,19 @@
+Module not-expression.zeus::
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition main<FILENAME:1:4> 'fn():i32'
+        BlockNode <FILENAME:1:17>
+            VariableDeclaration test<FILENAME:2:9> 'bool'
+                NumberConstant false<FILENAME:2:16> 'bool'
+            IfExpression if<FILENAME:4:5>
+                BlockNode <FILENAME:4:17>
+                    FnCall println<FILENAME:5:9> 'void'
+                        FnArg "not test"<FILENAME:5:17>
+                            StringConstant "not test"<FILENAME:5:17> '[u8]'
+            IfExpression if<FILENAME:8:5>
+                BlockNode <FILENAME:8:14>
+                    FnCall println<FILENAME:9:9> 'void'
+                        FnArg "! test"<FILENAME:9:17>
+                            StringConstant "! test"<FILENAME:9:17> '[u8]'
+            ReturnStatement return<FILENAME:11:5> 'i32'
+                NumberConstant 0<FILENAME:11:12> 'i32'

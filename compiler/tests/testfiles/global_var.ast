@@ -1,0 +1,75 @@
+Module global_var.zeus::
+    VariableDeclaration GLOBAL_VAR<FILENAME:4:9> 'i32'
+        NumberConstant 42<FILENAME:4:27> 'i32'
+    VariableDeclaration GLOBAL_FLOAT<FILENAME:5:9> 'float'
+        NumberConstant 0.123f<FILENAME:5:31> 'float'
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition print_global_var<FILENAME:8:4> 'fn():void'
+        BlockNode <FILENAME:8:28>
+            FnCall println<FILENAME:9:5> 'void'
+                FnArg temp0<FILENAME:9:13>
+                    InterpolatedString temp0<FILENAME:9:13> 'string'
+                        VariableAccess temp0<FILENAME:9:13> 'string'
+                        VariableDeclaration temp0<FILENAME:9:13> 'string'
+                        MethodCall append<FILENAME:9:13> 'void'
+                            instance temp0<FILENAME:9:13>
+                                ReferneceAccess temp0<FILENAME:9:13> '&string'
+                                    VariableAccess temp0<FILENAME:9:13> 'string'
+                            FnArg "Global int: <FILENAME:9:13>
+                                StringConstant "Global int: <FILENAME:9:13> '[u8]'
+                        DeferStatement "Global int: <FILENAME:9:13>
+                            MethodCall destroy<FILENAME:9:13> 'void'
+                                instance temp0<FILENAME:9:13>
+                                    ReferneceAccess temp0<FILENAME:9:13> '&string'
+                                        VariableAccess temp0<FILENAME:9:13> 'string'
+                        MethodCall append<FILENAME:9:13> 'void'
+                            instance temp0<FILENAME:9:13>
+                                ReferneceAccess temp0<FILENAME:9:13> '&string'
+                                    VariableAccess temp0<FILENAME:9:13> 'string'
+                            FnArg GLOBAL_VAR<FILENAME:9:28>
+                                VariableAccess GLOBAL_VAR<FILENAME:9:28> 'i32'
+                        MethodCall append<FILENAME:9:13> 'void'
+                            instance temp0<FILENAME:9:13>
+                                ReferneceAccess temp0<FILENAME:9:13> '&string'
+                                    VariableAccess temp0<FILENAME:9:13> 'string'
+                            FnArg "<FILENAME:9:39>
+                                StringConstant "<FILENAME:9:39> '[u8]'
+            FnCall println<FILENAME:10:5> 'void'
+                FnArg temp1<FILENAME:10:13>
+                    InterpolatedString temp1<FILENAME:10:13> 'string'
+                        VariableAccess temp1<FILENAME:10:13> 'string'
+                        VariableDeclaration temp1<FILENAME:10:13> 'string'
+                        MethodCall append<FILENAME:10:13> 'void'
+                            instance temp1<FILENAME:10:13>
+                                ReferneceAccess temp1<FILENAME:10:13> '&string'
+                                    VariableAccess temp1<FILENAME:10:13> 'string'
+                            FnArg "Global float: <FILENAME:10:13>
+                                StringConstant "Global float: <FILENAME:10:13> '[u8]'
+                        DeferStatement "Global float: <FILENAME:10:13>
+                            MethodCall destroy<FILENAME:10:13> 'void'
+                                instance temp1<FILENAME:10:13>
+                                    ReferneceAccess temp1<FILENAME:10:13> '&string'
+                                        VariableAccess temp1<FILENAME:10:13> 'string'
+                        MethodCall append<FILENAME:10:13> 'void'
+                            instance temp1<FILENAME:10:13>
+                                ReferneceAccess temp1<FILENAME:10:13> '&string'
+                                    VariableAccess temp1<FILENAME:10:13> 'string'
+                            FnArg GLOBAL_FLOAT<FILENAME:10:30>
+                                VariableAccess GLOBAL_FLOAT<FILENAME:10:30> 'float'
+                        MethodCall append<FILENAME:10:13> 'void'
+                            instance temp1<FILENAME:10:13>
+                                ReferneceAccess temp1<FILENAME:10:13> '&string'
+                                    VariableAccess temp1<FILENAME:10:13> 'string'
+                            FnArg "<FILENAME:10:43>
+                                StringConstant "<FILENAME:10:43> '[u8]'
+    FunctionDefinition main<FILENAME:13:4> 'fn():i32'
+        BlockNode <FILENAME:13:17>
+            FnCall print_global_var<FILENAME:14:5> 'void'
+            VariableAssignment GLOBAL_VAR<FILENAME:15:5>
+                NumberConstant 100<FILENAME:15:18> 'i32'
+            VariableAssignment GLOBAL_FLOAT<FILENAME:16:5>
+                NumberConstant 13.14f<FILENAME:16:20> 'float'
+            FnCall print_global_var<FILENAME:17:5> 'void'
+            ReturnStatement return<FILENAME:18:5> 'i32'
+                NumberConstant 0<FILENAME:18:12> 'i32'

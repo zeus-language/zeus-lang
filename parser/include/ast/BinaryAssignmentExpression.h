@@ -22,48 +22,14 @@ namespace ast {
 
     public:
         explicit BinaryAssignmentExpression(Token name, BinaryAssignmentOperator op, std::shared_ptr<ASTNode> lhs,
-                                            std::shared_ptr<ASTNode> rhs) : OperatorNode(std::move(name),
-                                                                                NodeType::BINARY_ASSIGN_EXPRESSION,
-                                                                                std::move(lhs), std::move(rhs)),
-                                                                            m_operator(op) {
-        }
+                                            std::shared_ptr<ASTNode> rhs);
 
-        ~BinaryAssignmentExpression() override = default;
+        ~BinaryAssignmentExpression() override;
 
-        [[nodiscard]] BinaryAssignmentOperator binoperator() const { return m_operator; }
+        [[nodiscard]] BinaryAssignmentOperator binoperator() const;
 
 
-        [[nodiscard]] std::string operatorFunctionName() const override {
-            switch (m_operator) {
-                case BinaryAssignmentOperator::ADD:
-                    return "__add_assign__";
-                case BinaryAssignmentOperator::SUB:
-                    return "__sub_assign__";
-                case BinaryAssignmentOperator::MUL:
-                    return "__mul_assign__";
-                case BinaryAssignmentOperator::DIV:
-                    return "__div_assign__";
-                case BinaryAssignmentOperator::MOD:
-                    return "__mod_assign__";
-                case BinaryAssignmentOperator::POW:
-                    return "__pow_assign__";
-                case BinaryAssignmentOperator::AND:
-                    return "__and_assign__";
-                case BinaryAssignmentOperator::OR:
-                    return "__or_assign__";
-                case BinaryAssignmentOperator::LEFT_SHIFT:
-                    return "__lshift_assign__";
-                case BinaryAssignmentOperator::RIGHT_SHIFT:
-                    return "__rshift_assign__";
-                case BinaryAssignmentOperator::NOT:
-                    break;
-                case BinaryAssignmentOperator::UNARY_MINUS:
-                    break;
-                case BinaryAssignmentOperator::XOR:
-                    break;
-            }
-            return "";
-        }
+        [[nodiscard]] std::string operatorFunctionName() const override;
 
         BinaryAssignmentExpression(BinaryAssignmentExpression &&) = delete;
 
@@ -73,40 +39,18 @@ namespace ast {
 
         BinaryAssignmentExpression &operator=(const BinaryAssignmentExpression &) = delete;
 
-        [[nodiscard]] bool constant() const override {
-            return m_lhs->constant() && m_rhs->constant();
-        }
+        [[nodiscard]] bool constant() const override;
 
 
-        [[nodiscard]] std::optional<ASTNode *> getNodeByToken(const Token &token) const override {
-            auto result = m_lhs->getNodeByToken(token);
-            if (result.has_value()) {
-                return result;
-            }
-            result = m_rhs->getNodeByToken(token);
-            if (result.has_value()) {
-                return result;
-            }
-            return std::nullopt;
-        }
+        [[nodiscard]] std::optional<ASTNode *> getNodeByToken(const Token &token) const override;
 
 
-        std::shared_ptr<ASTNode> clone() override {
-            auto cloneNode = std::make_shared<BinaryAssignmentExpression>(expressionToken(),
-                                                                          m_operator,
-                                                                          m_lhs->clone(),
-                                                                          m_rhs->clone());
-            if (expressionType())
-                cloneNode->setExpressionType(expressionType().value());
-            return std::move(cloneNode);
-        }
+        std::shared_ptr<ASTNode> clone() override;
 
         void makeNonGeneric(std::shared_ptr<types::Scope> &scope,
                             const std::shared_ptr<types::VariableType> &sourceParam,
-                            const std::shared_ptr<types::VariableType> &genericParam) override {
-            ASTNode::makeNonGeneric(scope, sourceParam, genericParam);
-            m_lhs->makeNonGeneric(scope, sourceParam, genericParam);
-            m_rhs->makeNonGeneric(scope, sourceParam, genericParam);
-        }
+                            const std::shared_ptr<types::VariableType> &genericParam) override;
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override;
     };
 } // ast

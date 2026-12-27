@@ -9,13 +9,11 @@ namespace ast {
         ast::ASTNode *m_accessNode = nullptr;
 
     public:
-        explicit DestructureStruct(const Token &token, const Token &variantName, const std::vector<Token> &memberNames)
-            : ASTNode(token, NodeType::DESTRUCTURE_STRUCT), m_variantName(variantName), m_memberNames(memberNames) {
-        }
+        explicit DestructureStruct(const Token &token, const Token &variantName, const std::vector<Token> &memberNames);
 
-        ~DestructureStruct() override = default;
+        ~DestructureStruct() override;
 
-        DestructureStruct(DestructureStruct &&) = default;
+        DestructureStruct(DestructureStruct &&) noexcept;
 
         DestructureStruct(const DestructureStruct &) = delete;
 
@@ -23,29 +21,16 @@ namespace ast {
 
         DestructureStruct &operator=(const DestructureStruct &) = delete;
 
-        [[nodiscard]] Token variantName() const {
-            return m_variantName;
-        }
+        [[nodiscard]] Token variantName() const;
 
-        void setAccessNode(ast::ASTNode *accessNode) {
-            m_accessNode = accessNode;
-        }
+        void setAccessNode(ast::ASTNode *accessNode);
 
-        [[nodiscard]] ast::ASTNode *accessNode() const {
-            return m_accessNode;
-        }
+        [[nodiscard]] ast::ASTNode *accessNode() const;
 
-        [[nodiscard]] const std::vector<Token> &memberNames() const {
-            return m_memberNames;
-        }
+        [[nodiscard]] const std::vector<Token> &memberNames() const;
 
-        std::shared_ptr<ASTNode> clone() override {
-            auto members = std::vector(m_memberNames);
-            auto cloneNode = std::make_shared<DestructureStruct>(expressionToken(), m_variantName, members);
-            if (expressionType())
-                cloneNode->setExpressionType(expressionType().value());
-            cloneNode->setAccessNode(m_accessNode);
-            return std::move(cloneNode);
-        }
+        std::shared_ptr<ASTNode> clone() override;
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override;
     };
 } // ast

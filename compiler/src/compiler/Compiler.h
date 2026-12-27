@@ -21,4 +21,8 @@ namespace compiler {
     void parse_and_typecheck(const CompilerOptions &options, const env::Environment &environment,
                              modules::ModuleCache &moduleCache, const std::filesystem::path &inputPath,
                              std::ostream &errorStream);
+
+    void parse_and_dump_ast(const CompilerOptions &options, const env::Environment &environment,
+                            modules::ModuleCache &moduleCache, const std::filesystem::path &inputPath,
+                            std::ostream &ostream, std::ostream &errorStream);
 }

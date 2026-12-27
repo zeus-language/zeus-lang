@@ -2,19 +2,19 @@
 #include "ASTNode.h"
 
 namespace ast {
+    struct RawType;
+
     class TypeCast : public ASTNode {
         std::shared_ptr<ASTNode> m_value;
         std::shared_ptr<RawType> m_type;
 
     public:
         TypeCast(const Token &token, std::shared_ptr<RawType> type,
-                 std::shared_ptr<ASTNode> value) : ASTNode(token, NodeType::TYPE_CAST),
-                                                   m_value(std::move(value)), m_type(std::move(type)) {
-        }
+                 std::shared_ptr<ASTNode> value);
 
-        ~TypeCast() override = default;
+        ~TypeCast() override;
 
-        TypeCast(TypeCast &&) = default;
+        TypeCast(TypeCast &&) noexcept;
 
         TypeCast(const TypeCast &) = delete;
 
@@ -22,24 +22,16 @@ namespace ast {
 
         TypeCast &operator=(const TypeCast &) = delete;
 
-        [[nodiscard]] RawType *rawType() const { return m_type.get(); }
-        [[nodiscard]] ASTNode *value() const { return m_value.get(); }
+        [[nodiscard]] RawType *rawType() const;
 
-        [[nodiscard]] std::optional<ASTNode *> getNodeByToken(const Token &token) const override {
-            return m_value->getNodeByToken(token);
-        }
+        [[nodiscard]] ASTNode *value() const;
 
-        [[nodiscard]] bool constant() const override {
-            return m_value->constant();
-        }
+        [[nodiscard]] std::optional<ASTNode *> getNodeByToken(const Token &token) const override;
 
-        std::shared_ptr<ASTNode> clone() override {
-            auto cloneNode = std::make_shared<TypeCast>(expressionToken(),
-                                                        m_type->clone(),
-                                                        m_value->clone());
-            if (expressionType())
-                cloneNode->setExpressionType(expressionType().value());
-            return std::move(cloneNode);
-        }
+        [[nodiscard]] bool constant() const override;
+
+        std::shared_ptr<ASTNode> clone() override;
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override;
     };
 }

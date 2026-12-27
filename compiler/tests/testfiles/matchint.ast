@@ -1,0 +1,63 @@
+Module matchint.zeus::
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition print_match<FILENAME:2:4> 'fn(i32):void'
+        FnArg value<FILENAME:2:16> 'i32'
+        BlockNode <FILENAME:2:36>
+            MatchExpression match<FILENAME:3:5> 'void'
+                VariableAccess value<FILENAME:3:11> 'i32'
+                NumberConstant 1<FILENAME:4:9> 'i32'
+                    BlockNode <FILENAME:4:11>
+                        FnCall println<FILENAME:4:14> 'void'
+                            FnArg "One"<FILENAME:4:22>
+                                StringConstant "One"<FILENAME:4:22> '[u8]'
+                NumberConstant 3<FILENAME:6:13> 'i32'
+                NumberConstant 5<FILENAME:6:17> 'i32'
+                NumberConstant 7<FILENAME:6:21> 'i32'
+                NumberConstant 11<FILENAME:6:25> 'i32'
+                NumberConstant 2<FILENAME:6:9> 'i32'
+                    BlockNode <FILENAME:6:28>
+                        FnCall println<FILENAME:6:31> 'void'
+                            FnArg "This is a prime"<FILENAME:6:39>
+                                StringConstant "This is a prime"<FILENAME:6:39> '[u8]'
+                RangeExpression 13<FILENAME:8:9> 'i32'
+                    NumberConstant 13<FILENAME:8:9> 'i32'
+                    NumberConstant 19<FILENAME:8:14> 'i32'
+                    BlockNode <FILENAME:8:17>
+                        FnCall println<FILENAME:8:20> 'void'
+                            FnArg "A teen"<FILENAME:8:28>
+                                StringConstant "A teen"<FILENAME:8:28> '[u8]'
+                RangeExpression 20<FILENAME:9:9> 'i32'
+                    NumberConstant 20<FILENAME:9:9> 'i32'
+                    NumberConstant 29<FILENAME:9:14> 'i32'
+                    BlockNode <FILENAME:9:17>
+                        FnCall println<FILENAME:9:20> 'void'
+                            FnArg "In the twenties"<FILENAME:9:28>
+                                StringConstant "In the twenties"<FILENAME:9:28> '[u8]'
+                VariableAccess _<FILENAME:11:9>
+                    BlockNode <FILENAME:11:11>
+                        FnCall println<FILENAME:11:14> 'void'
+                            FnArg "Ain't special"<FILENAME:11:22>
+                                StringConstant "Ain't special"<FILENAME:11:22> '[u8]'
+    FunctionDefinition main<FILENAME:15:4> 'fn():i32'
+        BlockNode <FILENAME:15:17>
+            FnCall print_match<FILENAME:16:5> 'void'
+                FnArg 128<FILENAME:16:17>
+                    NumberConstant 128<FILENAME:16:17> 'i32'
+            FnCall print_match<FILENAME:17:5> 'void'
+                FnArg 1<FILENAME:17:17>
+                    NumberConstant 1<FILENAME:17:17> 'i32'
+            FnCall print_match<FILENAME:18:5> 'void'
+                FnArg 3<FILENAME:18:17>
+                    NumberConstant 3<FILENAME:18:17> 'i32'
+            FnCall print_match<FILENAME:19:5> 'void'
+                FnArg 19<FILENAME:19:17>
+                    NumberConstant 19<FILENAME:19:17> 'i32'
+            FnCall print_match<FILENAME:20:5> 'void'
+                FnArg 15<FILENAME:20:17>
+                    NumberConstant 15<FILENAME:20:17> 'i32'
+            FnCall print_match<FILENAME:21:5> 'void'
+                FnArg 25<FILENAME:21:17>
+                    NumberConstant 25<FILENAME:21:17> 'i32'
+            ReturnStatement return<FILENAME:22:5> 'i32'
+                NumberConstant 0<FILENAME:22:12> 'i32'

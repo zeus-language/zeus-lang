@@ -13,7 +13,7 @@
 #include "ast/BinaryAssignmentExpression.h"
 #include "ast/BinaryExpression.h"
 #include "ast/BreakStatement.h"
-#include "ast/Comparisson.h"
+#include "ast/Comparison.h"
 #include "ast/ContinueStatement.h"
 #include "ast/DeferStatement.h"
 #include "ast/DerefNode.h"
@@ -239,7 +239,7 @@ namespace types {
                 case ast::LogicalOperator::XOR:
                     break;
             }
-        } else if (auto condition = dynamic_cast<ast::Comparisson *>(node)) {
+        } else if (auto condition = dynamic_cast<ast::Comparison *>(node)) {
             switch (condition->cmpoperator()) {
                 case ast::CMPOperator::GREATER:
                     break;
@@ -346,7 +346,7 @@ namespace types {
 
     void type_check(ast::IfCondition *node, Context &context);
 
-    void type_check(ast::Comparisson *node, Context &context);
+    void type_check(ast::Comparison *node, Context &context);
 
     void type_check(const ast::WhileLoop *node, Context &context);
 
@@ -540,7 +540,7 @@ namespace types {
         if (const auto ifCond = dynamic_cast<ast::IfCondition *>(node)) {
             return type_check(ifCond, context);
         }
-        if (const auto comp = dynamic_cast<ast::Comparisson *>(node)) {
+        if (const auto comp = dynamic_cast<ast::Comparison *>(node)) {
             return type_check(comp, context);
         }
         if (const auto whileLoop = dynamic_cast<ast::WhileLoop *>(node)) {
@@ -1851,7 +1851,7 @@ namespace types {
         return false;
     }
 
-    void type_check(ast::Comparisson *node, Context &context) {
+    void type_check(ast::Comparison *node, Context &context) {
         type_check_base(node->lhs().value(), context);
         type_check_base(node->rhs(), context);
         if (typecheckOperatorMethod(node, context)) return;
@@ -3227,18 +3227,18 @@ namespace types {
     }
 
     void registerEnvironmentVariables(const env::Environment &environment, Context &context) {
-        for (const auto &var: environment.variables()) {
-            if (auto existingVar = context.currentScope->findVariable(var.name)) {
+        for (const auto &[name, type, value]: environment.variables()) {
+            if (auto existingVar = context.currentScope->findVariable(name)) {
                 continue;
             }
-            SourceLocation sourceLocation{}; // dummy source location for environment variables
-            Token varToken(var.name, Token::IDENTIFIER, sourceLocation);
-            Token varTypeToken(var.type->name(), Token::IDENTIFIER, sourceLocation);
+            const SourceLocation sourceLocation{}; // dummy source location for environment variables
+            Token varToken(name, Token::IDENTIFIER, sourceLocation);
+            Token varTypeToken(type->name(), Token::IDENTIFIER, sourceLocation);
             context.module->nodes.push_back(std::make_unique<ast::VariableDeclaration>(
                 varToken,
                 std::make_unique<ast::RawType>(varTypeToken, ast::TypeModifier::NONE),
                 true,
-                generateInitialValueForType(var.value, var.type)
+                generateInitialValueForType(value, type)
             ));
             type_check_base(context.module->nodes.back().get(), context);
             context.currentScope->increaseUsage(varToken.lexical());

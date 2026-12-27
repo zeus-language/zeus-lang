@@ -136,6 +136,8 @@ namespace parser {
         [[nodiscard]] std::optional<ast::ASTNode *> getDeclarationByType(
             const std::shared_ptr<types::VariableType> &type);
 
+        void dumpAst(const printer::PrintSettings &settings, std::ostream &ostream) const;
+
         Module() = default;
 
         ~Module() = default;

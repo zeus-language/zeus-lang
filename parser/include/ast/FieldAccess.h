@@ -14,21 +14,15 @@ namespace ast {
         std::optional<std::shared_ptr<types::VariableType> > m_structType = std::nullopt;
 
     public:
-        explicit FieldAccess(Token name, std::shared_ptr<ASTNode> accessNode) : ASTNode(std::move(name)),
-            m_accessNode(std::move(accessNode)) {
-        }
+        explicit FieldAccess(Token name, std::shared_ptr<ASTNode> accessNode);
 
-        [[nodiscard]] const Token &fieldName() const {
-            return expressionToken();
-        }
+        [[nodiscard]] const Token &fieldName() const;
 
-        [[nodiscard]] ASTNode *accessNode() const {
-            return m_accessNode.get();
-        }
+        [[nodiscard]] ASTNode *accessNode() const;
 
-        ~FieldAccess() override = default;
+        ~FieldAccess() override;
 
-        FieldAccess(FieldAccess &&) = default;
+        FieldAccess(FieldAccess &&) noexcept;
 
         FieldAccess(const FieldAccess &) = delete;
 
@@ -36,41 +30,20 @@ namespace ast {
 
         FieldAccess &operator=(const FieldAccess &) = delete;
 
-        [[nodiscard]] const std::optional<std::shared_ptr<types::VariableType> > &structType() const {
-            return m_structType;
-        }
+        [[nodiscard]] const std::optional<std::shared_ptr<types::VariableType> > &structType() const;
 
-        void setStructType(std::shared_ptr<types::VariableType> type) {
-            m_structType = std::make_optional<std::shared_ptr<types::VariableType> >(type);
-        }
+        void setStructType(std::shared_ptr<types::VariableType> type);
 
-        [[nodiscard]] bool constant() const override {
-            return m_accessNode->constant();
-        }
+        [[nodiscard]] bool constant() const override;
 
-        [[nodiscard]] std::optional<ASTNode *> getNodeByToken(const Token &token) const override {
-            auto result = m_accessNode->getNodeByToken(token);
-            if (result.has_value()) {
-                return result;
-            }
-            auto ownToken = expressionToken();
-            return ownToken == token ? std::make_optional(const_cast<FieldAccess *>(this)) : std::nullopt;
-        }
+        [[nodiscard]] std::optional<ASTNode *> getNodeByToken(const Token &token) const override;
 
-        std::shared_ptr<ASTNode> clone() override {
-            auto cloneNode = std::make_shared<FieldAccess>(expressionToken(), std::move(m_accessNode->clone()));
-            if (expressionType())
-                cloneNode->setExpressionType(expressionType().value());
-            if (m_structType)
-                cloneNode->setStructType(m_structType.value());
-            return std::move(cloneNode);
-        }
+        std::shared_ptr<ASTNode> clone() override;
 
         void makeNonGeneric(std::shared_ptr<types::Scope> &scope,
                             const std::shared_ptr<types::VariableType> &sourceParam,
-                            const std::shared_ptr<types::VariableType> &genericParam) override {
-            ASTNode::makeNonGeneric(scope, sourceParam, genericParam);
-            m_accessNode->makeNonGeneric(scope, sourceParam, genericParam);
-        }
+                            const std::shared_ptr<types::VariableType> &genericParam) override;
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override;
     };
 } // ast

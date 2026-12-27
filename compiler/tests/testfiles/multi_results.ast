@@ -1,0 +1,214 @@
+Module multi_results.zeus::
+    EnumDeclaration DBError<FILENAME:3:6>
+        VariantDeclaration ERR_1<FILENAME:4:5>
+        VariantDeclaration ERR_2<FILENAME:5:5>
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition get_char<FILENAME:8:4> 'fn(i32):Result<u8, DBError>'
+        FnArg i<FILENAME:8:13> 'i32'
+        BlockNode <FILENAME:8:43>
+            IfExpression if<FILENAME:9:5>
+                BlockNode <FILENAME:9:15>
+                    ReturnStatement return<FILENAME:10:8> 'Result<u8, DBError>'
+                        FnCall Error<FILENAME:10:23> 'Result<u8, DBError>'
+                            FnArg DBError<FILENAME:10:29>
+                                EnumAccess DBError::ERR_1<FILENAME:10:29> 'DBError'
+            ReturnStatement return<FILENAME:12:5> 'Result<u8, DBError>'
+                FnCall Result<FILENAME:12:20> 'Result<u8, DBError>'
+                    FnArg 'R'<FILENAME:12:27>
+                        NumberConstant 'R'<FILENAME:12:27> 'u8'
+    FunctionDefinition get_int<FILENAME:15:4> 'fn(i32):Result<i32, DBError>'
+        FnArg i<FILENAME:15:12> 'i32'
+        BlockNode <FILENAME:15:43>
+            IfExpression if<FILENAME:16:5>
+                BlockNode <FILENAME:16:15>
+                    ReturnStatement return<FILENAME:17:8> 'Result<i32, DBError>'
+                        FnCall Error<FILENAME:17:23> 'Result<i32, DBError>'
+                            FnArg DBError<FILENAME:17:29>
+                                EnumAccess DBError::ERR_2<FILENAME:17:29> 'DBError'
+            ReturnStatement return<FILENAME:19:5> 'Result<i32, DBError>'
+                FnCall Result<FILENAME:19:20> 'Result<i32, DBError>'
+                    FnArg 32<FILENAME:19:27>
+                        NumberConstant 32<FILENAME:19:27> 'i32'
+    FunctionDefinition error<FILENAME:22:4> 'fn(DBError):[u8]'
+        FnArg e<FILENAME:22:10> 'DBError'
+        BlockNode <FILENAME:22:30>
+            ReturnStatement return<FILENAME:23:5> '[u8]'
+                MatchExpression match<FILENAME:23:12> '[u8]'
+                    VariableAccess e<FILENAME:23:18> 'DBError'
+                    EnumValue DBError::ERR_1<FILENAME:24:7> 'DBError'
+                        BlockNode <FILENAME:24:22>
+                            StringConstant "Err 1"<FILENAME:24:25> '[u8]'
+                    EnumValue DBError::ERR_2<FILENAME:25:7> 'DBError'
+                        BlockNode <FILENAME:25:22>
+                            StringConstant "Err 2"<FILENAME:25:25> '[u8]'
+    FunctionDefinition print_opt<FILENAME:29:4> 'fn(Result<u8, DBError>):void'
+        FnArg param<FILENAME:29:14> 'Result<u8, DBError>'
+        BlockNode <FILENAME:29:47>
+            MatchExpression match<FILENAME:30:5> 'void'
+                VariableAccess param<FILENAME:30:11> 'Result<u8, DBError>'
+                DestructureTuple Result::Result<FILENAME:31:17> 'Result<u8, DBError>'
+                    MemberName s<FILENAME:31:24>
+                    BlockNode <FILENAME:31:27>
+                        FnCall println<FILENAME:31:30> 'void'
+                            FnArg temp0<FILENAME:31:38>
+                                InterpolatedString temp0<FILENAME:31:38> 'string'
+                                    VariableAccess temp0<FILENAME:31:38> 'string'
+                                    VariableDeclaration temp0<FILENAME:31:38> 'string'
+                                    MethodCall append<FILENAME:31:38> 'void'
+                                        instance temp0<FILENAME:31:38>
+                                            ReferneceAccess temp0<FILENAME:31:38> '&string'
+                                                VariableAccess temp0<FILENAME:31:38> 'string'
+                                        FnArg "Result(<FILENAME:31:38>
+                                            StringConstant "Result(<FILENAME:31:38> '[u8]'
+                                    DeferStatement "Result(<FILENAME:31:38>
+                                        MethodCall destroy<FILENAME:31:38> 'void'
+                                            instance temp0<FILENAME:31:38>
+                                                ReferneceAccess temp0<FILENAME:31:38> '&string'
+                                                    VariableAccess temp0<FILENAME:31:38> 'string'
+                                    MethodCall append<FILENAME:31:38> 'void'
+                                        instance temp0<FILENAME:31:38>
+                                            ReferneceAccess temp0<FILENAME:31:38> '&string'
+                                                VariableAccess temp0<FILENAME:31:38> 'string'
+                                        FnArg s<FILENAME:31:48>
+                                            VariableAccess s<FILENAME:31:48> 'u8'
+                                    MethodCall append<FILENAME:31:38> 'void'
+                                        instance temp0<FILENAME:31:38>
+                                            ReferneceAccess temp0<FILENAME:31:38> '&string'
+                                                VariableAccess temp0<FILENAME:31:38> 'string'
+                                        FnArg )"<FILENAME:31:50>
+                                            StringConstant )"<FILENAME:31:50> '[u8]'
+                DestructureTuple Error::Result<FILENAME:32:17> 'Result<u8, DBError>'
+                    MemberName e<FILENAME:32:23>
+                    BlockNode <FILENAME:32:29>
+                        VariableDeclaration msg<FILENAME:33:17> '[u8]'
+                            FnCall error<FILENAME:33:23> '[u8]'
+                                FnArg e<FILENAME:33:29>
+                                    VariableAccess e<FILENAME:33:29> 'DBError'
+                        FnCall println<FILENAME:34:13> 'void'
+                            FnArg temp1<FILENAME:34:21>
+                                InterpolatedString temp1<FILENAME:34:21> 'string'
+                                    VariableAccess temp1<FILENAME:34:21> 'string'
+                                    VariableDeclaration temp1<FILENAME:34:21> 'string'
+                                    MethodCall append<FILENAME:34:21> 'void'
+                                        instance temp1<FILENAME:34:21>
+                                            ReferneceAccess temp1<FILENAME:34:21> '&string'
+                                                VariableAccess temp1<FILENAME:34:21> 'string'
+                                        FnArg "Error(<FILENAME:34:21>
+                                            StringConstant "Error(<FILENAME:34:21> '[u8]'
+                                    DeferStatement "Error(<FILENAME:34:21>
+                                        MethodCall destroy<FILENAME:34:21> 'void'
+                                            instance temp1<FILENAME:34:21>
+                                                ReferneceAccess temp1<FILENAME:34:21> '&string'
+                                                    VariableAccess temp1<FILENAME:34:21> 'string'
+                                    MethodCall append<FILENAME:34:21> 'void'
+                                        instance temp1<FILENAME:34:21>
+                                            ReferneceAccess temp1<FILENAME:34:21> '&string'
+                                                VariableAccess temp1<FILENAME:34:21> 'string'
+                                        FnArg msg<FILENAME:34:30>
+                                            VariableAccess msg<FILENAME:34:30> '[u8]'
+                                    MethodCall append<FILENAME:34:21> 'void'
+                                        instance temp1<FILENAME:34:21>
+                                            ReferneceAccess temp1<FILENAME:34:21> '&string'
+                                                VariableAccess temp1<FILENAME:34:21> 'string'
+                                        FnArg )"<FILENAME:34:34>
+                                            StringConstant )"<FILENAME:34:34> '[u8]'
+    FunctionDefinition print_opt<FILENAME:39:4> 'fn(Result<i32, DBError>):void'
+        FnArg param<FILENAME:39:14> 'Result<i32, DBError>'
+        BlockNode <FILENAME:39:48>
+            MatchExpression match<FILENAME:40:5> 'void'
+                VariableAccess param<FILENAME:40:11> 'Result<i32, DBError>'
+                DestructureTuple Result::Result<FILENAME:41:17> 'Result<i32, DBError>'
+                    MemberName s<FILENAME:41:24>
+                    BlockNode <FILENAME:41:27>
+                        FnCall println<FILENAME:41:30> 'void'
+                            FnArg temp2<FILENAME:41:38>
+                                InterpolatedString temp2<FILENAME:41:38> 'string'
+                                    VariableAccess temp2<FILENAME:41:38> 'string'
+                                    VariableDeclaration temp2<FILENAME:41:38> 'string'
+                                    MethodCall append<FILENAME:41:38> 'void'
+                                        instance temp2<FILENAME:41:38>
+                                            ReferneceAccess temp2<FILENAME:41:38> '&string'
+                                                VariableAccess temp2<FILENAME:41:38> 'string'
+                                        FnArg "Result(<FILENAME:41:38>
+                                            StringConstant "Result(<FILENAME:41:38> '[u8]'
+                                    DeferStatement "Result(<FILENAME:41:38>
+                                        MethodCall destroy<FILENAME:41:38> 'void'
+                                            instance temp2<FILENAME:41:38>
+                                                ReferneceAccess temp2<FILENAME:41:38> '&string'
+                                                    VariableAccess temp2<FILENAME:41:38> 'string'
+                                    MethodCall append<FILENAME:41:38> 'void'
+                                        instance temp2<FILENAME:41:38>
+                                            ReferneceAccess temp2<FILENAME:41:38> '&string'
+                                                VariableAccess temp2<FILENAME:41:38> 'string'
+                                        FnArg s<FILENAME:41:48>
+                                            VariableAccess s<FILENAME:41:48> 'i32'
+                                    MethodCall append<FILENAME:41:38> 'void'
+                                        instance temp2<FILENAME:41:38>
+                                            ReferneceAccess temp2<FILENAME:41:38> '&string'
+                                                VariableAccess temp2<FILENAME:41:38> 'string'
+                                        FnArg )"<FILENAME:41:50>
+                                            StringConstant )"<FILENAME:41:50> '[u8]'
+                DestructureTuple Error::Result<FILENAME:42:17> 'Result<i32, DBError>'
+                    MemberName e<FILENAME:42:23>
+                    BlockNode <FILENAME:42:29>
+                        VariableDeclaration msg<FILENAME:43:17> '[u8]'
+                            FnCall error<FILENAME:43:23> '[u8]'
+                                FnArg e<FILENAME:43:29>
+                                    VariableAccess e<FILENAME:43:29> 'DBError'
+                        FnCall println<FILENAME:44:13> 'void'
+                            FnArg temp3<FILENAME:44:21>
+                                InterpolatedString temp3<FILENAME:44:21> 'string'
+                                    VariableAccess temp3<FILENAME:44:21> 'string'
+                                    VariableDeclaration temp3<FILENAME:44:21> 'string'
+                                    MethodCall append<FILENAME:44:21> 'void'
+                                        instance temp3<FILENAME:44:21>
+                                            ReferneceAccess temp3<FILENAME:44:21> '&string'
+                                                VariableAccess temp3<FILENAME:44:21> 'string'
+                                        FnArg "Error(<FILENAME:44:21>
+                                            StringConstant "Error(<FILENAME:44:21> '[u8]'
+                                    DeferStatement "Error(<FILENAME:44:21>
+                                        MethodCall destroy<FILENAME:44:21> 'void'
+                                            instance temp3<FILENAME:44:21>
+                                                ReferneceAccess temp3<FILENAME:44:21> '&string'
+                                                    VariableAccess temp3<FILENAME:44:21> 'string'
+                                    MethodCall append<FILENAME:44:21> 'void'
+                                        instance temp3<FILENAME:44:21>
+                                            ReferneceAccess temp3<FILENAME:44:21> '&string'
+                                                VariableAccess temp3<FILENAME:44:21> 'string'
+                                        FnArg msg<FILENAME:44:30>
+                                            VariableAccess msg<FILENAME:44:30> '[u8]'
+                                    MethodCall append<FILENAME:44:21> 'void'
+                                        instance temp3<FILENAME:44:21>
+                                            ReferneceAccess temp3<FILENAME:44:21> '&string'
+                                                VariableAccess temp3<FILENAME:44:21> 'string'
+                                        FnArg )"<FILENAME:44:34>
+                                            StringConstant )"<FILENAME:44:34> '[u8]'
+    FunctionDefinition main<FILENAME:50:4> 'fn():i32'
+        BlockNode <FILENAME:50:16>
+            VariableDeclaration no<FILENAME:51:9> 'Result<u8, DBError>'
+                FnCall get_char<FILENAME:51:14> 'Result<u8, DBError>'
+                    FnArg 12<FILENAME:51:23>
+                        NumberConstant 12<FILENAME:51:23> 'i32'
+            VariableDeclaration yes<FILENAME:52:9> 'Result<u8, DBError>'
+                FnCall get_char<FILENAME:52:15> 'Result<u8, DBError>'
+                    FnArg 9<FILENAME:52:24>
+                        NumberConstant 9<FILENAME:52:24> 'i32'
+            FnCall print_opt<FILENAME:54:5> 'void'
+                FnArg no<FILENAME:54:15>
+                    VariableAccess no<FILENAME:54:15> 'Result<u8, DBError>'
+            FnCall print_opt<FILENAME:55:5> 'void'
+                FnArg yes<FILENAME:55:15>
+                    VariableAccess yes<FILENAME:55:15> 'Result<u8, DBError>'
+            FnCall print_opt<FILENAME:57:5> 'void'
+                FnArg get_int<FILENAME:57:15>
+                    FnCall get_int<FILENAME:57:15> 'Result<i32, DBError>'
+                        FnArg 99<FILENAME:57:23>
+                            NumberConstant 99<FILENAME:57:23> 'i32'
+            FnCall print_opt<FILENAME:58:5> 'void'
+                FnArg get_int<FILENAME:58:15>
+                    FnCall get_int<FILENAME:58:15> 'Result<i32, DBError>'
+                        FnArg 7<FILENAME:58:23>
+                            NumberConstant 7<FILENAME:58:23> 'i32'
+            ReturnStatement return<FILENAME:59:5> 'i32'
+                NumberConstant 0<FILENAME:59:12> 'i32'

@@ -1,0 +1,85 @@
+Module struct_multiparam_generic.zeus::
+    StructDeclaration Test<FILENAME:2:8> 'Test<T, E>'
+        FieldDeclaration v1<FILENAME:3:9>
+        FieldDeclaration v2<FILENAME:4:9>
+    VariableDeclaration target_os 'ostype'
+        EnumAccess ostype::LINUX 'ostype'
+    FunctionDefinition main<FILENAME:8:4> 'fn():i32'
+        BlockNode <FILENAME:8:17>
+            VariableDeclaration test<FILENAME:9:13> 'Test<i32, string>'
+                StructInitialization Test<FILENAME:9:21> 'Test<i32, string>'
+                    FieldInitialization v1<FILENAME:10:9>
+                        NumberConstant 123<FILENAME:10:14> 'i32'
+                    FieldInitialization v2<FILENAME:11:9>
+                        FnCall from_slice<FILENAME:11:22> 'string'
+                            FnArg "Hello World"<FILENAME:11:33>
+                                StringConstant "Hello World"<FILENAME:11:33> '[u8]'
+            VariableDeclaration v1<FILENAME:14:9> 'i32'
+                FieldAccess v1<FILENAME:14:19> 'i32'
+                    VariableAccess test<FILENAME:14:14> 'Test<i32, string>'
+            VariableDeclaration v2<FILENAME:15:9> 'string'
+                FieldAccess v2<FILENAME:15:19> 'string'
+                    VariableAccess test<FILENAME:15:14> 'Test<i32, string>'
+            FnCall println<FILENAME:16:5> 'void'
+                FnArg temp0<FILENAME:16:13>
+                    InterpolatedString temp0<FILENAME:16:13> 'string'
+                        VariableAccess temp0<FILENAME:16:13> 'string'
+                        VariableDeclaration temp0<FILENAME:16:13> 'string'
+                        MethodCall append<FILENAME:16:13> 'void'
+                            instance temp0<FILENAME:16:13>
+                                ReferneceAccess temp0<FILENAME:16:13> '&string'
+                                    VariableAccess temp0<FILENAME:16:13> 'string'
+                            FnArg "V1 = <FILENAME:16:13>
+                                StringConstant "V1 = <FILENAME:16:13> '[u8]'
+                        DeferStatement "V1 = <FILENAME:16:13>
+                            MethodCall destroy<FILENAME:16:13> 'void'
+                                instance temp0<FILENAME:16:13>
+                                    ReferneceAccess temp0<FILENAME:16:13> '&string'
+                                        VariableAccess temp0<FILENAME:16:13> 'string'
+                        MethodCall append<FILENAME:16:13> 'void'
+                            instance temp0<FILENAME:16:13>
+                                ReferneceAccess temp0<FILENAME:16:13> '&string'
+                                    VariableAccess temp0<FILENAME:16:13> 'string'
+                            FnArg v1<FILENAME:16:21>
+                                VariableAccess v1<FILENAME:16:21> 'i32'
+                        MethodCall append<FILENAME:16:13> 'void'
+                            instance temp0<FILENAME:16:13>
+                                ReferneceAccess temp0<FILENAME:16:13> '&string'
+                                    VariableAccess temp0<FILENAME:16:13> 'string'
+                            FnArg "<FILENAME:16:24>
+                                StringConstant "<FILENAME:16:24> '[u8]'
+            FnCall println<FILENAME:17:5> 'void'
+                FnArg temp1<FILENAME:17:13>
+                    InterpolatedString temp1<FILENAME:17:13> 'string'
+                        VariableAccess temp1<FILENAME:17:13> 'string'
+                        VariableDeclaration temp1<FILENAME:17:13> 'string'
+                        MethodCall append<FILENAME:17:13> 'void'
+                            instance temp1<FILENAME:17:13>
+                                ReferneceAccess temp1<FILENAME:17:13> '&string'
+                                    VariableAccess temp1<FILENAME:17:13> 'string'
+                            FnArg "V2 = <FILENAME:17:13>
+                                StringConstant "V2 = <FILENAME:17:13> '[u8]'
+                        DeferStatement "V2 = <FILENAME:17:13>
+                            MethodCall destroy<FILENAME:17:13> 'void'
+                                instance temp1<FILENAME:17:13>
+                                    ReferneceAccess temp1<FILENAME:17:13> '&string'
+                                        VariableAccess temp1<FILENAME:17:13> 'string'
+                        MethodCall append<FILENAME:17:13> 'void'
+                            instance temp1<FILENAME:17:13>
+                                ReferneceAccess temp1<FILENAME:17:13> '&string'
+                                    VariableAccess temp1<FILENAME:17:13> 'string'
+                            FnArg v2<FILENAME:17:21>
+                                VariableAccess v2<FILENAME:17:21> 'string'
+                        MethodCall append<FILENAME:17:13> 'void'
+                            instance temp1<FILENAME:17:13>
+                                ReferneceAccess temp1<FILENAME:17:13> '&string'
+                                    VariableAccess temp1<FILENAME:17:13> 'string'
+                            FnArg "<FILENAME:17:24>
+                                StringConstant "<FILENAME:17:24> '[u8]'
+            MethodCall destroy<FILENAME:18:13> 'void'
+                instance v2<FILENAME:18:10>
+                    ReferneceAccess v2<FILENAME:18:10> '&string'
+                        FieldAccess v2<FILENAME:18:10> 'string'
+                            VariableAccess test<FILENAME:18:5> 'Test<i32, string>'
+            ReturnStatement return<FILENAME:19:5> 'i32'
+                NumberConstant 0<FILENAME:19:12> 'i32'

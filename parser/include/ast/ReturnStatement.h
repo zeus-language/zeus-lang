@@ -51,15 +51,12 @@ namespace ast {
 
         void makeNonGeneric(std::shared_ptr<types::Scope> &scope,
                             const std::shared_ptr<types::VariableType> &sourceParam,
-                            const std::shared_ptr<types::VariableType> &genericParam) override {
-            ASTNode::makeNonGeneric(scope, sourceParam, genericParam);
-            if (m_returnValue) {
-                m_returnValue->makeNonGeneric(scope, sourceParam, genericParam);
-            }
-        }
+                            const std::shared_ptr<types::VariableType> &genericParam) override;
 
         [[nodiscard]] bool hasReturnStatement() const override {
             return true;
         }
+
+        printer::PrintNode printNode(printer::PrintNode &parentNode) override;
     };
 } // ast
