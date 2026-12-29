@@ -5,6 +5,33 @@
 #include "../include/ast/ASTNode.h"
 
 #include "types/Scope.h"
+#include <sstream>
+
+std::vector<std::string> split(const std::string &input, const char delimiter) {
+    std::vector<std::string> result;
+    std::stringstream ss(input);
+    std::string token;
+    while (std::getline(ss, token, delimiter)) {
+        result.push_back(token);
+    }
+    return result;
+}
+
+std::string_view ltrim(const std::string_view input, const std::string_view delimiter) {
+    const size_t start = input.find_first_not_of(delimiter);
+    if (start == std::string_view::npos) {
+        return {};
+    }
+    return input.substr(start, std::string_view::npos);
+}
+
+std::string_view rtrim(std::string_view input, std::string_view delimiter) {
+    size_t end = input.find_last_not_of(delimiter);
+    if (end == std::string_view::npos) {
+        return {};
+    }
+    return input.substr(0, end + 1);
+}
 
 namespace ast {
     std::shared_ptr<types::VariableType> getOrMakeNonGenericType(const std::shared_ptr<types::VariableType> &sourceType,
@@ -24,7 +51,7 @@ namespace ast {
         return nullptr;
     }
 
-    std::optional<Token> ASTNode::blockCommentToken() {
+    std::optional<Token> ASTNode::blockCommentToken() const {
         return m_blockCommentToken;
     }
 
@@ -71,5 +98,36 @@ namespace ast {
 
     void ASTNode::setBlockCommentToken(const Token &token) {
         m_blockCommentToken = token;
+    }
+
+
+    std::optional<std::string> ASTNode::blockCommentMarkdown() const {
+        if (!m_blockCommentToken)
+            return std::nullopt;
+        std::stringstream result;
+        for (const auto &line: split(m_blockCommentToken.value().lexical(), '\n')) {
+            auto trimmed = ltrim(line, " \t/*");
+            if (!trimmed.empty()) {
+                if (trimmed[0] == '@') {
+                    result << "**";
+                    auto parts = split(std::string(trimmed), ' ');
+                    for (size_t i = 0; i < parts.size(); ++i) {
+                        result << parts[i];
+                        if (i == 0) {
+                            result << "**";
+                        }
+                        if (i != parts.size() - 1) {
+                            result << " ";
+                        }
+                    }
+                    result << "\n";
+                } else {
+                    result << trimmed;
+                }
+            }
+            result << "\n";
+        }
+        auto r = result.str();
+        return std::string(ltrim(rtrim(r, " \n"), " \n"));
     }
 } // ast

@@ -1598,6 +1598,7 @@ namespace parser {
                 return std::nullopt;
             }
             auto ifBlock = parseBlock();
+            std::ignore = tryParseComment();
             std::optional<std::shared_ptr<ast::BlockNode> > elseBlock = std::nullopt;
             if (tryConsumeKeyWord("else")) {
                 if (auto elseIf = parseIfCondition()) {
@@ -2027,7 +2028,7 @@ namespace parser {
                 } else {
                     m_messages.push_back(ParserMessasge{
                         .token = current(),
-                        .message = "unexpected token found " +
+                        .message = "unexpected token found while parsing statement" +
                                    std::string(magic_enum::enum_name(current().type)) + "!"
                     });
                     next();
@@ -2049,12 +2050,12 @@ namespace parser {
             std::vector<std::shared_ptr<ast::ASTNode> > nodes;
 
             while (!canConsume(Token::CLOSE_BRACE)) {
-                std::ignore = tryParseComment();
+                bool parsedComment = tryParseComment2();
                 if (auto stmt = parseStatement()) {
                     nodes.push_back(stmt.value());
                 } else if (auto ifMacro = parseIfMacro()) {
                     nodes.push_back(ifMacro.value());
-                } else {
+                } else if (!parsedComment) {
                     m_messages.push_back(ParserMessasge{
                         .token = current(),
                         .message = "unexpected token found " +
@@ -2893,6 +2894,19 @@ namespace parser {
             return parsedBlockComment;
         }
 
+        [[nodiscard]] bool tryParseComment2() {
+            while (canConsume(Token::LINE_COMMENT) or canConsume(Token::BLOCK_COMMENT)) {
+                if (tryConsume(Token::LINE_COMMENT)) {
+                    return true;
+                }
+                Token blockToken = current();
+                if (tryConsume(Token::BLOCK_COMMENT)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         static void setBlockCommentToken(const std::optional<Token> &blockComment,
                                          const std::optional<std::shared_ptr<ast::ASTNode> > &astNode) {
             if (astNode and blockComment) {
@@ -2938,7 +2952,7 @@ namespace parser {
                 } else {
                     m_messages.push_back(ParserMessasge{
                         .token = current(),
-                        .message = "unexpected token found " +
+                        .message = "unexpected token found in toplevel statement " +
                                    std::string(magic_enum::enum_name(current().type)) + "!"
                     });
                     next();

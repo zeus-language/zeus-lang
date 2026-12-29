@@ -21,6 +21,12 @@ struct string {
         return self.capacity as u32;
     }
 
+    /**
+    * creates a new empty string with the given capacity
+    *
+    * @param capacity capacity of the internal buffer before the string needs to grow
+    * @return new empty string
+    */
     pub fn new(capacity : i32) : string {
         let mut str_obj : string;
         str_obj.data = core::libc::malloc(capacity as u64);

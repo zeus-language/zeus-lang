@@ -38,5 +38,6 @@ namespace modules {
     void include_modules(
         const std::set<std::filesystem::path> &stdlibDirectories, ModuleCache &moduleCache,
         const env::Environment &env,
+        bool parseComments,
         parser::ParseResult &result);
 }

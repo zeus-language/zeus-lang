@@ -61,7 +61,7 @@ namespace compiler {
                                             : result.module->modulePath()[0].source_location;
         result.module->setModulePath({Token(inputPath.filename().string(), Token::IDENTIFIER, location)});
 
-        modules::include_modules(options.stdlibDirectories, moduleCache, environment, result);
+        modules::include_modules(options.stdlibDirectories, moduleCache, environment, options.parseComments, result);
         for (const auto &message: result.messages) {
             message.msg(errorStream, options.colorOutput);
         }
@@ -102,7 +102,7 @@ namespace compiler {
                                             : result.module->modulePath()[0].source_location;
         result.module->setModulePath({Token(inputPath.filename().string(), Token::IDENTIFIER, location)});
 
-        modules::include_modules(options.stdlibDirectories, moduleCache, environment, result);
+        modules::include_modules(options.stdlibDirectories, moduleCache, environment, options.parseComments, result);
         for (const auto &message: result.messages) {
             message.msg(errorStream, options.colorOutput);
         }
@@ -138,7 +138,7 @@ namespace compiler {
                                             : result.module->modulePath()[0].source_location;
         result.module->setModulePath({Token(inputPath.filename().string(), Token::IDENTIFIER, location)});
 
-        modules::include_modules(options.stdlibDirectories, moduleCache, environment, result);
+        modules::include_modules(options.stdlibDirectories, moduleCache, environment, options.parseComments, result);
         for (const auto &message: result.messages) {
             message.msg(errorStream, options.colorOutput);
         }

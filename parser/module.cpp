@@ -5,6 +5,7 @@
 #include <set>
 
 #include "dbg_assert.h"
+#include "../compiler/src/compiler/CompilerOptions.h"
 #include "ast/ExternFunctionDefinition.h"
 #include "ast/FunctionDefinition.h"
 #include "ast/UseModule.h"
@@ -30,7 +31,7 @@ namespace modules {
 
     void useModuleFile(const std::set<std::filesystem::path> &stdlibDirectories, ModuleCache &moduleCache,
                        parser::ParseResult &result, const env::Environment &env,
-                       ast::UseModule *useModule) {
+                       ast::UseModule *useModule, bool parseComments) {
         std::string modulePath;
         DBG_ASSERT(result.module, "Resulting module must not be null");
         for (const auto &ns: useModule->modulePath()) {
@@ -66,13 +67,14 @@ namespace modules {
                     break;
                 }
                 moduleLoadedSuccessfully = true;
-                auto moduleTokens = lexer::lex_file(fullPath.string(), moduleContent.value());
+                auto moduleTokens = lexer::lex_file(fullPath.string(), moduleContent.value(), !parseComments);
                 auto moduleResult = parser::parse_tokens(moduleTokens);
                 moduleResult.module->setModulePath(useModule->modulePath());
                 moduleResult.module->aliasName = useModule->aliasName();
                 for (const auto &message: moduleResult.messages) {
                     result.messages.push_back(message);
                 }
+
                 types::TypeCheckResult evalResult;
                 types::evaluate_macros(moduleResult.module, env, evalResult);
                 for (const auto &message: evalResult.messages) {
@@ -80,11 +82,9 @@ namespace modules {
                 }
 
                 result.module->modules.push_back(moduleResult.module);
-
-
                 std::vector<ast::ASTNode *> nodesToDelete;
                 for (auto &node: moduleResult.module->useModuleNodes) {
-                    useModuleFile(stdlibDirectories, moduleCache, moduleResult, env, node.get());
+                    useModuleFile(stdlibDirectories, moduleCache, moduleResult, env, node.get(), parseComments);
                 }
                 for (const auto &function: moduleResult.module->functions) {
                     function->setModulePath(useModule->modulePath());
@@ -170,6 +170,7 @@ namespace modules {
     void include_modules(
         const std::set<std::filesystem::path> &stdlibDirectories, ModuleCache &moduleCache,
         const env::Environment &env,
+        bool parseComments,
         parser::ParseResult &result) {
         types::TypeCheckResult evalResult;
         types::evaluate_macros(result.module, env, evalResult);
@@ -204,7 +205,7 @@ namespace modules {
             if (const auto useModule = dynamic_cast<ast::UseModule *>(token.get())) {
                 parser::ParseResult moduleResult;
 
-                useModuleFile(stdlibDirectories, moduleCache, result, env, useModule);
+                useModuleFile(stdlibDirectories, moduleCache, result, env, useModule, parseComments);
             }
         }
     }

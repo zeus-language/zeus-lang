@@ -88,6 +88,7 @@ TEST_P(CompilerTest, TestNoError) {
     options.buildMode = compiler::BuildMode::Debug;
     options.outputDirectory = std::filesystem::current_path();
     options.checkUsage = false;
+    options.parseComments = true;
     bool isOk = compiler::parse_and_compile(options, environment, moduleCache, input_path, erstream, ostream);
 
 

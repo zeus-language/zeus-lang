@@ -73,7 +73,7 @@ macro(package_add_test_with_libraries TESTNAME FILES LIBRARIES TEST_WORKING_DIRE
 endmacro()
 
 
-package_add_test(zeus_test compiler_test.cpp plattform_tests.cpp lexer_test.cpp ast_test.cpp)
+package_add_test(zeus_test compiler_test.cpp plattform_tests.cpp lexer_test.cpp ast_test.cpp markdown_test.cpp)
 if (MSVC)
     set_source_files_properties(
             "${CMAKE_CURRENT_SOURCE_DIR}/../src/compiler/backends/llvm_backend.cpp"

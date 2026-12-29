@@ -73,7 +73,7 @@ namespace ast {
         explicit ASTNode(Token token) : m_token(std::move(token)) {
         }
 
-        std::optional<Token> blockCommentToken();
+        [[nodiscard]] std::optional<Token> blockCommentToken() const;
 
     public:
         virtual ~ASTNode() = default;
@@ -128,6 +128,8 @@ namespace ast {
         virtual printer::PrintNode printNode(printer::PrintNode &parentNode);
 
         void setBlockCommentToken(const Token &token);
+
+        [[nodiscard]] std::optional<std::string> blockCommentMarkdown() const;
     };
 } // ast
 

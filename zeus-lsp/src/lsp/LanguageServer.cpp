@@ -103,7 +103,7 @@ static std::unordered_map<std::string, std::vector<parser::ParserMessasge> > col
     std::unordered_map<std::string, std::vector<parser::ParserMessasge> > errorsMap;
     const std::filesystem::path file_path(uri.path());
     const std::filesystem::path parentDir = file_path.parent_path();
-    const auto tokens = lexer::lex_file(std::string(file_path.string()), text);
+    const auto tokens = lexer::lex_file(std::string(file_path.string()), text, false);
 
     auto result = parser::parse_tokens(tokens);
     const SourceLocation location = result.module->modulePath().empty()
@@ -119,7 +119,7 @@ static std::unordered_map<std::string, std::vector<parser::ParserMessasge> > col
     includeDirs.insert(parentDir);
     moduleCache.removeModule(file_path.string());
 
-    modules::include_modules(includeDirs, moduleCache, env, result);
+    modules::include_modules(includeDirs, moduleCache, env, true, result);
 
     types::TypeCheckResult type_check_result;
     auto options = types::TypeCheckOptions{
@@ -648,9 +648,9 @@ lsp::TextDocumentInlayHintResult LanguageServer::resolveInlayHints(
     auto hints = lsp::Array<lsp::InlayHint>();
     const auto uri = params.textDocument.uri.toString();
 
-    auto path = std::string(params.textDocument.uri.path());
+    const auto path = std::string(params.textDocument.uri.path());
 
-    auto module = m_moduleCache.getModule(path);
+    const auto module = m_moduleCache.getModule(path);
     if (!module) {
         std::cerr << "Could not find module for path: " << path << "\n";
         for (auto name: m_moduleCache.modulePaths()) {
@@ -702,6 +702,17 @@ static void addCompletionItemForModule(const parser::Module *module, const char 
     }
 }
 
+static lsp::Opt<std::variant<std::string, lsp::MarkupContent> > resolveDocumentation(
+    const std::optional<std::string> &blockCommentMarkdown) {
+    if (!blockCommentMarkdown) {
+        return std::nullopt;
+    }
+    lsp::MarkupContent result;
+    result.kind = lsp::MarkupKind::Markdown;
+    result.value = blockCommentMarkdown.value();
+    return result;
+}
+
 static void addCompletionItemForFunction(const ast::FunctionDefinitionBase *function, const std::string &nsPrefix,
                                          const std::string &token,
                                          lsp::CompletionList &completions) {
@@ -731,6 +742,7 @@ static void addCompletionItemForFunction(const ast::FunctionDefinitionBase *func
         }
 
         item.detail = nsPrefix + function->functionSignature(false, true);
+        item.documentation = resolveDocumentation(function->blockCommentMarkdown());
         addToCompletionListIfMatches(std::move(item), completions);
     }
 }
@@ -760,6 +772,7 @@ static bool findMemberCompletion(lsp::requests::TextDocumentCompletion::Result &
                         item.insertTextMode = lsp::InsertTextMode::AdjustIndentation;
                         item.kind = lsp::CompletionItemKind::Method;
                         item.detail = structType->name() + "." + method->functionSignature(false, true);
+                        item.documentation = resolveDocumentation(method->blockCommentMarkdown());
                         completionList.items.push_back(std::move(item));
                     }
                 }
@@ -925,7 +938,7 @@ lsp::requests::TextDocumentCompletion::Result LanguageServer::findCompletions(
     };
     result = completionList;
     auto size = (params.context.value().triggerCharacter) ? params.context.value().triggerCharacter.value().size() : 0;
-    auto tokens = lexer::lex_file(uri, text);
+    auto tokens = lexer::lex_file(uri, text, false);
     std::optional<Token> foundToken = std::nullopt;
     for (auto &token: tokens) {
         if (tokenInRange(token, params.position.line, params.position.character - size)) {
@@ -939,7 +952,7 @@ lsp::requests::TextDocumentCompletion::Result LanguageServer::findCompletions(
     }
     auto parseResult = parser::parse_tokens(tokens);
 
-    modules::include_modules(this->m_options.stdlibDirectories, m_moduleCache, this->m_env, parseResult);
+    modules::include_modules(this->m_options.stdlibDirectories, m_moduleCache, this->m_env, true, parseResult);
     types::TypeCheckResult typeCheckResult;
     constexpr auto options = types::TypeCheckOptions{
         .checkUsage = true
@@ -1017,7 +1030,7 @@ lsp::requests::TextDocumentDefinition::Result LanguageServer::findDefinition(
     auto result = lsp::requests::TextDocumentDefinition::Result();
     auto uri = params.textDocument.uri.toString();
     const auto [documentUri, text] = m_openDocuments.at(uri);
-    auto tokens = lexer::lex_file(uri, text);
+    auto tokens = lexer::lex_file(uri, text, false);
     std::optional<Token> foundToken = std::nullopt;
     for (auto &token: tokens) {
         if (tokenInRange(token, params.position.line, params.position.character)) {
@@ -1032,7 +1045,7 @@ lsp::requests::TextDocumentDefinition::Result LanguageServer::findDefinition(
     std::cerr << "found token: '" << foundToken->lexical() << "'\n";
     auto parseResult = parser::parse_tokens(tokens);
     std::cerr << "parsed tokens\n";
-    modules::include_modules(this->m_options.stdlibDirectories, m_moduleCache, this->m_env, parseResult);
+    modules::include_modules(this->m_options.stdlibDirectories, m_moduleCache, this->m_env, true, parseResult);
     types::TypeCheckResult typeCheckResult;
     constexpr auto options = types::TypeCheckOptions{
         .checkUsage = true
