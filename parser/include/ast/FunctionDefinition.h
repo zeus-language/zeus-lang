@@ -25,7 +25,7 @@ namespace ast {
 
         [[nodiscard]] std::optional<ASTNode *> getVariableDefinition(const Token &token) const;
 
-        [[nodiscard]] bool hasReturnStatement() const;
+        [[nodiscard]] bool hasReturnStatement() const override;
 
 
         FunctionDefinition(FunctionDefinition &&) = default;
@@ -54,7 +54,7 @@ namespace ast {
             m_parentStruct = structType;
         }
 
-        std::optional<ASTNode *> getNodeByToken(const Token &token) const override;
+        [[nodiscard]] std::optional<ASTNode *> getNodeByToken(const Token &token) const override;
 
         [[nodiscard]] std::vector<std::shared_ptr<types::VariableType> >
         matchingTypes(const std::string &name) override;

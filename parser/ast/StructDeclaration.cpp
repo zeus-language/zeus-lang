@@ -44,6 +44,7 @@ namespace ast {
     printer::PrintNode StructDeclaration::printNode(printer::PrintNode &parentNode) {
         auto declNode = parentNode.print("StructDeclaration", expressionToken().lexical(),
                                          expressionToken().source_location, expressionType());
+        declNode.printComment(blockCommentToken());
         for (auto &interface: m_interfaceNames) {
             std::ignore = declNode.print("Interface", interface.lexical(), interface.source_location);
         }

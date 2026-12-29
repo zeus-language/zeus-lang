@@ -62,6 +62,7 @@ namespace ast {
     class ASTNode {
     private:
         Token m_token;
+        std::optional<Token> m_blockCommentToken = std::nullopt;
         NodeType m_nodeType = NodeType::OTHER;
         std::optional<std::shared_ptr<types::VariableType> > m_expressionType = std::nullopt;
 
@@ -71,6 +72,8 @@ namespace ast {
 
         explicit ASTNode(Token token) : m_token(std::move(token)) {
         }
+
+        std::optional<Token> blockCommentToken();
 
     public:
         virtual ~ASTNode() = default;
@@ -123,6 +126,8 @@ namespace ast {
         [[nodiscard]] virtual bool hasReturnStatement() const { return false; }
 
         virtual printer::PrintNode printNode(printer::PrintNode &parentNode);
+
+        void setBlockCommentToken(const Token &token);
     };
 } // ast
 

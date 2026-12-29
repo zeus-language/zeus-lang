@@ -32,6 +32,12 @@ const {
     return {printer, indentLevel + printer.settings.indent};
 }
 
+void printer::PrintNode::printComment(const std::optional<Token> &comment) const {
+    if (!comment)
+        return;
+    std::ignore = print("DocComment", "...", comment.value().source_location);
+}
+
 printer::ASTPrinter::ASTPrinter(std::ostream &ostream, const PrintSettings &settings) : ostream(ostream),
     settings(settings) {
 }

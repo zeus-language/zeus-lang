@@ -1,5 +1,12 @@
-
+/**
+ Connection Interface
+*/
 interface Connection {
+    /**
+    * Opens a Connection to the database
+    *
+    * @param self immutable instance of the connection
+    */
      fn open(self : &Connection) : void;
 
      fn close(self : &Connection) : void;

@@ -39,6 +39,7 @@ namespace ast {
     printer::PrintNode InterfaceDeclaration::printNode(printer::PrintNode &parentNode) {
         auto declNode = parentNode.print("InterfaceDeclaration", expressionToken().lexical(),
                                          expressionToken().source_location, expressionType());
+        declNode.printComment(blockCommentToken());
 
         for (const auto &method: m_methods) {
             method->printNode(declNode);

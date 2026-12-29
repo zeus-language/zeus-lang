@@ -1281,10 +1281,8 @@ namespace parser {
             if (!varAccess) {
                 return std::nullopt;
             }
-            bool isArrayAccess = false;
             std::optional<std::shared_ptr<ast::ASTNode> > indexNode = std::nullopt;
             if (tryConsume(Token::LEFT_SQUAR)) {
-                isArrayAccess = true;
                 if (!canConsume(Token::NUMBER) && !canConsume(Token::IDENTIFIER)) {
                     m_messages.push_back(ParserMessasge{
                         .token = current(),
@@ -1472,7 +1470,7 @@ namespace parser {
                     const auto &sizeToken = current();
                     consume(Token::NUMBER);
                     consume(Token::RIGHT_SQUAR);
-                    size_t size = 0;
+                    size_t size;
                     try {
                         size = std::stoul(sizeToken.lexical());
                     } catch (const std::exception &e) {
@@ -1692,23 +1690,6 @@ namespace parser {
             return std::make_shared<ast::WhileLoop>(whileToken, std::move(condition.value()), block);
         }
 
-        std::optional<std::shared_ptr<ast::ASTNode> > parseLeftHandSide() {
-            std::optional<std::shared_ptr<ast::ASTNode> > result = std::nullopt;
-
-            if (auto varAccess = parseVariableAccess()) {
-                result = std::move(varAccess.value());
-            }
-            if (result) {
-                assert(result.has_value() && result.value() != nullptr && "Parsed expression is null");
-                if (canParseMemberAccess()) {
-                    result = std::move(parseMemberAccess(result).value());
-                }
-                if (canParseArrayAccess()) {
-                    result = std::move(parseArrayAccess(result).value());
-                }
-            }
-            return result;
-        }
 
         [[nodiscard]] bool canParseDestructureTuple() const {
             size_t current = m_current;
@@ -1920,6 +1901,7 @@ namespace parser {
             consume(Token::OPEN_BRACE);
             std::vector<ast::MatchCase> matchCases;
             while (true) {
+                std::ignore = tryParseComment();
                 auto parsedMatch = parseMatch();
                 if (!parsedMatch) {
                     break;
@@ -2067,6 +2049,7 @@ namespace parser {
             std::vector<std::shared_ptr<ast::ASTNode> > nodes;
 
             while (!canConsume(Token::CLOSE_BRACE)) {
+                std::ignore = tryParseComment();
                 if (auto stmt = parseStatement()) {
                     nodes.push_back(stmt.value());
                 } else if (auto ifMacro = parseIfMacro()) {
@@ -2645,6 +2628,7 @@ namespace parser {
                     m_pendingAnnotations.push_back(std::move(annotation.value()));
                     continue;
                 }
+                auto comment = tryParseComment();
                 auto methodSignature = parseFunctionSignature();
                 if (!methodSignature) {
                     m_messages.push_back(ParserMessasge{
@@ -2653,6 +2637,7 @@ namespace parser {
                     });
                     break;
                 }
+                setBlockCommentToken(comment, methodSignature.value());
                 methodSignatures.push_back(std::move(methodSignature.value()));
                 tryConsume(Token::SEMICOLON);
             }
@@ -2714,7 +2699,9 @@ namespace parser {
                     m_pendingAnnotations.push_back(std::move(annotation.value()));
                     continue;
                 }
+                auto comment = tryParseComment();
                 if (auto method = parseFunctionDefinition(true)) {
+                    setBlockCommentToken(comment, method);
                     methods.push_back(std::move(method.value()));
                     continue;
                 }
@@ -2791,9 +2778,11 @@ namespace parser {
             consume(Token::OPEN_BRACE);
             std::vector<std::shared_ptr<ast::FunctionDefinition> > methods;
             while (!canConsume(Token::CLOSE_BRACE) && hasNext()) {
+                auto comment = tryParseComment();
                 auto variantName = current();
 
                 if (auto method = parseFunctionDefinition(true)) {
+                    setBlockCommentToken(comment, method);
                     methods.push_back(std::move(method.value()));
                     continue;
                 }
@@ -2880,7 +2869,7 @@ namespace parser {
                     // Currently we do not use the value, but we can extend this later
                     value = parseNumber();
                 }
-                variants.push_back(ast::EnumVariant(variantName, value));
+                variants.emplace_back(variantName, value);
                 if (!tryConsume(Token::COMMA)) {
                     break;
                 }
@@ -2890,32 +2879,61 @@ namespace parser {
             return std::make_shared<ast::EnumDeclaration>(enumName, variants);
         }
 
+        [[nodiscard]] std::optional<Token> tryParseComment() {
+            std::optional<Token> parsedBlockComment = std::nullopt;
+            while (canConsume(Token::LINE_COMMENT) or canConsume(Token::BLOCK_COMMENT)) {
+                if (tryConsume(Token::LINE_COMMENT)) {
+                    continue;
+                }
+                Token blockToken = current();
+                if (tryConsume(Token::BLOCK_COMMENT)) {
+                    parsedBlockComment = blockToken;
+                }
+            }
+            return parsedBlockComment;
+        }
+
+        static void setBlockCommentToken(const std::optional<Token> &blockComment,
+                                         const std::optional<std::shared_ptr<ast::ASTNode> > &astNode) {
+            if (astNode and blockComment) {
+                astNode.value()->setBlockCommentToken(blockComment.value());
+            }
+        }
+
         ParseResult parse() {
             auto module = std::make_shared<parser::Module>();
             while (!canConsume(Token::END_OF_FILE) && hasNext()) {
+                auto parsedComment = tryParseComment();
                 if (auto annotation = parseAnnotation()) {
                     m_pendingAnnotations.push_back(std::move(annotation.value()));
                 } else if (auto functionDef = parseFunctionDefinition()) {
+                    setBlockCommentToken(parsedComment, functionDef);
                     module->functions.push_back(std::move(functionDef.value()));
                 } else if (auto varDecl = parseVariableDeclaration()) {
                     module->nodes.push_back(std::move(varDecl.value()));
                 } else if (auto externType = parseExternType()) {
                     module->externTypes.push_back(std::move(externType.value()));
                 } else if (auto typeDefinition = parseTypeDefinition()) {
+                    setBlockCommentToken(parsedComment, typeDefinition);
                     module->nodes.push_back(std::move(typeDefinition.value()));
-                } else if (auto externFnDefintion = parseExternFunctionDefinition()) {
-                    module->functions.push_back(std::move(externFnDefintion.value()));
+                } else if (auto externFnDefinition = parseExternFunctionDefinition()) {
+                    setBlockCommentToken(parsedComment, externFnDefinition);
+                    module->functions.push_back(std::move(externFnDefinition.value()));
                 } else if (auto ifMacro = parseIfMacro(true)) {
                     module->nodes.push_back(std::move(ifMacro.value()));
                 } else if (auto useModule = parseUseModule()) {
                     module->useModuleNodes.push_back(std::move(useModule.value()));
                 } else if (auto structDecl = parseStructDeclaration()) {
+                    setBlockCommentToken(parsedComment, structDecl);
                     module->nodes.push_back(std::move(structDecl.value()));
                 } else if (auto interfaceDef = parseInterfaceDeclaration()) {
+                    setBlockCommentToken(parsedComment, interfaceDef);
                     module->nodes.push_back(std::move(std::move(interfaceDef.value())));
                 } else if (auto enumDecl = parseEnumDeclaration()) {
+                    setBlockCommentToken(parsedComment, enumDecl);
                     module->nodes.push_back(std::move(enumDecl.value()));
                 } else if (auto taggedUnion = parseTaggedUnion()) {
+                    setBlockCommentToken(parsedComment, taggedUnion);
                     module->nodes.push_back(std::move(taggedUnion.value()));
                 } else {
                     m_messages.push_back(ParserMessasge{
@@ -3109,7 +3127,7 @@ namespace parser {
         return result;
     }
 
-    std::optional<ast::ASTNode *> Module::getDeclarationByType(const std::shared_ptr<types::VariableType> &type) {
+    std::optional<ast::ASTNode *> Module::getDeclarationByType(const std::shared_ptr<types::VariableType> &type) const {
         for (const auto &module: modules) {
             if (const auto result = module->getDeclarationByType(type)) {
                 return result;

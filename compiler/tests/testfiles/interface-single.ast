@@ -1,71 +1,73 @@
 Module interface-single.zeus::
-    InterfaceDeclaration Connection<FILENAME:2:11>
-        FunctionSignature open<FILENAME:3:9> 'fn(&Connection):void'
-            FnArg self<FILENAME:3:14> '&Connection'
-        FunctionSignature close<FILENAME:5:9> 'fn(&Connection):void'
-            FnArg self<FILENAME:5:15> '&Connection'
-    StructDeclaration SqliteConnection<FILENAME:8:8> 'SqliteConnection'
-        Interface Connection<FILENAME:8:36>
-        FunctionDefinition open<FILENAME:10:13> 'fn(&SqliteConnection):void'
-            FnArg self<FILENAME:10:18> '&SqliteConnection'
-            BlockNode <FILENAME:10:51>
-                FnCall println<FILENAME:11:9> 'void'
-                    FnArg "opening sqlite connection"<FILENAME:11:17>
-                        StringConstant "opening sqlite connection"<FILENAME:11:17> '[u8]'
-        FunctionDefinition close<FILENAME:14:13> 'fn(&SqliteConnection):void'
-            FnArg self<FILENAME:14:19> '&SqliteConnection'
-            BlockNode <FILENAME:14:52>
-                FnCall println<FILENAME:15:9> 'void'
-                    FnArg "closing sqlite connection"<FILENAME:15:17>
-                        StringConstant "closing sqlite connection"<FILENAME:15:17> '[u8]'
-        FunctionDefinition new<FILENAME:17:13> 'fn():SqliteConnection'
-            BlockNode <FILENAME:17:38>
-                ReturnStatement return<FILENAME:18:9> 'SqliteConnection'
-                    StructInitialization SqliteConnection<FILENAME:18:16> 'SqliteConnection'
-    StructDeclaration PgSqlConnection<FILENAME:22:8> 'PgSqlConnection'
-        Interface Connection<FILENAME:22:35>
-        FunctionDefinition open<FILENAME:24:13> 'fn(&PgSqlConnection):void'
-            FnArg self<FILENAME:24:18> '&PgSqlConnection'
-            BlockNode <FILENAME:24:50>
-                FnCall println<FILENAME:25:9> 'void'
-                    FnArg "opening postgres connection"<FILENAME:25:17>
-                        StringConstant "opening postgres connection"<FILENAME:25:17> '[u8]'
-        FunctionDefinition close<FILENAME:28:13> 'fn(&PgSqlConnection):void'
-            FnArg self<FILENAME:28:19> '&PgSqlConnection'
-            BlockNode <FILENAME:28:51>
-                FnCall println<FILENAME:29:9> 'void'
-                    FnArg "closing postgres connection"<FILENAME:29:17>
-                        StringConstant "closing postgres connection"<FILENAME:29:17> '[u8]'
-        FunctionDefinition new<FILENAME:32:13> 'fn():PgSqlConnection'
-            BlockNode <FILENAME:32:37>
-                ReturnStatement return<FILENAME:33:9> 'PgSqlConnection'
-                    StructInitialization PgSqlConnection<FILENAME:33:16> 'PgSqlConnection'
+    InterfaceDeclaration Connection<FILENAME:4:11>
+        DocComment ...<FILENAME:1:1>
+        FunctionSignature open<FILENAME:10:9> 'fn(&Connection):void'
+            DocComment ...<FILENAME:5:5>
+            FnArg self<FILENAME:10:14> '&Connection'
+        FunctionSignature close<FILENAME:12:9> 'fn(&Connection):void'
+            FnArg self<FILENAME:12:15> '&Connection'
+    StructDeclaration SqliteConnection<FILENAME:15:8> 'SqliteConnection'
+        Interface Connection<FILENAME:15:36>
+        FunctionDefinition open<FILENAME:17:13> 'fn(&SqliteConnection):void'
+            FnArg self<FILENAME:17:18> '&SqliteConnection'
+            BlockNode <FILENAME:17:51>
+                FnCall println<FILENAME:18:9> 'void'
+                    FnArg "opening sqlite connection"<FILENAME:18:17>
+                        StringConstant "opening sqlite connection"<FILENAME:18:17> '[u8]'
+        FunctionDefinition close<FILENAME:21:13> 'fn(&SqliteConnection):void'
+            FnArg self<FILENAME:21:19> '&SqliteConnection'
+            BlockNode <FILENAME:21:52>
+                FnCall println<FILENAME:22:9> 'void'
+                    FnArg "closing sqlite connection"<FILENAME:22:17>
+                        StringConstant "closing sqlite connection"<FILENAME:22:17> '[u8]'
+        FunctionDefinition new<FILENAME:24:13> 'fn():SqliteConnection'
+            BlockNode <FILENAME:24:38>
+                ReturnStatement return<FILENAME:25:9> 'SqliteConnection'
+                    StructInitialization SqliteConnection<FILENAME:25:16> 'SqliteConnection'
+    StructDeclaration PgSqlConnection<FILENAME:29:8> 'PgSqlConnection'
+        Interface Connection<FILENAME:29:35>
+        FunctionDefinition open<FILENAME:31:13> 'fn(&PgSqlConnection):void'
+            FnArg self<FILENAME:31:18> '&PgSqlConnection'
+            BlockNode <FILENAME:31:50>
+                FnCall println<FILENAME:32:9> 'void'
+                    FnArg "opening postgres connection"<FILENAME:32:17>
+                        StringConstant "opening postgres connection"<FILENAME:32:17> '[u8]'
+        FunctionDefinition close<FILENAME:35:13> 'fn(&PgSqlConnection):void'
+            FnArg self<FILENAME:35:19> '&PgSqlConnection'
+            BlockNode <FILENAME:35:51>
+                FnCall println<FILENAME:36:9> 'void'
+                    FnArg "closing postgres connection"<FILENAME:36:17>
+                        StringConstant "closing postgres connection"<FILENAME:36:17> '[u8]'
+        FunctionDefinition new<FILENAME:39:13> 'fn():PgSqlConnection'
+            BlockNode <FILENAME:39:37>
+                ReturnStatement return<FILENAME:40:9> 'PgSqlConnection'
+                    StructInitialization PgSqlConnection<FILENAME:40:16> 'PgSqlConnection'
     VariableDeclaration target_os 'ostype'
         EnumAccess ostype::LINUX 'ostype'
-    FunctionDefinition test<FILENAME:38:4> 'fn(&Connection):void'
-        FnArg conn<FILENAME:38:9> '&Connection'
-        BlockNode <FILENAME:38:35>
-            MethodCall open<FILENAME:39:11> 'void'
-                instance conn<FILENAME:39:6>
-                    ReferneceAccess conn<FILENAME:39:6> '&Connection'
-                        VariableAccess conn<FILENAME:39:6> '&Connection'
-            MethodCall close<FILENAME:40:11> 'void'
-                instance conn<FILENAME:40:6>
-                    ReferneceAccess conn<FILENAME:40:6> '&Connection'
-                        VariableAccess conn<FILENAME:40:6> '&Connection'
-    FunctionDefinition main<FILENAME:42:4> 'fn():i32'
-        BlockNode <FILENAME:42:17>
-            VariableDeclaration sqlite<FILENAME:43:13> 'SqliteConnection'
-                StructInitialization SqliteConnection<FILENAME:43:22> 'SqliteConnection'
-            VariableDeclaration pgsql<FILENAME:44:13> 'PgSqlConnection'
-                StructInitialization PgSqlConnection<FILENAME:44:21> 'PgSqlConnection'
-            FnCall test<FILENAME:45:9> 'void'
-                FnArg sqlite<FILENAME:45:15>
-                    ReferneceAccess sqlite<FILENAME:45:15> '&SqliteConnection'
-                        VariableAccess sqlite<FILENAME:45:15> 'SqliteConnection'
-            FnCall test<FILENAME:46:9> 'void'
-                FnArg pgsql<FILENAME:46:15>
-                    ReferneceAccess pgsql<FILENAME:46:15> '&PgSqlConnection'
-                        VariableAccess pgsql<FILENAME:46:15> 'PgSqlConnection'
-            ReturnStatement return<FILENAME:49:9> 'i32'
-                NumberConstant 0<FILENAME:49:16> 'i32'
+    FunctionDefinition test<FILENAME:45:4> 'fn(&Connection):void'
+        FnArg conn<FILENAME:45:9> '&Connection'
+        BlockNode <FILENAME:45:35>
+            MethodCall open<FILENAME:46:11> 'void'
+                instance conn<FILENAME:46:6>
+                    ReferneceAccess conn<FILENAME:46:6> '&Connection'
+                        VariableAccess conn<FILENAME:46:6> '&Connection'
+            MethodCall close<FILENAME:47:11> 'void'
+                instance conn<FILENAME:47:6>
+                    ReferneceAccess conn<FILENAME:47:6> '&Connection'
+                        VariableAccess conn<FILENAME:47:6> '&Connection'
+    FunctionDefinition main<FILENAME:49:4> 'fn():i32'
+        BlockNode <FILENAME:49:17>
+            VariableDeclaration sqlite<FILENAME:50:13> 'SqliteConnection'
+                StructInitialization SqliteConnection<FILENAME:50:22> 'SqliteConnection'
+            VariableDeclaration pgsql<FILENAME:51:13> 'PgSqlConnection'
+                StructInitialization PgSqlConnection<FILENAME:51:21> 'PgSqlConnection'
+            FnCall test<FILENAME:52:9> 'void'
+                FnArg sqlite<FILENAME:52:15>
+                    ReferneceAccess sqlite<FILENAME:52:15> '&SqliteConnection'
+                        VariableAccess sqlite<FILENAME:52:15> 'SqliteConnection'
+            FnCall test<FILENAME:53:9> 'void'
+                FnArg pgsql<FILENAME:53:15>
+                    ReferneceAccess pgsql<FILENAME:53:15> '&PgSqlConnection'
+                        VariableAccess pgsql<FILENAME:53:15> 'PgSqlConnection'
+            ReturnStatement return<FILENAME:56:9> 'i32'
+                NumberConstant 0<FILENAME:56:16> 'i32'

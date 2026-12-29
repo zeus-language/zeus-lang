@@ -20,14 +20,13 @@ public:
 
 static std::string replaceOSType(std::string input) {
 #if defined(_WIN32) || defined(_WIN64)
-    std::string  targetOS = "WINDOWS";
+    std::string targetOS = "WINDOWS";
     std::string sourceOS = "LINUX";
     while (input.find(sourceOS) != std::string::npos)
         input = input.replace(input.find(sourceOS), sourceOS.size(), targetOS);
 #endif
     return input;
 }
-
 
 
 TEST_P(DumpAstTest, TestNoError) {
@@ -48,6 +47,7 @@ TEST_P(DumpAstTest, TestNoError) {
 
     options.runProgram = true;
     options.checkUsage = false;
+    options.parseComments = true;
     options.outputDirectory = std::filesystem::current_path();
     compiler::parse_and_dump_ast(options, environment, moduleCache, input_path, ostream, erstream);
 

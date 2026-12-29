@@ -53,7 +53,7 @@ namespace compiler {
             errorStream << "Error: Could not read file " << inputPath.string() << std::endl;
             return false;
         }
-        const auto tokens = lexer::lex_file(inputPath.string(), content.value());
+        const auto tokens = lexer::lex_file(inputPath.string(), content.value(), !options.parseComments);
 
         auto result = parser::parse_tokens(tokens);
         const SourceLocation location = result.module->modulePath().empty()
@@ -94,7 +94,7 @@ namespace compiler {
             errorStream << "Error: Could not read file " << inputPath.string() << std::endl;
             return;
         }
-        const auto tokens = lexer::lex_file(inputPath.string(), content.value());
+        const auto tokens = lexer::lex_file(inputPath.string(), content.value(), !options.parseComments);
 
         auto result = parser::parse_tokens(tokens);
         const SourceLocation location = result.module->modulePath().empty()
@@ -130,7 +130,7 @@ namespace compiler {
             errorStream << "Error: Could not read file " << inputPath.string() << std::endl;
             return;
         }
-        const auto tokens = lexer::lex_file(inputPath.string(), content.value());
+        const auto tokens = lexer::lex_file(inputPath.string(), content.value(), !options.parseComments);
 
         auto result = parser::parse_tokens(tokens);
         const SourceLocation location = result.module->modulePath().empty()

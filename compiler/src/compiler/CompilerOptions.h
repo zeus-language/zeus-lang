@@ -28,6 +28,7 @@ namespace compiler {
         bool dumpAst = false;
         std::vector<std::string> runArguments;
         std::optional<std::string> fuseLd = std::nullopt;
+        bool parseComments = false;
     };
 
     std::string shiftarg(std::vector<std::string> &args);

@@ -35,6 +35,8 @@ namespace printer {
                                       const SourceLocation &location,
                                       const std::optional<std::shared_ptr<types::VariableType> > &variableType =
                                               std::nullopt) const;
+
+        void printComment(const std::optional<Token> &comment) const;
     };
 
 

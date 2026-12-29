@@ -24,6 +24,10 @@ namespace ast {
         return nullptr;
     }
 
+    std::optional<Token> ASTNode::blockCommentToken() {
+        return m_blockCommentToken;
+    }
+
     void ASTNode::makeNonGeneric(std::shared_ptr<types::Scope> &scope,
                                  const std::shared_ptr<types::VariableType> &sourceParam,
                                  const std::shared_ptr<types::VariableType> &genericParam) {
@@ -63,5 +67,9 @@ namespace ast {
     printer::PrintNode ASTNode::printNode(printer::PrintNode &parentNode) {
         return parentNode.print("UnknownNode", expressionToken().lexical(), expressionToken().source_location,
                                 expressionType());
+    }
+
+    void ASTNode::setBlockCommentToken(const Token &token) {
+        m_blockCommentToken = token;
     }
 } // ast

@@ -134,7 +134,7 @@ namespace parser {
             const std::vector<Token> &pathTokens) const;
 
         [[nodiscard]] std::optional<ast::ASTNode *> getDeclarationByType(
-            const std::shared_ptr<types::VariableType> &type);
+            const std::shared_ptr<types::VariableType> &type) const;
 
         void dumpAst(const printer::PrintSettings &settings, std::ostream &ostream) const;
 
